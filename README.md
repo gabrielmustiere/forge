@@ -1,6 +1,6 @@
 ![Forge](.github/banner.png)
 
-**Forge** est une marketplace de plugins Claude Code. Elle publie un plugin : `forge`, un pipeline de développement stack-agnostique qui pilote tout le cycle — de la vision projet jusqu'au commit — en étapes courtes, validées une à une.
+**Forge** est une marketplace de plugins Claude Code. Elle publie un plugin : `forge`, un pipeline de développement stack-agnostique qui pilote tout le cycle — de la vision projet jusqu'à la release — en étapes courtes. Vous lancez chaque commande, vous relisez chaque document dans le working tree, et rien n'entre dans git sans votre accord.
 
 **📖 Documentation complète : [forge.mustiere.fr](https://forge.mustiere.fr)** — pipeline, tracks, référence des skills, configuration et dépannage.
 
@@ -26,10 +26,34 @@ Toujours avec le préfixe `forge:` — sans lui, `/help`, `/status` et `/review`
 | --- | --- |
 | Projet neuf | `/forge:vision`, puis `/forge:product-backlog` |
 | Code existant, premier passage | `/forge:stack`, puis `/forge:agents-md` |
-| Une feature à livrer | `/forge:feature-pitch` → `/forge:feature-plan` → `/forge:feature-implem` → `/forge:review` → `/forge:sync` → `/forge:commit` |
+| Une feature à livrer | `/forge:feature-pitch` → `/forge:plan` → `/forge:implem` → `/forge:review` → `/forge:sync` → `/forge:release` |
+| Un refacto ou une évolution technique | `/forge:plan` → `/forge:implem` → `/forge:review` → `/forge:sync` → `/forge:release` |
+| Une petite story (pas de plan) | `/forge:feature-pitch` → `/forge:implem` → `/forge:review` → `/forge:release` |
 | Reprise après une pause, ou suite incertaine | `/forge:status` — il nomme **une** commande |
 
-Chaque étape se termine par une ligne **Suite** qui donne la commande suivante, prête à copier. `/forge:help` affiche la carte complète ; la documentation détaillée vit sur [forge.mustiere.fr/docs](https://forge.mustiere.fr/docs/).
+`/forge:plan` et `/forge:implem` servent les trois tracks (feature `f`, refacto `r`, tech `t`) : le type vient du dossier de la story. Les ateliers (pitch, plan, vision, backlog, ADR) posent leurs hypothèses et 3 ou 4 vraies questions, puis écrivent sans attendre de « go ». `/forge:implem` enchaîne les étapes du plan d'une traite ; `/forge:release` commite, versionne et tague en une passe. Les anciens noms de la v8 (`feature-plan`, `tech-implem`, `feature-interview`…) redirigent jusqu'en v10.
+
+### Quelle commande maintenant ?
+
+Chaque étape se termine par une ligne **Suite** qui donne la commande suivante, prête à copier avec le slug réel de la story :
+
+| Après | Suite | Selon le cas |
+| --- | --- | --- |
+| `vision` | `/forge:product-backlog` | — |
+| `product-backlog` | `/forge:feature-pitch <slug de la première ligne MVP non cochée>` | — |
+| `stack` | `/forge:agents-md` | — |
+| `agents-md` | `/forge:feature-pitch` | `/forge:rules` si des conventions sont propres à une zone |
+| `feature-pitch` | `/forge:plan NNN-f-slug` | `/forge:implem NNN-f-slug` si la story est petite ; `/forge:estimate NNN-f-slug` si un chiffrage est attendu |
+| `plan` | `/forge:implem NNN-x-slug` | `/forge:grill NNN-x-slug` pour éprouver le plan ; `/forge:estimate NNN-x-slug` |
+| `implem` | `/forge:review NNN-x-slug` | — |
+| `review` (prêt) | `/forge:sync NNN-x-slug` | — |
+| `review` (corrections) | `/forge:implem NNN-x-slug`, puis une nouvelle review | — |
+| `sync` | `/forge:release` : commit, version et tag en une passe | `/forge:commit` pour livrer sans version ; `/forge:user-doc NNN-f-slug` avant, si l'écran a changé |
+| `commit` | `/forge:feature-pitch <prochaine ligne non cochée du backlog>` | `/forge:release` si des commits attendent un tag |
+| `release` | `/forge:feature-pitch <prochaine ligne non cochée du backlog>` | `/forge:status` |
+| `adr`, `rules`, `estimate`, `user-doc`, `glossary`, `grill` | l'étape du pipeline où l'on en était | `/forge:status` si elle est inconnue |
+
+`/forge:help` affiche cette carte ; la documentation détaillée vit sur [forge.mustiere.fr/docs](https://forge.mustiere.fr/docs/).
 
 ## Ce que contient ce dépôt
 
@@ -42,10 +66,6 @@ Chaque étape se termine par une ligne **Suite** qui donne la commande suivante,
 > Les skills Symfony, Sylius et éditoriales vivent dans une marketplace séparée : [`gabrielmustiere/skills`](https://github.com/gabrielmustiere/skills).
 
 Pour tester une modification du plugin avant publication : `claude --plugin-dir <chemin>/plugins/forge`, puis `/reload-plugins` après chaque modification.
-
-## Projet lié
-
-**[Forge Board](https://github.com/gabrielmustiere/forge-board)** — application Symfony qui projette les stories produites par ce workflow en kanban. Développée jusqu'au 30 juillet 2026 dans ce dépôt, puis extraite dans le sien. Le Board lit pour l'instant la convention de Forge 7 (`docs/story/`) : un projet migré vers `forge/story/` (Forge 8) n'y apparaît qu'une fois le Board mis à jour.
 
 ## Licence
 

@@ -1,97 +1,41 @@
-# Template — `forge/stack.md`
+# Format de `forge/stack.md`
 
-Structure de référence du fichier produit par `/forge:stack`. Adapte les sections au projet : **supprime une couche absente** plutôt que d'écrire « néant » partout, mais garde l'ordre. Chaque techno cite sa source entre parenthèses. Les couches non renseignées (trous assumés) sont marquées `_non renseigné_`.
+````markdown
+# Exploitation et contraintes — <Nom du projet>
 
----
+> Stack applicative : voir `composer.json`, `package.json`, `compose.yaml`. <!-- seulement les manifestes présents -->
 
-```markdown
-# Stack technique — <nom du projet>
+## Hébergement
 
-> Dernière mise à jour : AAAA-MM-JJ — cartographie factuelle de la stack. Chaque entrée est prouvée par un fichier du dépôt (source entre parenthèses) ou marquée _non renseigné_.
+<Où tourne la production : VPS, PaaS, cloud ; reverse proxy, CDN> (`<fichier>` ou utilisateur). <!-- ou « Local uniquement (POC). » -->
 
-## Vue d'ensemble
+## Environnements
 
-<1-2 phrases : type d'appli (monolithe Symfony, SPA + API, etc.), langages principaux, mode d'hébergement.>
+| Environnement | Où | URL | Déploiement |
+|---|---|---|---|
+| dev | poste local | <https://projet.wip> | — |
+| prod | <…> | <…> | <pipeline, commande ou à la main> |
 
-| Couche | Techno principale |
-|---|---|
-| Langage(s) | <ex: PHP 8.2, TypeScript> |
-| Backend | <ex: Symfony 6.4> |
-| Frontend | <ex: Webpack Encore + Stimulus> |
-| Données | <ex: PostgreSQL 15, Redis> |
-| Ops | <ex: Docker, Platform.sh> |
-| DevOps | <ex: GitHub Actions> |
+## Secrets
 
-## Langages & runtimes
+<Où ils vivent (gestionnaire, `.env.local` du serveur, secrets de CI) et comment ils arrivent sur le serveur.>
 
-- **<langage>** `<contrainte ou version>` — source : `<fichier>`
+## CI/CD
 
-## Backend
+<Pipeline et ce qu'il fait (`<fichier>`), ou « Aucune, choix assumé : <raison>. »>
 
-- **Framework** : <nom + version> (`<source>`)
-- **ORM / données** : <nom> (`<source>`)
-- **Libs structurantes** : <messenger, auth, admin…> (`<source>`)
+## Services externes
 
-## Frontend
+- <Rôle> : <service> (`<fichier>` ou utilisateur). <!-- mails, stockage, paiement, erreurs, API tierces ; ou « Aucun. » -->
 
-- **Framework / méta-framework** : <nom + version> (`<source>`)
-- **Bundler / build** : <nom> (`<source>`)
-- **CSS** : <Tailwind / Sass / …> (`<source>`)
-- **State / data fetching / UI kit** : <…> (`<source>`)
-- **TypeScript** : oui/non (`tsconfig.json`)
+## Contraintes
 
-## Données & stockage
+- <Version épinglée et pourquoi, exigence client, réglementation>. <!-- ou « Aucune connue. » -->
 
-- **Base de données** : <SGBD + version> (`<source>`)
-- **Cache / sessions** : <Redis…> (`<source>`)
-- **Recherche** : <Elasticsearch / Meilisearch…> (`<source>`)
-- **File / queue** : <RabbitMQ / Kafka…> (`<source>`)
-- **Stockage objet** : <S3 / MinIO…> (`<source>`)
+## Dette d'exploitation
 
-## Ops / Infrastructure
+- <Ce qui manque ou tient du bricolage, et son risque>. <!-- ou « Aucune connue. » -->
+````
 
-- **Conteneurisation** : <Docker, image de base> (`<source>`)
-- **Orchestration** : <Kubernetes / Compose / …> (`<source>`)
-- **IaC** : <Terraform / Ansible / …> (`<source>`)
-- **Hébergement de production** : <PaaS / cloud / VPS> — _source : déclaratif utilisateur_ ou _non renseigné_
-- **CDN / reverse proxy** : <…> ou _non renseigné_
-- **Gestion des secrets** : <…> ou _non renseigné_
-- **Environnements** : <dev / staging / prod> ou _non renseigné_
-
-## DevOps / CI-CD
-
-- **Pipeline CI** : <GitHub Actions / GitLab CI…> — jobs : <build, test, lint, deploy> (`<source>`)
-- **Tests** : <PHPUnit / Jest / Playwright…> (`<source>`)
-- **Analyse statique / style** : <PHPStan, ESLint…> (`<source>`)
-- **Hooks git / automatisation deps** : <pre-commit, Dependabot…> (`<source>`)
-- **Déploiement** : <comment ça part en prod> ou _non renseigné_
-
-## Monitoring / observabilité
-
-- **Erreurs** : <Sentry…> ou _non renseigné_
-- **Métriques / traces** : <Datadog, Prometheus…> ou _non renseigné_
-- **Logs** : <logging structuré, centralisation> ou _non renseigné_
-
-## Outillage de développement local
-
-- **Commandes QA / build** : <make test, symfony console…> (`<source : Makefile / AGENTS.md>`)
-- **Services de dev** : <docker compose up…> (`<source>`)
-
-## Contraintes & dette de stack connues
-
-- <version épinglée pour raison X, EOL d'une lib, migration à venir…> ou _aucune connue_
-
-## Changelog
-
-- AAAA-MM-JJ — Création — inventaire initial
-```
-
----
-
-## Notes de rédaction
-
-- **Source obligatoire** : toute ligne « détectée » porte son fichier. Une ligne sans source est soit un trou (`_non renseigné_`), soit une erreur.
-- **Contrainte vs résolu** : `^6.4` (depuis le manifeste) ≠ `6.4.12` (depuis le lockfile). Sois explicite.
-- **Dev vs prod** : ne mélange pas l'outillage de dev (lint, test, compose local) avec le runtime de production.
-- **Couches absentes** : un projet purement backend n'a pas de section Frontend — supprime-la, ne la remplis pas de « néant ».
-- **Le changelog vit en pied de fichier** : on n'y touche qu'en ajout (une ligne par passage), jamais en réécriture.
+Chaque fait porte sa source : un fichier entre backticks, ou `(utilisateur)`. Sans source :
+`_non renseigné_`. Pas de date ni de changelog : git les porte.

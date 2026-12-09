@@ -1,9 +1,7 @@
 # Glossaire — squelette et exemples
 
-Référence de `/forge:glossary`. Le squelette fixe la forme du fichier ; les exemples montrent la
-différence entre une définition écrite pour un lecteur de l'interface et une définition écrite
-depuis le code. Les exemples prennent une application de facturation imaginaire : ne les recopie
-pas, transpose-les.
+Les exemples prennent une application de facturation imaginaire : transpose-les, ne les recopie
+pas.
 
 ## Squelette
 
@@ -16,17 +14,15 @@ _Document vivant — à tenir à jour quand une notion apparaît ou change dans 
 
 <Deux phrases : à quoi sert l'application, et pour qui.>
 
-## <Premier thème rencontré — souvent : les personnes et leurs rôles>
+## <Premier thème rencontré, souvent les personnes et leurs rôles>
 
 - **<Terme>** — <définition>.
-- **<Terme>** — <définition>. <Qui le voit / qui peut agir, si cela dépend du rôle.>
-  - **<Valeur>** — <ce qu'elle signifie>.
+- **<Terme>** — <définition>. <Qui le voit, qui peut agir, si cela dépend du rôle.>
   - **<Valeur>** — <ce qu'elle signifie>.
 
 ## <Thème suivant, dans l'ordre de découverte>
 
-- **<Terme>** — <définition>.
-- **<Terme>** _(à venir)_ — <définition>. *(seulement si l'utilisateur l'a demandé pour une notion en cours)*
+- **<Terme>** _(à venir)_ — <définition>. <!-- seulement pour une notion en cours que l'utilisateur a voulu garder -->
 
 ## Menus et navigation
 
@@ -34,21 +30,15 @@ _Document vivant — à tenir à jour quand une notion apparaît ou change dans 
   - **<Entrée>** — <la page atteinte et ce qu'on y fait>.
 ```
 
-Hors de cette forme, rien : ni table des matières, ni index alphabétique, ni changelog. L'historique
-du fichier est dans git ; sa fraîcheur tient à la date de l'en-tête.
+- La ligne de date reste, traduite si l'interface n'est pas en français, toujours avec la date au
+  format `AAAA-MM-JJ` en fin de ligne : la reprise complète repart d'elle.
+- En page de `documentation/` : le frontmatter du standard (`type: reference`) remplace la citation
+  et la ligne de date ; le reste est identique.
+- Ni table des matières, ni index alphabétique, ni changelog : l'historique est dans git.
 
-## Ordre des sections
-
-L'ordre suit le parcours d'un utilisateur qui découvre l'application, pas l'alphabet ni le modèle
-de données. Pour une application de facturation, par exemple :
-
-1. Personnes et rôles (qui se connecte, avec quels droits)
-2. Clients
-3. Devis et factures (les objets principaux)
-4. Cycle de vie d'une facture (ses statuts)
-5. Paiements et relances (les actions)
-6. Indicateurs du tableau de bord
-7. Menus et navigation
+Ordre des sections pour une application de facturation : personnes et rôles, clients, devis et
+factures, cycle de vie d'une facture, paiements et relances, indicateurs du tableau de bord, menus
+et navigation. C'est le parcours qui commande, pas l'alphabet ni le modèle de données.
 
 ## Exemples
 
@@ -60,11 +50,11 @@ de données. Pour une application de facturation, par exemple :
 
 ### Le libellé exact
 
-La spec de conception parle d'« avoir », l'écran affiche « Note de crédit » :
+La spécification parle d'« avoir », l'écran affiche « Note de crédit » :
 
 ❌ `- **Avoir** — …`
 
-✅ `- **Note de crédit** — …` et l'écart part dans les incohérences du compte rendu.
+✅ `- **Note de crédit** — …`, et l'écart part dans les incohérences du compte rendu.
 
 ### Les valeurs d'un statut
 
@@ -81,7 +71,7 @@ La spec de conception parle d'« avoir », l'écran affiche « Note de crédit �
 
 ❌ `` - **Taux de recouvrement** — `paid_amount / total_amount * 100`. ``
 
-✅ `- **Taux de recouvrement** — la part de l'argent facturé qui a déjà été encaissée. Si 10 000 € ont été facturés ce mois-ci et 7 500 € payés, le taux est de 75 %.`
+✅ `- **Taux de recouvrement** — la part de l'argent facturé déjà encaissée. Si 10 000 € ont été facturés ce mois-ci et 7 500 € payés, le taux est de 75 %.`
 
 ### Qui voit quoi
 
@@ -89,12 +79,10 @@ La spec de conception parle d'« avoir », l'écran affiche « Note de crédit �
 
 ### Ce qui n'entre pas
 
-- « Date de dernière synchronisation » stockée mais jamais affichée → écartée.
-- « Taux de conversion devis → facture » cité dans la vision comme métrique produit, absent de
-  l'écran → écarté.
+- « Date de dernière synchronisation », stockée mais jamais affichée → écartée.
+- « Taux de conversion devis → facture », métrique de la vision absente de l'écran → écarté.
 - « Facturation récurrente », ligne V2 non cochée du backlog → écartée.
-- « Export comptable », story ouverte et code non commité → soumis à l'utilisateur (inclure, à
-  venir, retirer).
+- « Export comptable », story ouverte et code non commité → soumis à l'utilisateur.
 
 ### Les menus
 
@@ -102,7 +90,7 @@ La spec de conception parle d'« avoir », l'écran affiche « Note de crédit �
 ```markdown
 ## Menus et navigation
 
-- **Ventes** — tout ce qui concerne les clients et ce qu'on leur facture. Visible par tous les rôles.
+- **Ventes** — les clients et ce qu'on leur facture. Visible par tous les rôles.
   - **Clients** — la liste des clients, avec leur solde.
   - **Factures** — la liste des factures, filtrable par statut.
 - **Réglages** — visible par les **Administrateurs** seulement.

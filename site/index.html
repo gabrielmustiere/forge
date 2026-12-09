@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Forge — pipeline de développement Claude Code, de l'idée à la release</title>
-    <meta name="description" content="Forge est un plugin Claude Code stack-agnostique : 3 tracks symétriques, 28 skills, et un artefact markdown validé à chaque étape. De la vision projet jusqu'au commit.">
+    <meta name="description" content="Forge est un plugin Claude Code stack-agnostique : 3 tracks symétriques, 20 skills, et un artefact markdown à chaque étape. De la vision projet jusqu'à la release.">
     <link rel="canonical" href="https://forge.mustiere.fr/">
     <meta name="author" content="Gabriel Mustiere">
     <meta name="theme-color" content="#0a0e12">
@@ -14,17 +14,17 @@
     <meta property="og:site_name" content="Forge">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="Forge — le pipeline de développement, de l'idée à la release">
-    <meta property="og:description" content="Plugin Claude Code stack-agnostique : 3 tracks symétriques, 28 skills, un artefact markdown validé à chaque étape.">
+    <meta property="og:description" content="Plugin Claude Code stack-agnostique : 3 tracks symétriques, 20 skills, un artefact markdown à chaque étape.">
     <meta property="og:url" content="https://forge.mustiere.fr/">
     <meta property="og:image" content="https://forge.mustiere.fr/assets/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. 3 tracks symétriques, 28 skills, stack-agnostique.">
+    <meta property="og:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. 3 tracks symétriques, 20 skills, stack-agnostique.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Forge — le pipeline de développement, de l'idée à la release">
-    <meta name="twitter:description" content="Plugin Claude Code stack-agnostique : 3 tracks symétriques, 28 skills, un artefact markdown validé à chaque étape.">
+    <meta name="twitter:description" content="Plugin Claude Code stack-agnostique : 3 tracks symétriques, 20 skills, un artefact markdown à chaque étape.">
     <meta name="twitter:image" content="https://forge.mustiere.fr/assets/og.png">
-    <meta name="twitter:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. 3 tracks symétriques, 28 skills, stack-agnostique.">
+    <meta name="twitter:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. 3 tracks symétriques, 20 skills, stack-agnostique.">
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0e12'/><rect x='11' y='11' width='10' height='10' fill='%233fd6f2'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +59,7 @@
                     "applicationCategory": "DeveloperApplication",
                     "applicationSubCategory": "Plugin Claude Code",
                     "operatingSystem": "macOS, Linux, Windows",
-                    "softwareVersion": "8.4.0",
+                    "softwareVersion": "9.0.0",
                     "url": "https://forge.mustiere.fr/",
                     "codeRepository": "https://github.com/gabrielmustiere/forge",
                     "license": "https://www.apache.org/licenses/LICENSE-2.0",
@@ -67,15 +67,15 @@
                     "author": {
                         "@id": "https://forge.mustiere.fr/#author"
                     },
-                    "description": "Pipeline de développement stack-agnostique pour Claude Code. Découpe le cycle en étapes courtes validées une à une, chacune produisant un artefact markdown qui alimente la suivante : quatre phases (poser le décor, cadrer, implémenter, clôturer) et trois tracks symétriques (feature, refacto, tech) qui décident des skills appelées au cadrage et à l'implémentation.",
+                    "description": "Pipeline de développement stack-agnostique pour Claude Code. Découpe le cycle en étapes courtes, chacune produisant un artefact markdown qui alimente la suivante : quatre phases (poser le décor, cadrer, implémenter, clôturer) et trois tracks symétriques (feature, refacto, tech), servis par les mêmes skills /forge:plan et /forge:implem.",
                     "featureList": [
-                        "Phase 0 — poser le décor : vision, product-backlog et stack en documents vivants, agents-md pour l'AGENTS.md du projet",
-                        "Phase 1 — cadrer : feature-interview, feature-pitch, feature-plan, refactor-plan, tech-plan",
-                        "Phase 2 — implémenter : feature-implem, refactor-implem, tech-implem",
-                        "Phase 3 — clôturer : review, sync, commit, puis release quand on publie une version",
+                        "Phase 0 — poser le décor : vision, product-backlog, stack, agents-md pour l'AGENTS.md du projet, rules pour les règles scopées",
+                        "Phase 1 — cadrer : feature-pitch (avec un mode découverte pour un besoin flou), plan pour les trois tracks, grill pour éprouver une idée",
+                        "Phase 2 — implémenter : implem enchaîne les étapes du plan d'une traite, QA après chacune",
+                        "Phase 3 — clôturer : review, sync, puis release qui commite, versionne et tague en une passe",
                         "Trois tracks symétriques : feature (valeur utilisateur), refacto (comportement figé), tech (perf, résilience, sécu)",
-                        "Artefacts unifiés dans forge/story/ au format NNN-<f|r|t>-<slug>",
-                        "Détection automatique du stack (Symfony, Sylius) et chargement des conventions adaptées"
+                        "Artefacts unifiés dans forge/story/ au format NNN-<f|r|t>-<slug>, livraison lue dans git",
+                        "Commandes de QA lues dans le CLAUDE.md ou l'AGENTS.md du projet, référence dédiée pour Sylius"
                     ],
                     "offers": {
                         "@type": "Offer",
@@ -100,7 +100,7 @@
                             "name": "Quels sont les trois tracks de Forge ?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Le track feature couvre la valeur utilisateur (feature-pitch → feature-plan → feature-implem). Le track refacto restructure le code à comportement figé (refactor-plan → refactor-implem). Le track tech traite la performance, la résilience, l'observabilité et la sécurité (tech-plan → tech-implem). Le track ne change pas les phases traversées, seulement les skills appelées en phase 1 (cadrer) et en phase 2 (implémenter) : les trois partagent la même phase 3 de clôture, review → sync → commit."
+                                "text": "Le track feature couvre la valeur utilisateur (feature-pitch → plan → implem). Le track refacto restructure le code à comportement figé (plan → implem, avec un verrou de tests de caractérisation). Le track tech traite la performance, la résilience, l'observabilité et la sécurité (plan → implem, avec une baseline mesurée). /forge:plan et /forge:implem servent les trois tracks : le type vient du dossier de la story (f, r ou t). Les trois partagent la même clôture : review → sync → release."
                             }
                         },
                         {
@@ -108,7 +108,7 @@
                             "name": "Faut-il passer par tout le pipeline pour un simple bugfix ?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Non. Le track fast couvre les changements de moins de 3 fichiers, sans migration ni impact transverse : on code, on passe la QA du stack, puis /forge:commit. Pas de pitch pour un typo."
+                                "text": "Non. Le track fast couvre les changements de moins de 3 fichiers, sans migration ni impact transverse : on code, on passe la QA du projet, puis /forge:commit. Pour une petite feature, le pitch suffit : feature-pitch → implem → review → release, sans plan."
                             }
                         },
                         {
@@ -116,7 +116,7 @@
                             "name": "Forge est-il lié à un langage ou un framework ?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Non, le pipeline est stack-agnostique. Il détecte le stack du projet via composer.json ou package.json et charge les conventions QA, sécurité et performance correspondantes (Symfony, Sylius…)."
+                                "text": "Non, le pipeline est stack-agnostique. Les commandes de QA et de test viennent du CLAUDE.md ou de l'AGENTS.md du projet, ou de ses manifestes ; sans source, Forge les demande. Un projet Sylius charge en plus une courte référence de pièges propres à Sylius 2."
                             }
                         }
                     ]
@@ -135,7 +135,7 @@
     <a class="nav__brand" href="#top">
         <span class="nav__dot" aria-hidden="true"></span>
         <span class="nav__name">FORGE</span>
-        <span class="nav__version" data-forge-version>v8.4.0</span>
+        <span class="nav__version" data-forge-version>v9.0.0</span>
     </a>
     <button class="nav__burger" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Ouvrir le menu">
         <span class="nav__burger-bar" aria-hidden="true"></span>
@@ -145,7 +145,6 @@
     <div class="nav__links" id="nav-menu">
         <a href="#pipeline">Pipeline</a>
         <a href="#skills">Skills</a>
-        <a href="#board">Forge Board</a>
         <a href="/docs/">Documentation</a>
         <a class="is-mono" href="https://github.com/gabrielmustiere/forge">GitHub ↗</a>
     </div>
@@ -156,7 +155,7 @@
     <div class="hero__inner">
         <p class="hero__eyebrow"><span class="hero__dot" aria-hidden="true"></span>PLUGIN CLAUDE CODE · STACK-AGNOSTIQUE</p>
         <h1>Le pipeline de développement, <em>de l'idée à la release</em>.</h1>
-        <p class="hero__lead">Forge pilote tout le cycle de développement en étapes courtes, validées une à une. Chaque étape produit un artefact markdown qui alimente la suivante — on n'avance jamais sans validation explicite.</p>
+        <p class="hero__lead">Forge pilote tout le cycle de développement en étapes courtes. Chaque étape produit un artefact markdown qui alimente la suivante : vous lancez chaque commande, vous relisez chaque document, et rien n'entre dans git sans votre accord.</p>
         <div class="hero__cmd" aria-hidden="true">
             <span class="hero__cmd-prompt">❯</span>
             <span class="hero__cmd-text" data-cmd="/forge:feature-pitch checkout-express"></span>
@@ -168,7 +167,7 @@
         </div>
         <ul class="hero__facts">
             <li>3 tracks symétriques</li>
-            <li>28 skills</li>
+            <li>20 skills</li>
             <li>Apache 2.0</li>
         </ul>
     </div>
@@ -202,7 +201,7 @@
                 <p class="card__mono card__mono--dim">/plugin marketplace update forge → /reload-plugins</p>
             </div>
         </div>
-        <p class="section__note">Prérequis, concepts, référence des 28 skills, configuration des permissions et dépannage : voir la <a href="/docs/">documentation complète</a>.</p>
+        <p class="section__note">Prérequis, concepts, référence des 20 skills, configuration des permissions et dépannage : voir la <a href="/docs/">documentation complète</a>.</p>
     </section>
 
     <section class="section" id="pipeline" aria-labelledby="pipeline-title">
@@ -210,34 +209,39 @@
             <span class="section__num" aria-hidden="true">02</span>
             <h2 id="pipeline-title">Le pipeline</h2>
         </div>
-        <p class="section__intro">Quatre phases dans le temps, trois tracks symétriques selon la nature du changement. Chaque étape produit un artefact (<code>pitch.md</code>, <code>plan.md</code>, <code>review.md</code>…) validé par un
-            <code>ok</code> explicite avant de passer à la suivante.</p>
+        <p class="section__intro">Quatre phases dans le temps, trois tracks symétriques selon la nature du changement. Chaque étape produit un artefact (<code>pitch.md</code>, <code>plan.md</code>…) que vous relisez dans le working tree : les ateliers posent leurs
+            hypothèses et 3 ou 4 vraies questions, puis écrivent sans attendre de « go ».</p>
 
         <div class="phase">
             <div class="phase__head">
                 <span class="badge badge--accent">PHASE 0</span>
-                <h3 class="phase__label">Poser le décor — une fois, documents vivants</h3>
+                <h3 class="phase__label">Poser le décor — une fois par projet</h3>
             </div>
-            <ul class="phase__items phase__items--4">
+            <ul class="phase__items phase__items--5">
                 <li class="node">
                     <p class="node__name">vision</p>
-                    <p class="node__desc">Cap produit, personas, non-négociables</p>
+                    <p class="node__desc">Problème, audience, North Star, anti-objectifs</p>
                     <p class="node__out">→ forge/vision.md</p>
                 </li>
                 <li class="node">
                     <p class="node__name">product-backlog</p>
-                    <p class="node__desc">Stories priorisées, prêtes à cadrer</p>
+                    <p class="node__desc">Domaines, parcours, backlog MVP/V2/V3 et dette</p>
                     <p class="node__out">→ forge/product-backlog.md</p>
                 </li>
                 <li class="node">
                     <p class="node__name">stack</p>
-                    <p class="node__desc">Choix techniques et conventions de code</p>
+                    <p class="node__desc">Ce que le dépôt ne dit pas : hébergement, environnements, secrets, CI</p>
                     <p class="node__out">→ forge/stack.md</p>
                 </li>
                 <li class="node">
                     <p class="node__name">agents-md</p>
                     <p class="node__desc">Commandes et conventions du dépôt, lues par tous les agents</p>
                     <p class="node__out">→ AGENTS.md</p>
+                </li>
+                <li class="node">
+                    <p class="node__name">rules</p>
+                    <p class="node__desc">Règles scopées à une zone du code, dont les leçons de sync</p>
+                    <p class="node__out">→ .claude/rules/</p>
                 </li>
             </ul>
         </div>
@@ -254,23 +258,25 @@
                     <h4 class="node__title">Track Feature</h4>
                     <p class="node__sub">Valeur utilisateur (user-facing)</p>
                     <ol class="node__steps">
-                        <li class="opt">(feature-interview → brief.md)</li>
                         <li>feature-pitch <span class="out">→ pitch.md</span></li>
-                        <li>feature-plan <span class="out">→ plan.md</span></li>
+                        <li class="opt">(mode découverte si le besoin est flou)</li>
+                        <li>plan <span class="out">→ plan.md</span></li>
                     </ol>
                 </li>
                 <li class="node">
                     <h4 class="node__title">Track Refacto</h4>
                     <p class="node__sub">Comportement figé, code restructuré</p>
                     <ol class="node__steps">
-                        <li>refactor-plan <span class="out">→ plan.md</span></li>
+                        <li>plan <span class="out">→ plan.md</span></li>
+                        <li class="opt">(tests de caractérisation)</li>
                     </ol>
                 </li>
                 <li class="node">
                     <h4 class="node__title">Track Tech</h4>
                     <p class="node__sub">Perf, résilience, observabilité, sécu</p>
                     <ol class="node__steps">
-                        <li>tech-plan <span class="out">→ plan.md</span></li>
+                        <li>plan <span class="out">→ plan.md</span></li>
+                        <li class="opt">(métrique cible et baseline)</li>
                     </ol>
                 </li>
             </ul>
@@ -281,22 +287,22 @@
         <div class="phase">
             <div class="phase__head">
                 <span class="badge badge--accent">PHASE 2</span>
-                <h3 class="phase__label">Implémenter — la skill du track choisi</h3>
+                <h3 class="phase__label">Implémenter — une skill, le type de la story décide</h3>
             </div>
             <ul class="phase__items">
                 <li class="node">
-                    <p class="node__name">feature-implem</p>
-                    <p class="node__desc">Le plan devient code fonctionnel</p>
-                    <p class="node__out">→ code + migrations + tests</p>
+                    <p class="node__name">implem · f</p>
+                    <p class="node__desc">Le plan devient code, étapes enchaînées d'une traite</p>
+                    <p class="node__out">→ code + tests</p>
                 </li>
                 <li class="node">
-                    <p class="node__name">refactor-implem</p>
-                    <p class="node__desc">Structure revue, comportement intact</p>
+                    <p class="node__name">implem · r</p>
+                    <p class="node__desc">Verrou de caractérisation d'abord, comportement intact</p>
                     <p class="node__out">→ code restructuré + tests</p>
                 </li>
                 <li class="node">
-                    <p class="node__name">tech-implem</p>
-                    <p class="node__desc">Brique posée, effet mesuré</p>
+                    <p class="node__name">implem · t</p>
+                    <p class="node__desc">Baseline mesurée, puis effet mesuré</p>
                     <p class="node__out">→ code + mesures</p>
                 </li>
             </ul>
@@ -312,28 +318,28 @@
             <ol class="phase__items phase__items--5">
                 <li class="node">
                     <p class="node__name">review</p>
-                    <p class="node__desc">Sécu, régressions, conformité au plan</p>
+                    <p class="node__desc">Le diff jugé contre le pitch et le plan</p>
                     <p class="node__out">→ verdict</p>
                 </li>
                 <li class="node">
                     <p class="node__name">sync</p>
-                    <p class="node__desc">Les écarts relevés, la doc rattrape le code réel</p>
-                    <p class="node__out">→ docs réalignées + report.md</p>
+                    <p class="node__desc">Pitch réaligné, critères cochés, story marquée livrée, dette et leçons promues</p>
+                    <p class="node__out">→ Statut : livrée</p>
                 </li>
                 <li class="node">
                     <p class="node__name">user-doc</p>
-                    <p class="node__desc">Optionnel, track feature — la doc pour l'utilisateur final</p>
+                    <p class="node__desc">Optionnel, si l'écran a changé — la doc pour l'utilisateur final</p>
                     <p class="node__out">→ documentation/</p>
                 </li>
                 <li class="node">
-                    <p class="node__name">commit</p>
-                    <p class="node__desc">Message conventionnel, rebase strict</p>
-                    <p class="node__out">→ commit + push</p>
+                    <p class="node__name">release</p>
+                    <p class="node__desc">Fin de story par défaut : commit, version et tag en une passe</p>
+                    <p class="node__out">→ commit + tag + CHANGELOG.md</p>
                 </li>
                 <li class="node">
-                    <p class="node__name">release</p>
-                    <p class="node__desc">Optionnel, quand on publie une version — pas à chaque story</p>
-                    <p class="node__out">→ tag + CHANGELOG.md + release GitHub</p>
+                    <p class="node__name">commit</p>
+                    <p class="node__desc">À la place de release, pour livrer sans version</p>
+                    <p class="node__out">→ commit + push</p>
                 </li>
             </ol>
         </div>
@@ -344,8 +350,16 @@
                 <p>Compteur global <code>NNN-&lt;f|r|t&gt;-&lt;slug&gt;</code> : le tri lexicographique donne la timeline du projet. Ex : <code>042-f-checkout-express/</code></p>
             </div>
             <div class="note">
+                <h3 class="note__title">La livraison se lit dans git</h3>
+                <p>Une story est livrée quand son pitch (ou son plan, en refacto et en tech) porte <code>Statut : livrée</code> dans un commit. <code>git log -S</code> et <code>git tag --contains</code> retrouvent le commit et la version.</p>
+            </div>
+            <div class="note">
+                <h3 class="note__title">Petite story — sans plan</h3>
+                <p>Une feature courte, une règle : <code>feature-pitch</code> → <code>implem</code> → <code>review</code> → <code>release</code>. <code>/forge:implem</code> accepte une story qui n'a qu'un pitch.</p>
+            </div>
+            <div class="note">
                 <h3 class="note__title">Track fast — bugfix express</h3>
-                <p>Moins de 3 fichiers, pas de migration ni d'impact transverse : on code, QA du stack, puis <code>/forge:commit</code>. Pas de pitch pour un typo.</p>
+                <p>Moins de 3 fichiers, pas de migration ni d'impact transverse : on code, QA du projet, puis <code>/forge:commit</code>. Pas de pitch pour un typo.</p>
             </div>
         </div>
     </section>
@@ -355,13 +369,13 @@
             <span class="section__num" aria-hidden="true">03</span>
             <h2 id="skills-title">Les skills</h2>
         </div>
-        <p class="section__intro">Vingt-cinq skills rangées par phase — le track choisi décide desquelles vous appelez en phases 1 et 2. Perdu en cours de route ? <code>/forge:help</code> est le GPS du pipeline.</p>
+        <p class="section__intro">Vingt skills rangées par phase. <code>/forge:plan</code> et <code>/forge:implem</code> servent les trois tracks : le type vient du dossier de la story. Perdu en cours de route ? <code>/forge:help</code> dit quelle commande taper.</p>
         <div class="skills">
 
             <section class="skill-group" aria-labelledby="grp-phase0">
                 <div class="skill-group__head">
                     <h3 class="skill-group__title" id="grp-phase0">Phase 0 — Poser le décor</h3>
-                    <p class="skill-group__sub">Documents vivants · 4 modes : Création / Enrichir / Éditer / Pivot</p>
+                    <p class="skill-group__sub">Une fois par projet, puis tenus à jour par sync</p>
                 </div>
                 <dl class="skill-group__list">
                     <div class="skill">
@@ -370,15 +384,19 @@
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:product-backlog</code></dt>
-                        <dd class="skill__desc">Traduit la vision en domaines, capacités, parcours et backlog priorisé MVP/V2/V3, avec avancement coché → forge/product-backlog.md</dd>
+                        <dd class="skill__desc">Traduit la vision en domaines, capacités, parcours et backlog priorisé MVP/V2/V3, cases dérivées des stories livrées, section Dette → forge/product-backlog.md</dd>
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:stack</code></dt>
-                        <dd class="skill__desc">Cartographie la stack technique — chaque techno prouvée par un fichier source → forge/stack.md</dd>
+                        <dd class="skill__desc">Consigne ce que le dépôt ne dit pas : hébergement, environnements, secrets, CI, contraintes → forge/stack.md</dd>
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:agents-md</code></dt>
-                        <dd class="skill__desc">Génère ou migre l'AGENTS.md, lu par tous les agents : analyse du codebase + principes comportementaux</dd>
+                        <dd class="skill__desc">Écrit l'AGENTS.md, lu par tous les agents, et son pont CLAUDE.md ; amorce un projet neuf</dd>
+                    </div>
+                    <div class="skill">
+                        <dt class="skill__cmd"><code>/forge:rules</code></dt>
+                        <dd class="skill__desc">Écrit les règles .claude/rules/ scopées par paths, dont celles tirées des leçons de sync</dd>
                     </div>
                 </dl>
             </section>
@@ -386,28 +404,20 @@
             <section class="skill-group" aria-labelledby="grp-cadrer">
                 <div class="skill-group__head">
                     <h3 class="skill-group__title" id="grp-cadrer">Phase 1 — Cadrer</h3>
-                    <p class="skill-group__sub">Formaliser l'intention · une seule ligne selon le track choisi</p>
+                    <p class="skill-group__sub">Hypothèses d'abord, 3 ou 4 questions, puis écriture</p>
                 </div>
                 <dl class="skill-group__list">
                     <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:feature-interview</code></dt>
-                        <dd class="skill__desc">Feature (optionnel) — découvre un besoin flou par interview guidée, ancrée sur le code existant → brief.md</dd>
-                    </div>
-                    <div class="skill">
                         <dt class="skill__cmd"><code>/forge:feature-pitch</code></dt>
-                        <dd class="skill__desc">Feature — cadre l'idée et challenge l'alignement vision/backlog → pitch.md</dd>
+                        <dd class="skill__desc">Feature — règles métier, critères d'acceptation, hors scope → pitch.md. Mode découverte quand le besoin est flou</dd>
                     </div>
                     <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:feature-plan</code></dt>
-                        <dd class="skill__desc">Feature — plan technique : archi, données, contrats, migration, tests → plan.md</dd>
+                        <dt class="skill__cmd"><code>/forge:plan</code></dt>
+                        <dd class="skill__desc">Plan technique d'une feature (f), d'un refacto (r) ou d'une évolution technique (t) → plan.md</dd>
                     </div>
                     <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:refactor-plan</code></dt>
-                        <dd class="skill__desc">Refacto — cadrage + tests de caractérisation à poser comme verrou → plan.md</dd>
-                    </div>
-                    <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:tech-plan</code></dt>
-                        <dd class="skill__desc">Tech — cadrage avec métrique cible chiffrée + baseline + kill switch → plan.md</dd>
+                        <dt class="skill__cmd"><code>/forge:grill</code></dt>
+                        <dd class="skill__desc">Éprouve une idée ou un document en arbre de décision, sans rien écrire</dd>
                     </div>
                 </dl>
             </section>
@@ -415,20 +425,12 @@
             <section class="skill-group" aria-labelledby="grp-implementer">
                 <div class="skill-group__head">
                     <h3 class="skill-group__title" id="grp-implementer">Phase 2 — Implémenter</h3>
-                    <p class="skill-group__sub">Étapes courtes, QA du projet après chacune</p>
+                    <p class="skill-group__sub">Les étapes s'enchaînent, QA du projet après chacune</p>
                 </div>
                 <dl class="skill-group__list">
                     <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:feature-implem</code></dt>
-                        <dd class="skill__desc">Feature — implémentation guidée sous-tâche par sous-tâche, QA continue</dd>
-                    </div>
-                    <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:refactor-implem</code></dt>
-                        <dd class="skill__desc">Refacto — exécution verrou-tests-d'abord, étapes incrémentales réversibles</dd>
-                    </div>
-                    <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:tech-implem</code></dt>
-                        <dd class="skill__desc">Tech — exécution : baseline, kill switch, mesure après chaque étape</dd>
+                        <dt class="skill__cmd"><code>/forge:implem</code></dt>
+                        <dd class="skill__desc">Exécute le plan d'une traite ; verrou de caractérisation en r, baseline en t ; coche les étapes et consigne les écarts dans le plan</dd>
                     </div>
                 </dl>
             </section>
@@ -441,94 +443,63 @@
                 <dl class="skill-group__list">
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:review</code></dt>
-                        <dd class="skill__desc">Code review du diff : sécu, qualité, conformité au plan, non-régression → verdict (review.md si un point reste ouvert)</dd>
+                        <dd class="skill__desc">Juge le diff contre le pitch et le plan, rend un verdict ; review.md gardé seulement si un point reste ouvert</dd>
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:sync</code></dt>
-                        <dd class="skill__desc">Relève les écarts entre l'intention et le livré, réaligne pitch/plan et les docs projet (vision, stack, product-backlog, glossaire), coche les critères → écarts, dette et leçons dans report.md</dd>
-                    </div>
-                    <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:user-doc</code></dt>
-                        <dd class="skill__desc">Optionnel, track feature : documentation fonctionnelle Diataxis de la feature livrée, chaque cas prouvé par le code, captures prises dans l'app → documentation/</dd>
+                        <dd class="skill__desc">Réaligne le pitch, coche les critères, marque la story livrée, met à jour backlog, vision, stack et glossaire, déplace la dette, propose les leçons en règles</dd>
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:commit</code></dt>
-                        <dd class="skill__desc">Message Conventional Commits en français (l'intention), commit + push — vient en dernier</dd>
+                        <dd class="skill__desc">Conventional Commit en français, rebase (jamais de merge), push</dd>
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:release</code></dt>
-                        <dd class="skill__desc">Optionnel, quand on publie une version : CHANGELOG.md et version amendés dans le dernier commit, tag SemVer annoté dessus, release GitHub — sans commit de release</dd>
+                        <dd class="skill__desc">Commit, version, CHANGELOG, tag et release GitHub en une validation — amende le dernier commit local plutôt que d'en créer un</dd>
                     </div>
                 </dl>
             </section>
 
             <section class="skill-group" aria-labelledby="grp-utils">
                 <div class="skill-group__head">
-                    <h3 class="skill-group__title" id="grp-utils">Utilitaires</h3>
-                    <p class="skill-group__sub">Hors pipeline</p>
+                    <h3 class="skill-group__title" id="grp-utils">Transverses</h3>
+                    <p class="skill-group__sub">À tout moment</p>
                 </div>
                 <dl class="skill-group__list">
                     <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:help</code></dt>
-                        <dd class="skill__desc">Sommaire du pipeline, tracks, skills et artefacts — le GPS</dd>
-                    </div>
-                    <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:rules</code></dt>
-                        <dd class="skill__desc">Écrit les règles projet paths-scopées dans .claude/rules/ — chargées seulement sur la zone concernée</dd>
-                    </div>
-                    <div class="skill">
                         <dt class="skill__cmd"><code>/forge:adr</code></dt>
-                        <dd class="skill__desc">Rédige un Architecture Decision Record MADR léger → forge/adr/NNNN-slug.md</dd>
-                    </div>
-                    <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:status</code></dt>
-                        <dd class="skill__desc">Point de situation à la reprise : ce qui est en cours, où ça s'est arrêté, par quoi reprendre</dd>
-                    </div>
-                    <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:grill</code></dt>
-                        <dd class="skill__desc">Passe une idée, une décision ou un plan au gril, une réponse recommandée par question — n'écrit rien</dd>
+                        <dd class="skill__desc">Architecture Decision Record → forge/adr/NNNN-slug.md</dd>
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:estimate</code></dt>
-                        <dd class="skill__desc">Chiffre le temps « tout compris » d'une story à facturer, en heures → estimate.md</dd>
+                        <dd class="skill__desc">Temps « tout compris » d'une story, en heures, avec et sans IA → estimate.md</dd>
                     </div>
                     <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:test-scenario</code></dt>
-                        <dd class="skill__desc">Joue un scénario utilisateur en live via Playwright MCP</dd>
+                        <dt class="skill__cmd"><code>/forge:status</code></dt>
+                        <dd class="skill__desc">Point de situation en lecture seule, et la commande pour reprendre</dd>
                     </div>
                     <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:doc-feature</code></dt>
-                        <dd class="skill__desc">Cartographie une feature existante (legacy) → forge/feature-map/NNN-slug/overview.md</dd>
+                        <dt class="skill__cmd"><code>/forge:user-doc</code></dt>
+                        <dd class="skill__desc">Documentation utilisateur Diataxis d'une feature livrée, au standard documentation/</dd>
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:glossary</code></dt>
-                        <dd class="skill__desc">Glossaire fonctionnel de l'app, pour qui ne lit pas le code : seulement ce qu'on voit à l'écran, libellés exacts → forge/glossaire.md, tenu à jour par sync</dd>
+                        <dd class="skill__desc">Glossaire fonctionnel : seulement ce qu'on voit à l'écran → forge/glossaire.md, tenu à jour par sync</dd>
                     </div>
                     <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:backfill-metadata</code></dt>
-                        <dd class="skill__desc">Reconstruit le metadata.json des stories antérieures depuis l'historique git — jamais de date inventée</dd>
+                        <dt class="skill__cmd"><code>/forge:help</code></dt>
+                        <dd class="skill__desc">Quelle commande taper maintenant</dd>
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:migrate-forge</code></dt>
-                        <dd class="skill__desc">Migre un projet resté sur l'ancien docs/ (v7) vers forge/ : git mv, historique conservé, chemins réécrits — une fois par projet</dd>
+                        <dd class="skill__desc">Une fois par projet : déplace l'atelier de docs/ vers forge/, historique git conservé</dd>
                     </div>
                 </dl>
             </section>
 
         </div>
-        <p class="section__note">Inventaire complet : <a href="https://github.com/gabrielmustiere/forge/blob/main/plugins/forge/SKILLS.md">plugins/forge/SKILLS.md</a> · Le workflow détecte le stack (Symfony, Sylius…) via <code>composer.json</code> /
-            <code>package.json</code> et charge les bonnes conventions QA, sécu et perf.</p>
-    </section>
-
-    <section class="section" id="board" aria-labelledby="board-title">
-        <div class="section__head">
-            <span class="section__num" aria-hidden="true">04</span>
-            <h2 id="board-title">Forge Board — le projet lié</h2>
-        </div>
-        <p class="section__intro">Un tableau kanban qui scanne les stories produites par le workflow et projette chacune en carte le long d'un pipeline visuel — pour répondre en quelques
-            secondes à « où en est le projet X ? ». Application Symfony 8 développée avec ce plugin, hébergée dans son propre dépôt.</p>
-        <p class="section__note">Le Board lit pour l'instant la convention de Forge 7 (<code>docs/story/</code>) : un projet migré vers <code>forge/story/</code> (Forge 8) n'y apparaît qu'une fois le Board mis à jour.</p>
-        <p class="section__note">Code, stack et installation : <a href="https://github.com/gabrielmustiere/forge-board">gabrielmustiere/forge-board</a></p>
+        <p class="section__note">Inventaire complet : <a href="https://github.com/gabrielmustiere/forge/blob/main/plugins/forge/SKILLS.md">plugins/forge/SKILLS.md</a> · Les anciens noms de la v8 (<code>feature-plan</code>, <code>tech-implem</code>, <code>feature-interview</code>…) redirigent vers <code>/forge:plan</code>,
+            <code>/forge:implem</code> et <code>/forge:feature-pitch</code> jusqu'en v10.</p>
     </section>
 </main>
 

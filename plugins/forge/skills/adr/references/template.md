@@ -1,82 +1,87 @@
-# Template ADR — MADR léger
+# Gabarit d'ADR — MADR léger
 
-Format à appliquer pour `forge/adr/NNNN-<slug>.md`. Conserver l'ordre des sections — un futur lecteur navigue par section.
+Format de `forge/adr/NNNN-<slug>.md`. L'ordre des sections est fixe : le lecteur navigue par
+section. Les `<placeholder>` se remplacent entièrement, les commentaires `<!-- … -->` se retirent.
 
 ```markdown
 # ADR-NNNN — <Titre court et factuel>
 
-- **Statut** : proposed | accepted | superseded by ADR-XXXX
-- **Date** : YYYY-MM-DD
-- **Déciders** : <noms ou rôles, optionnel>
-- **Story liée** : `forge/story/NNN-<f|r|t>-slug/` (optionnel — vide si ADR standalone)
+- **Statut** : <proposed | accepted | superseded by ADR-XXXX>
+- **Date** : <AAAA-MM-JJ>
+- **Déciders** : <noms ou rôles ; ligne retirée si inconnue>
+- **Story liée** : `forge/story/NNN-x-slug/` <!-- vide si l'ADR n'a pas de story -->
 
 ## Contexte
 
-Quel signal a déclenché cette décision ? Quel problème on cherche à résoudre ? Quelles contraintes (techniques, organisationnelles, légales, deadline) cadrent le choix ?
-
-3 à 6 phrases. Un lecteur qui ne connaît rien au projet doit comprendre **pourquoi on a dû trancher**.
+<!-- 3 à 6 phrases. Le signal qui a obligé à trancher, le problème, les contraintes (techniques,
+organisationnelles, légales, délai), ce qui est hors du périmètre de la décision. Un lecteur qui
+ne connaît pas le projet comprend pourquoi il fallait choisir. En `proposed` : la branche restée
+ouverte. -->
 
 ## Decision drivers
 
-Critères de choix ordonnés par importance. 2 à 5 max.
+<!-- 2 à 5, du plus important au moins important. -->
 
-- **Driver 1** — formulation courte (ex: "tenir 10k req/s en pointe")
-- **Driver 2** — …
-- **Driver 3** — …
+1. <Driver — formulation courte, ex. « tenir 10 000 requêtes/s en pointe »>
+2. <Driver>
 
 ## Options considérées
 
 ### Option A — <nom court>
 
-Description en 2-3 phrases : composant, ce que ça change concrètement, opérabilité, coût.
+<2 ou 3 phrases : le composant, ce qui change concrètement, l'exploitation, le coût.>
 
-- Aligne avec **Driver 1** : <oui/non/partiel + pourquoi>
-- Aligne avec **Driver 2** : <…>
-- Coût / trade-off : <…>
+- Driver 1 : <oui | non | partiel> — <pourquoi>
+- Driver 2 : <…>
+- Compromis : <réversibilité, coût de migration, expertise interne, dette>
 
 ### Option B — <nom court>
 
-Idem.
+<Idem.>
 
-### Option C — Statu quo (si pertinent)
+### Option C — Statu quo
 
-Ne rien changer. Pourquoi c'est tentant, pourquoi c'est insuffisant.
+<Ne rien changer : pourquoi c'est tentant, pourquoi c'est insuffisant au regard des drivers.>
 
 ## Décision
 
 **Option retenue : <A | B | …>**
 
-Justification accrochée aux drivers — pas de "parce que c'est mieux". Exemple : "Option A retenue car elle est la seule à satisfaire Driver 1 sans alourdir l'opérabilité (Driver 3). Le coût d'apprentissage (trade-off) est jugé acceptable car l'équipe a déjà manipulé Redis sur le projet X."
+<La justification par les drivers. Ex. : « A est la seule à satisfaire le driver 1 sans alourdir
+l'exploitation (driver 3) ; le coût d'apprentissage est accepté car l'équipe utilise déjà Redis
+sur le projet X. »>
 
 ## Conséquences
 
 **Positives**
 
 - <Ce que la décision permet ou simplifie>
-- <…>
 
 **Négatives / coûts assumés**
 
-- <Latence, dépendance opérationnelle, surcoût, courbe d'apprentissage, dette potentielle>
-- <…>
+- <Latence, dépendance d'exploitation, surcoût, apprentissage, dette>
 
 **Suites obligatoires**
 
-- [ ] <Action concrète induite — migration, dashboard, runbook, ADR de suivi>
-- [ ] <…>
+- [ ] <Action concrète induite : migration, tableau de bord, runbook, ADR de suivi>
 
 ## Links
 
-- Artifact source : `forge/story/NNN-<f|r|t>-slug/plan.md` (ou `pitch.md`, `review.md`, `report.md`)
-- ADR superseded : ADR-XXXX (si applicable)
-- ADR liés : ADR-YYYY (dépendances ou contraintes — si applicable)
-- Références externes : docs framework, RFC, post-mortem
+- Document source : `forge/story/NNN-x-slug/<pitch | plan | review | report>.md`
+- Remplace : ADR-XXXX <!-- ou « Remplacé par : ADR-YYYY » sur l'ancien -->
+- ADR liés : ADR-YYYY <!-- dépendances, contraintes -->
+- Références externes : <documentation, RFC, post-mortem>
 ```
+
+Une ligne de `Links` sans objet se retire ; la section reste, avec « Aucun » si tout est vide.
 
 ## Règles de rédaction
 
-- **Titre factuel et court** : `0007-cache-sessions-redis` plutôt que `0007-on-choisit-redis`. Le titre doit décrire la décision, pas le processus.
-- **Pas de superlatifs** : "la meilleure solution" → bannir. Une option est retenue **par rapport à des drivers**, pas dans l'absolu.
-- **Pas de futurologie** : ne pas écrire "on pourra plus tard…" sans tâche concrète associée. Si une suite est obligatoire, elle va dans **Suites obligatoires** (cochable). Si elle est hypothétique, ne pas la mentionner.
-- **Statut `superseded`** : éditer l'ADR ancien pour passer son statut à `superseded by ADR-NNNN`, et lier le nouveau dans la section `Links` de l'ancien. L'ancien ADR n'est jamais supprimé — il reste lisible pour comprendre la trajectoire.
-- **Markdown valide** : table d'index dans `README.md` triée par numéro croissant, lignes de table alignées si possible.
+- **Titre factuel** : il décrit la décision, pas le processus (`Cache des sessions en Redis`, pas
+  `On choisit Redis`).
+- **Pas de superlatif** : « la meilleure solution » n'a pas de sens. Une option est retenue au
+  regard des drivers, pas dans l'absolu.
+- **Pas de futurologie** : pas de « on pourra plus tard… » sans tâche concrète. Une suite
+  obligatoire va dans « Suites obligatoires », cochable ; une suite hypothétique ne s'écrit pas.
+- **Un ADR remplacé reste lisible** : il garde son texte, change de statut et pointe vers son
+  successeur. On comprend ainsi la trajectoire.

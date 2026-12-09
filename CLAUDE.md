@@ -7,7 +7,7 @@ Ce dépôt héberge **deux sujets distincts** qui cohabitent :
 1. **La marketplace `forge`** — un catalogue de plugins Claude Code distribué via GitHub (`plugins/`, `.claude-plugin/`). Pas de build ni de runtime : du JSON et du Markdown consommés chez les utilisateurs qui font `/plugin marketplace add gabrielmustiere/forge`.
 2. **Le site public** (`site/`) — deux pages HTML statiques publiées sur [forge.mustiere.fr](https://forge.mustiere.fr) via GitHub Pages : la vitrine du plugin et sa documentation. Aucun build, aucune dépendance.
 
-L'application **Forge Board**, qui projette les stories du workflow forge en kanban, a vécu à la racine de ce dépôt jusqu'au 2026-07-30 ; elle a son propre dépôt depuis : `gabrielmustiere/forge-board`. Aucun fichier Symfony (`src/`, `config/`, `composer.json`…) n'a plus sa place ici.
+L'application **Forge Board** (kanban des stories) a vécu ici jusqu'au 2026-07-30, puis dans `gabrielmustiere/forge-board` ; elle est abandonnée depuis le 2026-12-09. Aucun fichier Symfony n'a sa place ici, et aucun skill ne doit plus en dépendre.
 
 ---
 
@@ -36,8 +36,8 @@ Résolution des `source` dans `marketplace.json` : `metadata.pluginRoot: "./plug
 ### Ajouter une skill au plugin forge
 1. Créer `plugins/forge/skills/<nouveau-skill>/SKILL.md` avec frontmatter `name` + `description`
 2. Bumper `version` dans `plugins/forge/.claude-plugin/plugin.json` (semver) **et** dans `.claude-plugin/marketplace.json`
-3. Ajouter une ligne (skill / rôle) dans `plugins/forge/SKILLS.md`
-4. Mettre à jour le `CHANGELOG.md`
+3. Ajouter une ligne (skill / rôle) dans `plugins/forge/SKILLS.md`, `help`, le site et le README
+4. Mettre à jour le `CHANGELOG.md` et lancer `python3 tools/check-skill-refs.py`
 5. `git push`
 
 ## Conventions du plugin
@@ -45,7 +45,7 @@ Résolution des `source` dans `marketplace.json` : `metadata.pluginRoot: "./plug
 - Kebab-case partout (noms de skills, noms de dossiers) — le `name` YAML du SKILL.md doit matcher le nom du dossier
 - Français dans les `description`
 - Semver dans `plugin.json` et `marketplace.json` (gardés alignés)
-- Frontmatter SKILL.md minimal = `name` + `description`. Champs utiles : `disable-model-invocation`, `user_invocable`, `allowed-tools`, `paths`
+- Frontmatter SKILL.md minimal = `name` + `description`. Comment écrire le corps d'une skill : `.claude/rules/plugin.md`. Champs utiles : `disable-model-invocation`, `user_invocable`, `allowed-tools`, `paths`
 - Substitutions dispo dans le contenu SKILL.md : `$ARGUMENTS`, `$0`, `$1`, `${CLAUDE_SKILL_DIR}`, `${CLAUDE_SESSION_ID}`
 
 ## Piège fréquent (plugin)

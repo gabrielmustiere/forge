@@ -27,8 +27,7 @@ allowed-tools:
 # /forge:migrate-forge — De `docs/` à `forge/`
 
 Jusqu'à la v7, l'atelier forge d'un projet vivait sous `docs/`. Depuis la v8, il vit sous
-`forge/`, et les skills ne lisent plus que cet emplacement (garde partagée :
-`${CLAUDE_SKILL_DIR}/../../references/legacy-docs.md`). Ce skill fait la transition **une fois** :
+`forge/`, et les skills ne lisent plus que cet emplacement. Ce skill fait la transition **une fois** :
 il déplace les artefacts, réécrit les chemins qu'ils contiennent, et relève les références au
 dossier `docs/` qui traînent ailleurs dans le projet.
 
@@ -45,7 +44,7 @@ fichiers que l'utilisateur range lui-même, sur ta proposition.
 | `vision.md`, `vision.md.archive-*` | `forge/vision.md`, `forge/vision.md.archive-*` |
 | `stack.md`, `stack.md.archive-*` | `forge/stack.md`, `forge/stack.md.archive-*` |
 | `product-backlog.md`, `product-backlog.md.archive-*` | `forge/product-backlog.md`, `forge/product-backlog.md.archive-*` |
-| `story/` (tous les dossiers `NNN-<f\|r\|t>-<slug>/`, `metadata.json` compris) | `forge/story/` |
+| `story/` (tous les dossiers `NNN-<f\|r\|t>-<slug>/`, avec tout leur contenu) | `forge/story/` |
 | `adr/` (ADR et index `README.md`) | `forge/adr/` — **sous condition**, voir ci-dessous |
 | `feature-map/` | `forge/feature-map/` — **sous condition**, voir ci-dessous |
 
@@ -62,8 +61,8 @@ Sans marqueur, ils restent où ils sont : il n'y a rien à migrer.
   `/forge:commit`.
 - **Aucune réécriture de contenu** au-delà du préfixe de chemin `docs/` → `forge/`. Pas de
   reformulation, pas de mise au format, pas de correction au passage.
-- **Pas de passe de story.** Un déplacement n'est pas un événement de la story : tu ne rebouges
-  ni `updated` ni le `changelog` des `metadata.json`.
+- **Pas de passe de story.** Un déplacement n'est pas un événement de la story : les fichiers
+  d'une story (un ancien `metadata.json` compris) se déplacent tels quels.
 - **Rien d'écrasé.** Un fichier qui existe déjà sous `forge/` n'est jamais remplacé.
 - **Pas d'historique réécrit.** Un `CHANGELOG.md` raconte le passé : ses entrées publiées gardent
   `docs/`. Tu le signales, tu ne le modifies pas.
@@ -117,7 +116,7 @@ dont F feature / R refacto / T tech`, `N ADR`, `N feature-maps`, archives).
 - un fichier présent des deux côtés (`docs/stack.md` et `forge/stack.md`) → les deux sont montrés,
   l'utilisateur choisit lequel garde la place ;
 - deux stories qui portent **le même numéro** (`docs/story/012-f-…` et `forge/story/012-t-…`) →
-  le compteur est global, un doublon casse `status`, le board et les renvois. Ne renumérote pas
+  le compteur est global, un doublon casse `status` et les renvois. Ne renumérote pas
   d'autorité : signale, et laisse l'utilisateur trancher ;
 - même règle pour les ADR (`NNNN`) et les feature-maps (`NNN`).
 
@@ -209,12 +208,11 @@ entre artefacts (`../../adr/0007-….md`, `../../../src/…`) restent valides sa
 **Dans `forge/`** (d'office, c'est le périmètre validé) : remplace le préfixe `docs/` par `forge/`
 devant un artefact déplacé, et nulle part ailleurs. Sur tout l'atelier, ce sont des dizaines ou des
 centaines d'occurrences : passe par **une seule commande scriptée**, pas par `Edit` (qui ne
-connaît pas les regex et multiplierait les appels et les oublis). Tous les `.md` et `metadata.json`
-de `forge/` sont concernés — les descriptions de changelog d'un `metadata.json` peuvent citer un
-chemin :
+connaît pas les regex et multiplierait les appels et les oublis). Tous les `.md` de `forge/` sont
+concernés :
 
 ```bash
-find forge -type f \( -name '*.md' -o -name 'metadata.json' \) -print0 \
+find forge -type f -name '*.md' -print0 \
   | xargs -0 perl -pi -e 's{(?<![A-Za-z0-9_./-])docs/(?=story/|adr/|feature-map/|vision\.md|stack\.md|product-backlog\.md)}{forge/}g'
 ```
 
@@ -246,11 +244,10 @@ Migration terminée :
 
 Rien n'est commité : `git diff --cached -M --stat` pour relire.
 **Suite** — `/forge:commit` : message attendu `chore(forge): déplacer l'atelier forge de docs/ vers forge/`.
-Selon le cas — `/forge:backfill-metadata` ensuite, si des stories n'ont pas de metadata.json.
 ```
 
-Si le projet est suivi par un outil externe qui lit `docs/story/` (une ancienne version du Forge
-Board, un script maison, une CI), ajoute une ligne : il doit désormais lire `forge/story/`.
+Si le projet est suivi par un outil externe qui lit `docs/story/` (un script maison, une CI),
+ajoute une ligne : il doit désormais lire `forge/story/`.
 
 ## Pièges courants
 
@@ -259,15 +256,7 @@ Board, un script maison, une CI), ajoute une ligne : il doit désormais lire `fo
 - **Migrer par copie** : un `cp` puis `rm` coupe l'historique ; `git log --follow` ne relie plus
   rien. Toujours `git mv`.
 - **Renuméroter pour résoudre une collision** : un numéro de story apparaît dans les branches, les
-  commits, les renvois entre documents et le board. Le changer est une décision de l'utilisateur,
+  commits et les renvois entre documents. Le changer est une décision de l'utilisateur,
   pas un effet de bord de la migration.
-- **Toucher aux `metadata.json` comme à une passe** : la migration ne rebouge pas `updated`. La
-  fraîcheur que calcule `/forge:status` doit rester celle du travail réel.
 - **Oublier les globs** : une règle `.claude/rules/` en `paths: docs/**` ne se chargera plus
   jamais si rien ne vit plus sous `docs/`. C'est la référence la plus facile à manquer.
-
-## Substitutions disponibles
-
-- `$ARGUMENTS` — `--dry-run` pour s'arrêter après le plan.
-- `${CLAUDE_SKILL_DIR}/../../references/legacy-docs.md` — la garde que les autres skills
-  appliquent ; ce skill en est la sortie.

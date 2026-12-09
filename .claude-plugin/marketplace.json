@@ -12,8 +12,8 @@
     {
       "name": "forge",
       "source": "./plugins/forge",
-      "description": "Skills pour les différentes étapes de mon workflow de développement ",
-      "version": "8.4.0",
+      "description": "Pipeline de développement stack-agnostique : du pitch à la release",
+      "version": "9.0.0",
       "category": "development"
     }
   ]

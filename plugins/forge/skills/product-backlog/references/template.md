@@ -1,168 +1,73 @@
 # Format de `forge/product-backlog.md`
 
-```markdown
-# Product Backlog — [Nom du projet]
+````markdown
+# Product Backlog — <Nom du projet>
 
-> Carte des capacités fonctionnelles et backlog priorisé dérivé de `forge/vision.md`.
-
-_Document vivant — enrichi/édité au fil du cycle de vie, refondu lors d'un pivot. Date de dernière mise à jour : AAAA-MM-JJ._
-
-## Changelog
-
-Historique des évolutions structurantes (création, enrichissements, éditions ciblées, pivots). Lecture chronologique. Détails fins dans `git log`.
-
-| Date | Nature | Éléments | Motif |
-|------|--------|----------|-------|
-| AAAA-MM-JJ | Création | — | Backlog initial dérivé de la vision |
-| AAAA-MM-JJ | Enrichir | C3.6, V2/`export-audit-log` | Demande d'export audit (audience admin) |
-| AAAA-MM-JJ | Éditer | `slug-feature-X` | Repriorisation MVP → V2 (dépendance externe) |
-| AAAA-MM-JJ | Pivot | — | Refonte suite au pivot de la vision du AAAA-MM-JJ |
+> Carte des capacités et backlog priorisé, dérivés de `forge/vision.md`.
 
 ## Domaines fonctionnels
 
-| # | Domaine | Résumé en une ligne |
-|---|---------|---------------------|
-| D1 | [Nom] | [Ce que le domaine couvre] |
-| D2 | ... | ... |
+| # | Domaine | Ce qu'il couvre |
+|---|---|---|
+| D1 | <Nom> | <une ligne> |
 
 ## Capacités
 
-### D1 — [Nom du domaine]
+### D1 — <Domaine>
 
 - **C1.1** — <acteur> peut <verbe> <objet métier> (pour <bénéfice>).
-- **C1.2** — ...
-
-### D2 — [Nom du domaine]
-
-- **C2.1** — ...
-
-_(répéter pour chaque domaine)_
 
 ## Parcours utilisateurs principaux
 
-### P1 — [Nom du parcours]
+### P1 — <Nom du parcours>
 
-- **Acteur** : [persona].
-- **Déclencheur** : [ce qui lance].
-- **Étapes** : C1.1 → C1.3 → C2.5 → C3.2.
-- **État final** : [ce qui a changé].
-- **Fréquence** : [estimation].
-
-### P2 — ...
+- **Acteur** : <persona de la vision>.
+- **Déclencheur** : <ce qui lance le parcours>.
+- **Étapes** : C1.1 → C1.3 → C2.5.
+- **État final** : <ce qui a changé>.
+- **Fréquence** : <estimation>. <!-- ajouter « Partiel au MVP : C2.5 en V2. » si besoin -->
 
 ## Règles métier transverses
 
-### Permissions et rôles
-
-- ...
-
-### Workflows et états
-
-- ...
-
-### Contraintes de gestion
-
-- ...
-
-### Exigences réglementaires
-
-- ...
-
-### Conventions transverses
-
-- ...
+<!-- Sous-titres seulement s'ils ont du contenu : Permissions et rôles, Workflows et états, Contraintes de gestion, Exigences réglementaires, Conventions. Sinon « Aucune. » -->
+- <règle valable pour plusieurs capacités>
 
 ## Backlog priorisé
 
-> Les cases sont **dérivées** de `forge/story/*/metadata.json` (champ `backlog` + `delivery`) — ne les coche pas à la main, la prochaine passe les recalculerait. Une case est cochée quand la story est **livrée** (`delivery` présent) ; les états intermédiaires se lisent sur la ligne « Story ».
+> Cases dérivées des stories livrées (`Backlog` et `Statut : livrée` du pitch, dans HEAD) : une case cochée à la main est décochée à la passe suivante.
 
-### MVP — Lancement initial · `3/8 livrées`
+### MVP — <Lancement> · `1/2 livrées`
 
-- [x] `slug-feature-1` — Pitch en une ligne.
-  - Story `042-f-slug-feature-1` · **livrée** v4.3.0
-  - C1.1, C1.2 · P1 · dép. — · Vision : problème principal / audience principale
-- [ ] `slug-feature-2` — Pitch en une ligne.
-  - Story `047-f-slug-feature-2` · **implémentation en cours**
-  - C2.3 · P2 · dép. `slug-feature-1` · Vision : principe X / North Star
-- [ ] `slug-feature-3` — Pitch en une ligne.
-  - Pas encore cadrée
-  - C3.6 · P4 · dép. — · Vision : audience admin
+- [x] `import-clients-csv` — Permettre au commercial d'importer ses clients depuis un CSV. · C1.1, C1.2 · dép. —
+- [ ] `relance-facture-j15` — Relancer automatiquement une facture impayée à J+15. · C2.3 · dép. `import-clients-csv`
 
-### V2 — Court terme post-lancement · `0/5 livrées`
+### V2 — <Court terme> · `0/1 livrées`
 
-- [ ] `slug-feature-4` — Pitch en une ligne.
-  - Pas encore cadrée
-  - C4.1 · P3 · dép. `slug-feature-2` · Vision : horizon V2
+- [ ] `<slug>` — <Pitch en une ligne>. · <capacités> · dép. <slugs ou —>
 
-### V3 — Long terme · `0/3 livrées`
+### V3 — <Long terme>
 
-- [ ] `slug-feature-5` — Pitch en une ligne.
-  - Pas encore cadrée
-  - C5.2 · P5 · dép. — · Vision : North Star long terme
-
-## Couverture
-
-_(dérivé — recalculé à chaque passe, ne pas maintenir à la main)_
-
-### Capacités par horizon
-
-- **MVP** — livrées : C1.1, C1.2 · planifiées : C2.3, C3.6
-- **V2** — livrées : — · planifiées : C4.1
-- **V3** — livrées : — · planifiées : C5.2
-
-### Capacités non couvertes (à challenger)
-
-- C2.4 — pourquoi pas dans le backlog ? (anti-objectif ? obsolète ? oubli ?)
-
-### Parcours supportés
-
-- **P1** : entièrement supporté en MVP — **livré**.
-- **P2** : partiellement supporté en MVP (étapes C2.5 et C3.2 reportées en V2) — en cours.
+Aucune.
 
 ## Notes pour `/forge:feature-pitch`
 
-Pointeurs bruts pour aider le cadrage détaillé : sensibilités identifiées, idées d'écrans esquissées, dépendances externes pressenties. **Ne pas concevoir ici** — juste lister.
-```
+<Pointeurs bruts : sensibilités, écrans esquissés, dépendances externes. Lister, pas concevoir.>
 
----
+## Dette
 
-## Format d'une ligne de backlog
+<!-- Ajoutée par /forge:sync ; cochée à la main ou par la story qui la traite. « Aucune. » sinon. -->
+- [ ] <dette, en une phrase> — story NNN-x-slug
+````
 
-Trois lignes, toujours dans cet ordre. Le contenu est celui des 7 champs de la Phase 5 — seule la mise en forme change.
+## Ligne de backlog
 
 ```markdown
-- [ ] `slug` — Pitch en une ligne.
-  - <ligne d'état>
-  - <capacités> · <parcours> · dép. <dépendances> · Vision : <justification>
+- [ ] `<slug>` — <Pitch en une ligne>. · <capacités> · dép. <dépendances>
 ```
 
-1. **La ligne à cocher** — la case, le slug entre backticks, un tiret cadratin, le pitch en une phrase. Rien d'autre : c'est la ligne qu'on scanne.
-2. **La ligne d'état** — voir ci-dessous. Elle est **dérivée**, jamais saisie.
-3. **La ligne de rattachements** — capacités, parcours, dépendances, justification vision, séparés par ` · `. Un champ vide s'écrit `—`, il ne disparaît pas (la position porte le sens).
-
-Le format liste est imposé par une contrainte technique : une case à cocher Markdown n'est rendue qu'en **début d'item de liste**. Dans une cellule de tableau, `- [ ]` s'affiche en texte brut. C'est pourquoi le backlog priorisé n'est pas une table.
-
-## États : catalogue fermé
-
-La ligne d'état reprend **le vocabulaire de `/forge:status`** (tableau signal → étape de son SKILL.md) — il n'y a pas deux vocabulaires d'avancement dans forge. Sept valeurs, pas une de plus :
-
-| Ligne d'état écrite | Preuve qui la déclenche | Case |
-|---|---|---|
-| `Pas encore cadrée` | aucune story ne porte ce slug en `backlog` | `[ ]` |
-| `Story <dossier>` · **besoin dégrossi** | `brief.md` seul | `[ ]` |
-| `Story <dossier>` · **cadrage fonctionnel fait** | `pitch.md` sans `plan.md` | `[ ]` |
-| `Story <dossier>` · **cadrage technique fait** | `plan.md` | `[ ]` |
-| `Story <dossier>` · **implémentation en cours** | working tree touchant le périmètre du plan | `[ ]` |
-| `Story <dossier>` · **clôture en cours** | entrée `Review` ou `Sync` au changelog du `metadata.json` (ou `review.md` / `report.md` présent), `delivery` absent | `[ ]` |
-| `Story <dossier>` · **livrée** [`vX.Y.Z`] | `delivery` présent | `[x]` |
-
-Règles :
-
-- **La case ne se coche que sur `delivery`.** Une story en revue n'est pas livrée.
-- **Le numéro de version** ne s'affiche que si `delivery.release` existe. Une livraison sans tag est un état valide : `**livrée**`, sans version.
-- **Plusieurs stories pour une ligne** : la ligne d'état affiche **la plus avancée**, et la ligne mentionne les autres dossiers (`Stories 042-f-…, 051-f-…`). La case est cochée dès qu'une story est livrée.
-- **Rien d'inventé** : un état qui ne peut pas être prouvé (métadonnées absentes, dossier illisible) s'écrit `État non déterminé` — ce n'est pas une 8e valeur du catalogue, c'est l'aveu d'une preuve manquante.
-
-## Compteur d'horizon
-
-Le titre de chaque horizon porte un compteur `n/N livrées` — `n` = lignes cochées, `N` = lignes de l'horizon. Il se recalcule au même moment que les cases (jamais séparément, sinon il ment). Un horizon vide n'affiche pas de compteur.
+- Une ligne, un item de liste : une case Markdown ne se rend qu'en début d'item, jamais dans un
+  tableau.
+- Les champs se séparent par ` · `. Sans dépendance : `dép. —`.
+- Pas de ligne d'état sous l'item : l'étape d'une story en cours se lit avec `/forge:status`.
+- Le titre d'horizon porte `n/N livrées` : `n` lignes cochées sur `N`. Horizon vide : pas de
+  compteur, et « Aucune. ».

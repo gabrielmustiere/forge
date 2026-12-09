@@ -1,92 +1,69 @@
 # Squelettes d'`AGENTS.md` et du pont `CLAUDE.md`
 
-Charge ce template au moment de la rédaction. Chaque section ne s'écrit que si tu as la
-matière **prouvée** pour la remplir — une section sans preuve devient une question, pas un
-remplissage au jugé. L'ordre va du plus structurant (ce qu'est le projet) au plus
-opérationnel (comment on y travaille), puis la couche comportementale.
+Une section ne s'écrit que si sa matière est prouvée par un fichier ou donnée par l'utilisateur :
+ces fichiers sont lus à chaque session.
 
-## `AGENTS.md` — la source de vérité
+## `AGENTS.md`
 
-Écrit pour **n'importe quel agent** : aucune mention de mécanisme propre à Claude Code. On dit
-« l'agent », pas « Claude ».
-
-```markdown
+````markdown
 # AGENTS.md
 
 Ce fichier guide les agents de code qui travaillent sur ce dépôt.
 
 ## Nature du projet
 
-[Une à trois phrases : qu'est-ce que ce projet, à quoi il sert, son type
-(application web, CLI, lib, monorepo, marketplace…). Reprends forge/vision.md si présent.]
+<Une à trois phrases : ce qu'est le projet, à quoi il sert, son type. Reprend `forge/vision.md` s'il existe.>
 
-## Stack technique
+## Stack
 
-[Langages, frameworks, bases de données, infra — synthèse courte. Si forge/stack.md existe,
-renvoie vers lui plutôt que de dupliquer : « Stack détaillée : `forge/stack.md` ». Sinon, liste
-l'essentiel prouvé par les manifestes.]
+<L'essentiel en une ou deux lignes ; le détail est dans les manifestes.> Exploitation et contraintes : `forge/stack.md`.
 
 ## Architecture
 
-[Carte mentale du dépôt : dossiers principaux et leur rôle, points d'entrée, frontières entre
-modules. Un arbre commenté est souvent plus clair qu'un paragraphe.]
+<Dossiers principaux et leur rôle, points d'entrée, frontières entre modules. Un arbre commenté vaut mieux qu'un paragraphe.>
 
 ## Commandes
 
-[UNIQUEMENT les commandes réellement présentes — scripts package.json, cibles Makefile,
-scripts composer, justfile, tâches CI. Ne jamais inventer une commande de test ou de build.]
+<!-- Seulement les commandes présentes dans un manifeste, un Makefile ou la CI. -->
+- Installer : `<…>`
+- Lancer : `<…>`
+- Tester : `<…>`
+- Qualité : `<…>`
 
-- **Installer** : `[…]`
-- **Lancer** : `[…]`
-- **Tester** : `[…]`
-- **Lint / format** : `[…]`
-- **Build** : `[…]`
+## Environnement de test
+
+- URL locale : `<https://projet.wip>` <!-- celle que visent les tests navigateur : le domaine du proxy local plutôt que 127.0.0.1 s'il existe -->
+- Comptes de test : `<identifiant>` / `<mot de passe>` (<rôle>) <!-- tirés des fixtures, jamais inventés -->
+- Démarrer l'app : `<commande>` <!-- et les services annexes : base, mails -->
 
 ## Conventions
 
-[Règles de code spécifiques au projet que les manifestes ne disent pas : nommage, structure
-de dossiers imposée, style de commit, langue des commentaires, patterns à suivre ou à éviter.
-Tire-les du code existant et des configs (linters, editorconfig), pas de généralités.]
+<Ce que les manifestes ne disent pas : nommage, structure imposée, style de commit, langue du code et des commentaires. Tiré du code et des configs.>
 
 ## Pièges fréquents
 
-[Optionnel mais précieux : les erreurs qu'un nouveau venu commet sur CE projet. À remplir
-seulement si tu en as repéré dans le code, les configs ou `forge/`.]
+<Les erreurs qu'un nouveau venu commet sur ce projet, seulement celles qu'on a constatées.>
+````
 
-<!-- Section « Principes de travail » : injecter le bloc de references/principes-karpathy.md -->
-```
+## `CLAUDE.md`
 
-## `CLAUDE.md` — le pont
-
-`@AGENTS.md` **en première ligne**, toujours. Le reste n'existe que s'il y a du spécifique
-Claude Code à dire — sinon le fichier s'arrête à l'import.
-
-```markdown
+````markdown
 @AGENTS.md
 
 ## Spécifique Claude Code
 
-[Seulement ce qui nomme un mécanisme de Claude Code. Exemples :]
+- Conventions par zone : `.claude/rules/` (`<zone>.md`), chargées à l'ouverture des fichiers concernés.
+- <Skills, hooks, serveurs MCP, subagents du projet : une ligne chacun.>
+````
 
-- Conventions par zone : `.claude/rules/` (`doctrine.md`, `templates.md`), chargées à
-  l'ouverture des fichiers concernés.
-- [Skills ou slash commands du projet, hooks, serveurs MCP, subagents — une ligne chacun.]
-```
+Sans spécifique, le fichier s'arrête à `@AGENTS.md`. Le renvoi vers `.claude/rules/` appartient au
+pont : les autres agents ne chargent pas ces règles.
 
-Le renvoi vers `.claude/rules/` appartient au pont, pas à `AGENTS.md` : les autres agents ne
-chargent pas ces règles, le renvoi ne leur dirait rien.
+## Rédaction
 
-## Règles de rédaction
-
-- **Court et dense.** Ces fichiers sont lus à chaque session : chaque ligne doit gagner sa
-  place. Vise la concision — pas un pavé exhaustif.
-- **Impératif et concret.** « Lance les tests avec `npm test` » plutôt que « le projet dispose
-  d'une suite de tests ».
-- **Une ligne, un fichier.** Rien ne figure dans les deux : un doublon est lu deux fois par
-  Claude Code et finit par diverger.
-- **Pas de duplication avec les docs vivantes.** Si `forge/stack.md` ou `forge/vision.md`
-  existent, renvoie vers eux au lieu de recopier — ils évoluent, `AGENTS.md` pointe.
-- **Des liens, pas des imports, dans `AGENTS.md`.** Une syntaxe `@chemin` n'est développée que
-  par Claude Code ; pour les autres agents, c'est du texte. Un lien Markdown se lit partout.
-- **Préserver l'existant.** En mise à jour, ne réécris pas les sections que l'utilisateur a
-  rédigées à la main sans le lui signaler — elles encodent souvent un savoir non détectable.
+- Court et impératif : « lance les tests avec `make test` », pas « le projet dispose d'une suite de
+  tests ».
+- Une ligne, un fichier : rien ne figure dans les deux, un doublon est lu deux fois et finit par
+  diverger.
+- `AGENTS.md` renvoie à `forge/stack.md` et `forge/vision.md` au lieu de les recopier.
+- Des liens Markdown, pas des imports `@`, dans `AGENTS.md` : seul Claude Code développe `@chemin`.

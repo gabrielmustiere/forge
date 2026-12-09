@@ -10,6 +10,52 @@ Chaque version porte un **titre** et distingue les **évolutions fonctionnelles*
 
 ## [Unreleased]
 
+## [9.0.0] - 2026-12-09 — Forge allégé
+
+**⚠️ Version majeure.** Forge v8 avait été écrit pour des modèles qu'il fallait guider pas à pas. La v9 garde ce que le
+modèle ne peut pas deviner (vos décisions, vos conventions, vos standards) et retire le reste.
+Elle s'appuie sur l'usage réel : 227 stories sur 16 projets et 6 semaines de sessions.
+
+### ✨ Fonctionnel
+
+- **`/forge:plan` et `/forge:implem` remplacent les six skills par track.** Le type (`f`, `r`,
+  `t`) vient du dossier de la story ou de l'argument. Les anciens noms redirigent jusqu'en v10.
+- **L'implémentation enchaîne toutes les étapes.** Elle ne s'arrête que sur un problème de
+  conception, une QA rouge irréparable ou un choix que le plan n'avait pas prévu. Les étapes se
+  cochent dans le plan, et les écarts y sont consignés avec leur raison.
+- **Ateliers plus courts.** Pitch, plan, vision, backlog et ADR présentent d'abord leurs
+  hypothèses, posent 3 ou 4 vraies questions, puis écrivent sans attendre de « go ».
+- **Mode découverte dans `/forge:feature-pitch`** : un besoin flou n'est plus refusé, il est
+  creusé. `feature-interview` et `brief.md` disparaissent.
+- **Petites stories** : `/forge:implem` accepte une feature qui n'a qu'un pitch.
+- **`/forge:release` ferme la story en une passe** : sur un working tree sale, il commite
+  d'abord, puis amende ce commit avec la version et le tag. Une seule confirmation.
+- **`/forge:sync`** ne réécrit plus le plan, qui garde l'intention. Il marque la story livrée,
+  coche la ligne du backlog, déplace la dette dans `product-backlog.md § Dette` et propose
+  chaque leçon comme règle.
+- **Kill switch facultatif** en évolution technique : une ligne « `git revert` » suffit quand rien
+  de plus n'est justifié.
+- **`forge/stack.md` ne recopie plus les manifestes** : il consigne l'exploitation (hébergement,
+  environnements, secrets, CI).
+- **`AGENTS.md`** n'injecte plus les principes Karpathy et gagne une section « Environnement de
+  test ».
+
+### 🔧 Technique
+
+- **Plus de `metadata.json`.** Le titre vient du H1, les dates de git, le lien backlog d'une
+  ligne d'en-tête du pitch, et la livraison de `> **Statut** : livrée` dans le commit.
+  `git log -S` et `git tag --contains` retrouvent le commit et la version. Les fichiers existants
+  peuvent rester en place, inertes.
+- Supprimés : `doc-feature`, `test-scenario`, `backfill-metadata`, et les références
+  `story-metadata.md`, `next-step.md`, `legacy-docs.md`, `stacks/_detection.md` et
+  `stacks/symfony.md`. Ce dernier imposait des conventions fausses sur les projets réels.
+- Templates raccourcis : le pitch perd « Alignement vision », « User Stories » et « Utilisateurs
+  concernés », le plan perd ses tableaux exhaustifs de fichiers, la review perd « Points
+  positifs ».
+- Ton réécrit sans emphase. Le plugin passe d’environ 12 200 à 4 500 lignes. La doctrine
+  d'écriture des skills vit dans `.claude/rules/plugin.md`.
+- Migration d'un projet resté sous `docs/` : `/forge:migrate-forge`, conservé dans la v9.
+
 ## [8.4.0] - 2026-12-09 — Commande suivante annoncée
 
 ### ✨ Fonctionnel
@@ -840,7 +886,8 @@ _Version entièrement consacrée à **Forge Board** — voir le changelog de [`g
 ### 🔧 Technique
 - **Extraction du plugin `workflow` dans son repo dédié `gabrielmustiere/forge`**, distribué via la marketplace `forge`. L'historique antérieur du plugin reste consultable dans `gabrielmustiere/skills`. Le plugin repart en `2.0.0` pour marquer le nouveau repo dédié.
 
-[Unreleased]: https://github.com/gabrielmustiere/forge/compare/v8.4.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/forge/compare/v9.0.0...HEAD
+[9.0.0]: https://github.com/gabrielmustiere/forge/compare/v8.4.0...v9.0.0
 [8.4.0]: https://github.com/gabrielmustiere/forge/compare/v8.3.1...v8.4.0
 [8.3.1]: https://github.com/gabrielmustiere/forge/compare/v8.3.0...v8.3.1
 [8.3.0]: https://github.com/gabrielmustiere/forge/compare/v8.2.0...v8.3.0

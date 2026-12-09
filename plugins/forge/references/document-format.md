@@ -1,406 +1,125 @@
-# Format des documents (charte partagée)
+# Format des documents de story
 
-Référence partagée par tous les skills qui **produisent un document de story**
-(`/forge:feature-interview`, `/forge:feature-pitch`, `/forge:feature-plan`, `/forge:refactor-plan`, `/forge:tech-plan`,
-`/forge:review`, `/forge:sync`, `/forge:estimate`). Elle décrit le **contrat de format commun** : à quoi sert
-chaque document, dans quel registre il écrit, comment il s'ouvre, et quel nom porte chaque
-section.
+Le contrat commun des documents écrits dans `forge/story/`. Les titres de section sont lus par
+d'autres skills : ils s'écrivent au caractère près.
 
-Objectif : un lecteur qui a lu un document forge sait lire tous les autres. Un skill qui
-consomme un document en amont (`/forge:feature-plan` lit le pitch, `/forge:sync` lit le plan et la review)
-trouve les sections **au nom et au format attendus**, sans deviner.
+## 1. Dossier de story
 
-Le pendant de cette charte est [`story-metadata.md`](story-metadata.md) : elle régit le
-**contenu** des `.md`, l'autre régit la **timeline** dans `metadata.json`. Les deux se lisent
-via `${CLAUDE_SKILL_DIR}/../../references/`.
+`forge/story/NNN-<f|r|t>-<slug>/` — `f` feature, `r` refacto, `t` évolution technique.
 
-## Sommaire
+Allouer un dossier : NNN = 1 + le plus grand numéro parmi les dossiers de `forge/story/` qui
+correspondent à `^(\d{3})-[frt]-`, sur 3 chiffres (`001` si aucun). Le compteur est global, tous
+types confondus. Slug en kebab-case, 2 à 5 mots. Si un dossier porte déjà ce slug, demande s'il
+faut reprendre l'existant ou choisir un autre slug ; n'écrase rien.
 
-- [1. Matrice des documents](#1-matrice-des-documents)
-- [2. En-tête normalisé](#2-en-tête-normalisé)
-- [3. Registres : la règle d'or de chaque document](#3-registres--la-règle-dor-de-chaque-document)
-- [4. Vocabulaire canonique des sections](#4-vocabulaire-canonique-des-sections)
-- [5. Squelette commun des plans](#5-squelette-commun-des-plans)
-- [6. Formats partagés](#6-formats-partagés)
-- [7. Criticité et tags](#7-criticité-et-tags)
-- [8. Verdicts](#8-verdicts)
-- [9. Ce qui ne va PAS dans un document](#9-ce-qui-ne-va-pas-dans-un-document)
-- [10. Conventions d'écriture des templates](#10-conventions-décriture-des-templates)
+| Document | Rôle | Écrit par | Durée de vie |
+|---|---|---|---|
+| `pitch.md` | Quoi livrer et pourquoi (fonctionnel) | `feature-pitch` | durable : la référence des règles métier |
+| `plan.md` | Comment livrer (technique) | `plan` (+ `implem` : cases et écarts) | document de travail, figé après livraison |
+| `review.md` | Verdict sur le diff | `review` | seulement si un point reste ouvert |
+| `report.md` | Ce qui n'a pas d'autre place | `sync` | seulement s'il y a quelque chose |
+| `estimate.md` | Temps à facturer | `estimate` | durable |
 
-## 1. Matrice des documents
+Rien ne se recopie d'un document à l'autre : une copie diverge, et c'est elle qu'on lit.
 
-Chaque document sert **un seul but** et répond à **une seule question**. Le format sert ce
-but : une section qui ne sert pas la question du document n'a rien à y faire — elle appartient
-à un autre document de la chaîne.
-
-| Document | Fichier | Registre | Répond à | Produit par | Consommé par |
-|---|---|---|---|---|---|
-| **Brief** | `brief.md` | fonctionnel | De quoi parle-t-on ? | `/forge:feature-interview` | `/forge:feature-pitch` |
-| **Pitch** | `pitch.md` | fonctionnel | Quoi livrer ? | `/forge:feature-pitch` | `/forge:feature-plan`, `/forge:estimate`, `/forge:sync` |
-| **Plan** | `plan.md` | technique | Comment livrer ? | `/forge:feature-plan`, `/forge:refactor-plan`, `/forge:tech-plan` | `/*-implem`, `/forge:review`, `/forge:sync`, `/forge:estimate` |
-| **Review** | `review.md` | technique | On commite ou pas ? | `/forge:review` | humain, `/forge:sync` |
-| **Report** | `report.md` | factuel | Qu'est-ce qui a dérivé, qu'est-ce qui reste ? | `/forge:sync` | humain, `/forge:adr`, `/forge:rules` |
-| **Estimation** | `estimate.md` | économique | Combien de temps ? | `/forge:estimate` | humain (facturation) |
-
-Conséquences de format, à appliquer sans exception :
-
-- **Les documents de décision** (`review`, `report`, `estimate`) **ouvrent sur leur conclusion**
-  — première section `## Synthèse`. On doit pouvoir ne lire qu'elle.
-- **Les documents d'intention** (`pitch`, `plan`) ouvrent sur leur objet et **ferment sur leurs
-  inconnues** — dernière section `## Questions ouvertes`.
-- **Deux documents ne sont écrits que s'ils ont quelque chose à garder.** `review.md` n'est
-  conservé que si un point reste ouvert en fin de revue (finding non coché, réserve, « Hors
-  review ») ; `report.md` n'est écrit que s'il y a un écart, un non-livré, une dette ou une leçon.
-  Sinon, l'entrée correspondante du `metadata.json` porte la trace. Un fichier qui ne contient que
-  des cases cochées et un verdict positif ne dit rien qu'un commit ne dise déjà.
-- **Rien ne se recopie d'un document à l'autre.** Le périmètre livré, c'est le §Périmètre du plan
-  réaligné par `/forge:sync` ; les critères atteints se cochent dans le pitch ou le plan qui les porte.
-  Une copie diverge, et c'est elle qu'on lit.
-- **Le brief** n'est pas un document d'intention : c'est de la matière première non validée. Il
-  le dit dans son en-tête et ne porte ni critères d'acceptation, ni règles métier arrêtées.
-
-## 2. En-tête normalisé
-
-Tout document de story ouvre sur le **même bloc**, dans **cet ordre**. Contrairement aux guides
-`> _Skill : …_`, ce bloc **reste dans le fichier commité** : un document livré doit dire à quoi
-il sert et d'où il vient.
+## 2. En-tête
 
 ```markdown
 # <Type> — <Titre réel de la story>
 
-> **But** : <une ligne — ce que ce document décide ou apporte, du point de vue du lecteur>
-> **Registre** : <fonctionnel | technique | factuel | économique>
-> **Story** : `forge/story/<NNN>-<f|r|t>-<slug>/`
-> **Amont** : `pitch.md` · `plan.md` <!-- les documents dont celui-ci dépend, ou « aucun » -->
+> **But** : <ce que ce document décide, en une ligne>
+> **Story** : `forge/story/NNN-x-slug/`
+> **Amont** : `pitch.md` <!-- ou « aucun » -->
+> **Backlog** : `<slug-ligne>` <!-- pitch seulement, si la ligne du backlog existe -->
+> **Statut** : livrée <!-- ajouté par sync, voir §6 -->
 ```
 
-Règles :
+- `<Type>` = `Plan technique`, `Review`, `Report`, `Estimation`. Le pitch fait exception : son H1
+  est le titre seul. Le titre dit ce que la story change ; c'est le titre de la story.
+- Pas de date, de SHA, de version ni de nom de stack dans l'en-tête : git les porte.
+- Une ligne `> **ADR** : forge/adr/NNNN-slug.md` peut fermer le bloc.
+- `Backlog` n'est écrit que si la ligne a été retrouvée dans `forge/product-backlog.md`, jamais
+  deviné : une valeur fausse coche la mauvaise ligne.
 
-- **`<Type>`** = `Brief` · `Pitch` · `Plan technique` · `Review` · `Report` · `Estimation`.
-  Le `Pitch` fait exception : son H1 est le titre seul (il **est** l'énoncé de la feature).
-- **`<Titre réel>`** = une phrase qui dit ce que la story change, jamais un nom de ticket ni un
-  slug. C'est ce titre qui alimente `title` dans `metadata.json`.
-- **Amont** liste les documents dont celui-ci dépend, pas ceux qui le consomment. Un `plan.md`
-  de refacto ou de tech n'a pas de pitch : il écrit « aucun ».
+## 3. Registres
 
-**Ce qui ne va PAS dans l'en-tête** — trois champs sont bannis, ils ont déjà une source de vérité :
+- **Fonctionnel** (pitch) : ce que vit l'utilisateur. Pas de nom de classe, de table, de fichier
+  ni de framework ; une trouvaille technique se traduit en capacité (« `class Cart` » → « le
+  client remplit un panier »). Test : l'utilisateur emploierait-il ce mot pour décrire son
+  besoin ? Si oui, il est fonctionnel, même s'il a l'air technique.
+- **Technique** (plan, review) : le code. Le plan d'une feature ne re-justifie pas le besoin, il
+  renvoie au pitch.
+- **Factuel** (report) : ce qui est, ce qui manque, avec la raison. Pas d'opinion.
+- **Économique** (estimate) : des heures, jamais un montant.
 
-| Banni | Pourquoi | Où ça vit |
-|---|---|---|
-| `Date : YYYY-MM-DD` | Dupliqué et vite faux | `metadata.json` (`created` / `updated`) |
-| `Commits liés : <SHA>` | Dupliqué et vite faux | `git log` (commit de livraison retrouvé depuis le `metadata.json`, voir `story-metadata.md`) |
-| `Stack : symfony` | Le plugin est stack-agnostique | Détection (`references/stacks/_detection.md`) |
+## 4. Sections du pitch
 
-Un lien `ADR : forge/adr/<NNNN>-<slug>.md` est en revanche **autorisé en fin de bloc** quand une
-ADR est rattachée : c'est un lien de navigation, pas une métadonnée dupliquée.
-
-## 3. Registres : la règle d'or de chaque document
-
-Le registre n'est pas une nuance de ton : c'est une **contrainte de contenu vérifiable**. Il est
-annoncé dans l'en-tête et tenu dans tout le fichier.
-
-**Registre fonctionnel** (`brief`, `pitch`) — le document décrit ce que vit l'utilisateur.
-Interdits : nom de classe, d'entité, de service, de fichier, de table, de framework, de
-bibliothèque. Toute trouvaille technique se **traduit en capacité vécue** avant d'entrer
-(« `class Cart` » → « le client peut remplir un panier »). Un lecteur non technicien doit
-pouvoir tout lire.
-
-**Registre technique** (`plan`, `review`) — le document décrit le code. Il ne re-justifie pas le
-besoin métier : pour une feature, le pourquoi vit dans le pitch et le plan y renvoie. Pour un
-refacto ou une évolution technique il n'y a pas de pitch, donc le plan porte sa `## Motivation`
-— mais en termes techniques (dette, perf, blocage), pas en termes de valeur métier.
-
-**Registre factuel** (`report`) — le document constate. Il dit ce qui a dérivé entre
-l'intention et le livré, et ne défend rien. Pas de projet, pas d'opinion : ce qui est, ce qui manque, ce qui a dérivé, avec la
-raison.
-
-**Registre économique** (`estimate`) — le document chiffre du **temps**, jamais un montant.
-
-**La seule passerelle autorisée entre registres** est explicitement étiquetée comme telle : la
-section `## Annexe — Pistes pour le plan` du pitch (§4) est une **annexe non contractuelle**.
-Elle est la seule zone d'un document fonctionnel où un nom technique peut apparaître, et elle le
-dit.
-
-**Exemption — quand le logiciel est le domaine métier.** Certains produits ont pour objet des
-artefacts techniques : un outil de développement, un CI, un explorateur de logs, le Forge Board
-lui-même. Un terme comme `pitch.md`, `forge/story/` ou « dépôt Git » y est le **vocabulaire
-métier de l'utilisateur**, pas une fuite de registre : le traduire en « capacité vécue » le
-dénaturerait. Le test qui tranche n'est pas « est-ce que ça ressemble à du technique ? » mais :
-
-> **L'utilisateur emploierait-il ce mot pour décrire son besoin ?**
-
-Si oui, il est fonctionnel, quelle que soit son apparence (« je veux voir mes stories du dépôt »).
-Si non, c'est une fuite, même déguisée en métier (« le `StoryStageMapper` ignore le fichier de
-métadonnées » — l'utilisateur dit « une story sans métadonnées reste affichée »). Un nom de
-classe, de service ou de champ de base ne passe **jamais** ce test : personne ne formule son
-besoin en `StoryStageMapper`. Un nom de fichier que l'utilisateur ouvre et lit, si.
-
-## 4. Vocabulaire canonique des sections
-
-Un concept = **un seul titre**, partout où il apparaît. Ce tableau tranche les synonymes
-historiques ; toute nouvelle section doit s'y raccrocher ou y être ajoutée.
-
-| Concept | Titre canonique | Où | Format |
-|---|---|---|---|
-| Conclusion d'un document de décision | `## Synthèse` | review, report, estimate | prose courte + puces |
-| Pourquoi maintenant | `## Motivation` | plan `-r-` / `-t-` | prose + un chiffre vérifiable |
-| Contexte métier | `## Contexte` | pitch | prose |
-| Alignement à la vision projet | `## Alignement vision` | pitch (conditionnel : si `forge/vision.md` existe) | puces |
-| Solution choisie | `## Approche retenue` | les 3 plans | prose + sous-sections |
-| Options rejetées | `### Alternatives écartées` | sous `## Approche retenue` | table |
-| Patterns/briques mobilisés | `### Mécanismes mobilisés` | sous `## Approche retenue` | puces |
-| Impact persistance | `## Modèle de données` | les 3 plans (conditionnel) | table par entité |
-| Fichiers touchés | `## Périmètre` → `### Fichiers à créer` / `### Fichiers à modifier` | les 3 plans | 2 tables |
-| Ce qu'on ne fait pas | `## Hors scope` | pitch + les 3 plans | puces |
-| Axes systémiques | `## Impacts transverses` | pitch (fonctionnel) + les 3 plans (technique) | puces |
-| Contrat de test | `## Stratégie de test` | les 3 plans | table + « Hors scope tests » |
-| Séquence de travail | `## Ordre d'exécution` | les 3 plans | checklist d'étapes |
-| Sortie observable côté utilisateur | `## Critères d'acceptation` | pitch | checkboxes |
-| Sortie vérifiable côté technique | `## Critères de sortie` | les 3 plans | checkboxes |
-| Ce qui a dérivé | `## Écarts avec le plan` | report | 3 sous-tables |
-| Ce qui reste | `## Dette technique identifiée` | report | liste numérotée |
-| Risques | `## Risques et mitigations` | les 3 plans | table |
-| Inconnues | `## Questions ouvertes` | pitch + les 3 plans | puces |
-
-Renommages actés (l'ancien titre ne doit plus être produit) :
-
-| Ancien titre | Titre canonique | Où |
-|---|---|---|
-| `Problème adressé` | `Motivation` | tech-plan |
-| `Brique retenue` · `Cible` | `Approche retenue` | tech-plan · refactor-plan |
-| `Pattern de refacto` | `Mécanismes mobilisés` | refactor-plan |
-| `Mécanismes framework mobilisés` | `Mécanismes mobilisés` | feature-plan |
-| `Point d'intégration` | réparti : `Approche retenue` + `Périmètre` | tech-plan |
-| `Entités et modèle de données` | `Modèle de données` | feature-plan |
-| `Code visé` | `Périmètre` (2 tables canoniques) | refactor-plan |
-| `Ordre d'implémentation` · `Stratégie d'exécution incrémentale` · `Plan d'exécution incrémental` | `Ordre d'exécution` | les 3 plans |
-| `Critères de réussite` · `Critères de succès mesurables` | `Critères de sortie` | refactor-plan · tech-plan |
-| `Résumé` | `Synthèse` | report |
-| `Ce qui a été implémenté` · `Périmètre livré` | — (plus produit : c'est le §Périmètre du plan réaligné) | report |
-| `Tests` · `Critères d'acceptation` · `Critères de sortie` | — (plus produits : stratégie de test et critères vivent, réalignés et cochés, dans le plan et le pitch) | report |
-| `Notes pour le plan technique` | `Pistes pour le plan` | pitch |
-| `Périmètre : <N fichiers du diff>` (en-tête review) | `Diff examiné` | review |
-| `Référence d'intention` (en-tête review) | `Amont` | review |
-
-Le dernier renommage lève une **collision de vocabulaire** : `Périmètre` désigne les fichiers
-qu'un plan prévoit de toucher ; le diff qu'une review examine s'appelle `Diff examiné`.
-
-## 5. Squelette commun des plans
-
-Les trois plans (`-f-`, `-r-`, `-t-`) partagent **le même squelette, dans cet ordre**. Les
-différences de track ne sont pas des dialectes : ce sont des **sections additionnelles**,
-explicitement rattachées à leur track.
-
-| # | Section | `-f-` | `-r-` | `-t-` |
-|---|---|:---:|:---:|:---:|
-| 1 | `## Motivation` | — (dans le pitch) | ✅ | ✅ |
-| 2 | `## Approche retenue` | ✅ | ✅ | ✅ |
-| 2a | `### Forme cible` | — | ✅ | — |
-| 2b | `### Mécanismes mobilisés` | ✅ | ✅ | ✅ |
-| 2c | `### Alternatives écartées` | ✅ | ✅ | ✅ |
-| 3 | `## Modèle de données` | conditionnel | conditionnel | conditionnel |
-| 4 | `## Périmètre` (créer / modifier) | ✅ | ✅ | ✅ |
-| 4a | `### Clients identifiés` | — | ✅ | — |
-| 5 | `## Hors scope` | ✅ | ✅ | ✅ |
-| 6 | `## Impacts transverses` | ✅ | ✅ | ✅ |
-| 7 | `## Comportement externe à préserver` | — | ✅ | — |
-| 8 | `## Rollback et kill switch` | — | — | ✅ |
-| 9 | `## Métriques (baseline → cible)` | — | — | ✅ |
-| 10 | `## Stratégie de test` | ✅ | ✅ | ✅ |
-| 10a | `### Tests existants utilisés comme filet` | — | ✅ | — |
-| 10b | `### Tests de caractérisation` | — | ✅ | — |
-| 11 | `## Ordre d'exécution` | ✅ | ✅ | ✅ |
-| 12 | `## Critères de sortie` | ✅ | ✅ | ✅ |
-| 13 | `## Risques et mitigations` | ✅ | ✅ | ✅ |
-| 14 | `## Questions ouvertes` | ✅ | ✅ | ✅ |
-
-Notes de lecture :
-
-- **`## Motivation` sur `-f-`** : absente, le pourquoi vit dans `pitch.md` §Contexte. Le plan
-  n'y renvoie que par l'`Amont` de son en-tête — pas de résumé du pitch, pas de duplication.
-- **`## Modèle de données`** est *conditionnelle* : présente si la story crée ou modifie une
-  structure persistante, sinon **remplacée par la phrase** « Aucun impact modèle. » Ne pas
-  supprimer le titre en silence : une section absente est indistinguable d'un oubli.
-- **`## Impacts transverses` sur `-r-`** : un refacto n'a normalement que des « inchangé » — et
-  c'est précisément l'information utile. La section reste, ses items disent « inchangé ».
-- Une section canonique **sans contenu se remplit d'un « non » explicite ou d'un `_(aucun)_`**,
-  jamais d'un vide. C'est ce qui distingue « vérifié, rien à dire » de « pas regardé ».
-
-## 6. Formats partagés
-
-Les tables ci-dessous sont **normatives** : mêmes colonnes, même ordre, dans tous les documents
-qui les portent. C'est ce qui permet à `/forge:sync` de confronter le livré au plan ligne à ligne,
-quel que soit le track.
-
-Les deux derniers formats de cette section (critères, ligne de backlog) ne sont pas des tables
-mais des listes à cocher ; le dernier concerne un **document projet** (`product-backlog.md`,
-hors story) et n'engage que lui.
-
-### Périmètre — fichiers à créer
-
-| Fichier | Rôle |
+| Section | Contenu |
 |---|---|
-| `<chemin>` | `<rôle en une phrase>` |
+| `## Contexte` | Le problème, pour qui, pourquoi maintenant. Court. |
+| `## Règles métier` | Liste numérotée. Chaque règle est vérifiable. |
+| `## Critères d'acceptation` | `- [ ]` observables, une par ligne, formulation stable (cochées en place par `sync`). |
+| `## Impacts transverses` | Seulement les impacts réels (droits, données existantes, emails, i18n…). Aucun → `Aucun.` |
+| `## Hors scope` | Ce qu'on ne fait pas. |
+| `## Questions ouvertes` | Branches non tranchées, chacune avec sa recommandation. Les pistes techniques pour le plan y vont aussi, marquées `(plan)`. |
 
-### Périmètre — fichiers à modifier
+## 5. Sections du plan
 
-| Fichier | Modification |
-|---|---|
-| `<chemin>` | `<diff conceptuel : « remplacer X par Y », « ajouter la relation inverse »>` |
+| # | Section | f | r | t |
+|---|---|:-:|:-:|:-:|
+| 1 | `## Motivation` (un chiffre ou un fait vérifiable ; t : + pourquoi maintenant) | — | ✓ | ✓ |
+| 2 | `## Approche retenue` | ✓ | ✓ | ✓ |
+| 2a | `### Forme cible` | — | ✓ | — |
+| 2b | `### Alternatives écartées` (table Alternative / Pourquoi écartée) | ✓ | ✓ | ✓ |
+| 3 | `## Modèle de données` (sinon la phrase « Aucun impact modèle. ») | ✓ | ✓ | ✓ |
+| 4 | `## Périmètre` (zones et fichiers clés, en puces — pas d'inventaire exhaustif) | ✓ | ✓ | ✓ |
+| 4a | `### Clients identifiés` (appelants du code restructuré) | — | ✓ | — |
+| 5 | `## Hors scope` | ✓ | ✓ | ✓ |
+| 6 | `## Comportement externe à préserver` | — | ✓ | — |
+| 7 | `## Métriques (baseline → cible)` (table Métrique / Baseline / Cible / Méthode ; baseline avec le commit mesuré) | — | — | ✓ |
+| 8 | `## Retour arrière` (une ligne « `git revert` + redéploiement » si rien de plus n'est justifié) | — | — | ✓ |
+| 9 | `## Stratégie de test` (table Code / Type / Ce qu'on vérifie, puis « Hors scope tests ») | ✓ | ✓ | ✓ |
+| 9a | `### Tests de caractérisation` (entrée → sortie actuelle ; « aucun » argumenté avec le risque accepté) | — | ✓ | — |
+| 10 | `## Ordre d'exécution` (étapes `1. [ ] **Nom** — objectif, vérification`, cochées par `implem`) | ✓ | ✓ | ✓ |
+| 11 | `## Critères de sortie` (`- [ ]` vérifiables, cochés par `sync`) | ✓ | ✓ | ✓ |
+| 12 | `## Risques et mitigations` (table Risque / Probabilité / Mitigation) | ✓ | ✓ | ✓ |
+| 13 | `## Questions ouvertes` | ✓ | ✓ | ✓ |
+| 14 | `## Écarts d'implémentation` (ajoutée par `implem` : écart — raison) | ✓ | ✓ | ✓ |
 
-`/forge:sync` réaligne ces deux tables sur le livré à la clôture : après sa passe, le §Périmètre du plan
-**est** la liste des fichiers livrés. Le `report.md` ne les recopie pas ; il ne garde que les écarts
-(§Écarts avec le plan, avec la colonne « Réaligné dans »).
+Le plan n'est pas réaligné après coup : il garde l'intention, et sa section 14 dit ce qui a
+divergé et pourquoi.
 
-### Risques
+## 6. Livraison
 
-| Risque | Probabilité | Mitigation |
-|---|---|---|
-| `<risque>` | faible / moyenne / élevée | `<mitigation concrète>` |
+Une story est **livrée** quand son document d'intention (pitch pour `f`, plan pour `r`/`t`)
+porte `> **Statut** : livrée` dans un commit. `sync` ajoute la ligne, `commit` la livre : le
+commit qui l'introduit est le commit de livraison.
 
-### Alternatives écartées
+- Commit de livraison : `git log -S'**Statut** : livrée' --format=%h -- <document> | tail -1`.
+- Version : `git tag --contains <ce commit> --sort=v:refname | head -1`.
+- Dates de la story : `git log --follow --format=%as -- forge/story/NNN-x-slug/`.
 
-| Alternative | Pourquoi écartée |
-|---|---|
-| `<option>` | `<raison en une phrase>` |
+## 7. Findings de review
 
-### Stratégie de test
+Niveaux, dans cet ordre : **Bloquants** (bug, faille, régression, divergence avec l'intention),
+**Importants** (à corriger avant commit sauf arbitrage), **Mineurs**.
 
-| Code | Type | Ce qu'on vérifie |
-|---|---|---|
-| `<chemin>` | unit / functional / E2E | `<cas nominaux + cas d'erreur>` |
-
-Suivie d'un bloc **« Hors scope tests »** qui liste ce qu'on assume de ne pas couvrir, avec la
-raison. Un plan sans hors-scope de test explicite est un plan qui n'a pas tranché.
-
-### Étape de l'ordre d'exécution
-
-Structure unique pour les trois tracks. Une étape = une unité commitable.
+Tags, catalogue fermé : `BUG`, `SECU`, `PLAN` (écart avec pitch ou plan non justifié), `ARCHI`,
+`MIGRATION`, `TEST`, `PERF`, `CONV` (convention du projet), `ROBUSTESSE`, `I18N`, `UX`, `A11Y`,
+`DOC`, `STYLE`. Un finding qui semble n'entrer nulle part va presque toujours dans `ARCHI`,
+`PLAN` ou `ROBUSTESSE`.
 
 ```markdown
-1. [ ] **<Nom de l'étape>**
-   - Objectif : <résultat attendu>.
-   - Fichiers : <créés / modifiés>.
-   - Vérification : <commande ou critère observable>.
-   - Commitable seule : oui/non.
+- [ ] **[TAG] <résumé en une phrase>** — `<chemin>:<ligne>` — <pourquoi + correctif appliqué ou action requise>.
 ```
 
-### Critères (acceptation et sortie)
+La case cochée veut dire « corrigé pendant la passe ».
 
-Checkboxes `- [ ]`, **une par ligne, observable ou mesurable**. Un critère qu'on ne sait pas
-vérifier n'est pas un critère : c'est une intention, elle va en `## Questions ouvertes`.
-`/forge:sync` les **coche en place** à la clôture, sur preuve (test, diff, résultat consigné), dans le
-document qui les porte — pitch pour l'acceptation, plan pour la sortie. Ils ne se recopient
-nulle part. Un critère non atteint reste décoché et sa raison va au §Non implémenté du report.
-`sync` coche, il ne reformule que sur décision tracée — d'où l'exigence de stabilité de leur
-formulation.
+Verdict de `review.md` (champ `Statut`) : **PRÊT À COMMITER** · **PRÊT À COMMITER SOUS RÉSERVE**
+(laquelle) · **CORRECTIONS REQUISES**.
 
-### Ligne de backlog *(document projet — `product-backlog.md`)*
+## 8. Templates
 
-Le backlog priorisé n'est pas une table mais une **liste à cocher**, parce qu'une case Markdown
-n'est rendue qu'en début d'item de liste (dans une cellule de table, `- [ ]` reste du texte).
-Structure normative, trois lignes dans cet ordre :
-
-```markdown
-- [ ] `slug` — Pitch en une ligne.
-  - <état>
-  - <capacités> · <parcours> · dép. <dépendances> · Vision : <justification>
-```
-
-**La case est dérivée, jamais saisie** : elle se coche sur la seule preuve d'un `delivery`
-dans le `metadata.json` d'une story rattachée (champ `backlog`, cf.
-[`story-metadata.md`](story-metadata.md)). Les états intermédiaires s'écrivent sur la ligne
-d'état, dans un **catalogue fermé** aligné sur le vocabulaire de `/forge:status` — il est défini une
-seule fois, dans `skills/product-backlog/references/template.md` §États, et ne se redéfinit pas
-ailleurs. Le titre de l'horizon porte le compteur `n/N livrées`, recalculé avec les cases.
-
-Même règle pour la section « Couverture » du même document : **entièrement dérivée** des lignes
-et de leur état, donc sans cases à cocher — le même fait n'a qu'une source.
-
-## 7. Criticité et tags
-
-Catalogue partagé par `/forge:review` (qui émet les findings) et `/forge:sync` (qui reprend les non
-traités dans la dette du `report.md`). Un finding = un niveau + un tag + un emplacement.
-
-**Niveaux** (sections de `review.md`, dans cet ordre) :
-
-| Niveau | Définition |
-|---|---|
-| **Bloquants** | Empêchent le commit. Bug, faille, régression mesurable, divergence comportementale avec le plan. |
-| **Importants** | À corriger avant commit, sauf arbitrage explicite de l'utilisateur. |
-| **Mineurs** | Améliorations utiles, non bloquantes. Non traités → dette du `report.md`. |
-
-**Tags** (catalogue fermé — ne pas en inventer) :
-
-| Tag | Ce qu'il désigne |
-|---|---|
-| `BUG` | Comportement incorrect démontrable. |
-| `SECU` | Faille, fuite de données, contrôle d'accès manquant, isolation cassée. |
-| `PLAN` | Écart avec l'intention (`plan.md` / `pitch.md`) non justifié. |
-| `ARCHI` | Violation de l'architecture ou des couches du projet ; duplication, abstraction manquante ou de trop. |
-| `MIGRATION` | Migration non réversible, destructrice ou non testée. |
-| `TEST` | Test manquant, faux, ou qui ne teste pas ce qu'il prétend. |
-| `PERF` | Régression de performance ou requête pathologique. |
-| `CONV` | Non-respect d'une convention du projet (`AGENTS.md`, stack). |
-| `ROBUSTESSE` | Cas limite non géré, erreur avalée, état incohérent possible. |
-| `I18N` | Libellé en dur, traduction manquante. |
-| `UX` | Parcours ou affordance qui dessert l'utilisateur, sans être un bug. |
-| `A11Y` | Accessibilité : contraste, navigation clavier, rôle ARIA, alternative textuelle. |
-| `DOC` | Documentation absente ou fausse. |
-| `STYLE` | Lisibilité, nommage, formatage. |
-
-Le catalogue est **fermé** : il couvre ce que les reviews trouvent réellement, et se lit d'un
-coup d'œil — deux propriétés qu'une liste ouverte perd immédiatement. Un finding qui semble
-n'entrer nulle part entre presque toujours dans `ARCHI` (duplication, `DRY`), `PLAN` (dérive de
-périmètre, `SCOPE`) ou `ROBUSTESSE`. S'il résiste vraiment, c'est que le catalogue a un trou :
-l'ajouter **ici**, dans la charte, plutôt qu'inventer un tag dans un `review.md` — un tag qui ne
-vit que dans un document est invisible pour le `report.md` qui le reprendra.
-
-**Format d'un finding**, identique dans `review.md` et dans la dette du `report.md` :
-
-```markdown
-- [ ] **[TAG] <résumé en une phrase>** — `<chemin>:<ligne>` — <pourquoi + correctif appliqué OU action requise>.
-```
-
-La case cochée signifie **corrigé pendant la passe**, pas « lu ».
-
-## 8. Verdicts
-
-Le corpus forge est en français, verdicts compris. Valeurs **fermées** :
-
-| Document | Champ | Valeurs |
-|---|---|---|
-| `review.md` | `Statut` | **PRÊT À COMMITER** · **PRÊT À COMMITER SOUS RÉSERVE** (préciser laquelle) · **CORRECTIONS REQUISES** |
-| `report.md` | `Synthèse` | des compteurs — écarts (dont réalignés), critères atteints, non-livrés, dette — jamais un pourcentage de conformité |
-| `estimate.md` | `Total à retenir` | des heures, jamais un montant |
-
-`READY TO COMMIT` et `CHANGES REQUESTED` ne sont plus produits.
-
-## 9. Ce qui ne va PAS dans un document
-
-- **Une table de changelog en pied de fichier.** La timeline vit **uniquement** dans
-  `metadata.json` (voir [`story-metadata.md`](story-metadata.md) §Changelog). Ne pas en produire,
-  ne pas en alimenter. *(Exception hors story : `vision.md`, `stack.md` et `product-backlog.md`
-  n'ont pas de `metadata.json` — ils gardent leur changelog.)*
-- **Un nom de stack en dur.** Ni dans l'en-tête, ni dans les exemples des templates. Les
-  mécanismes, commandes QA et conventions viennent de la détection
-  (`references/stacks/_detection.md` puis `references/stacks/<stack>.md`) et de l'`AGENTS.md` du
-  projet. Un template écrit `<mécanisme du stack détecté>`, jamais `EntityListener`.
-- **Une métadonnée dupliquée** (date, SHA, tag de release) : elle diverge, et la copie fait foi
-  à tort. Lien vers la story, et `metadata.json` tranche.
-- **Un `metadata.json` cité comme livrable** dans une table de périmètre : le Board l'ignore
-  dans le calcul d'étape, les documents ne le référencent pas comme un artifact.
-
-## 10. Conventions d'écriture des templates
-
-Ces conventions concernent les `references/template.md` des skills, pas les documents produits.
-
-- **`<!-- guide: … -->`** en tête : rappel de destination et règles du fichier. **Retiré** à la
-  rédaction.
-- **`> _Skill : …_`** sous chaque titre : la consigne de remplissage de la section. **Retirée**
-  à la rédaction.
-- **`<placeholder>`** entre chevrons : à remplacer intégralement. Un chevron restant dans un
-  document commité est un bug.
-- **L'en-tête normalisé (§2), lui, reste.** C'est le seul bloc `>` conservé.
-- Les titres de sections **suivent le vocabulaire canonique (§4) au caractère près** : les skills
-  avals les cherchent par leur nom.
+Dans les `references/template.md` des skills : `<placeholder>` à remplacer entièrement, et des
+commentaires `<!-- … -->` de consigne à retirer à la rédaction. L'en-tête reste. Une section sans
+objet dit « Aucun » plutôt que de disparaître : une section absente ne se distingue pas d'un oubli.

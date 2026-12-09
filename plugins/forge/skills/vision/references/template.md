@@ -1,125 +1,68 @@
 # Format de `forge/vision.md`
 
-```markdown
-# Vision — [Nom du projet]
+````markdown
+# Vision — <Nom du projet>
 
-> Pitch en une phrase : [ce que c'est] pour [audience] qui résout [problème] en [comment].
-
-_Document vivant — enrichi au fil du cycle de vie, refondu lors d'un pivot stratégique. Date de dernière mise à jour : AAAA-MM-JJ._
-
-## Changelog
-
-Historique des évolutions structurantes (création, enrichissements, éditions ciblées, pivots). Lecture du haut vers le bas = ordre chronologique. Détails fins dans `git log`.
-
-| Date | Nature | Axe | Motif |
-|------|--------|-----|-------|
-| AAAA-MM-JJ | Création | — | Vision initiale |
-| AAAA-MM-JJ | Enrichir | Audience | Ajout audience secondaire « fleet manager » |
-| AAAA-MM-JJ | Éditer | Principes | Reformulation du principe P2 (trop vague) |
-| AAAA-MM-JJ | Pivot | — | Refonte : changement d'audience principale (cf. archive du AAAA-MM-JJ) |
+> <Ce que c'est> pour <audience>, qui résout <problème> en <comment>.
 
 ## Le problème
 
-L'irritant concret que ce produit résout, au présent, avec une situation typique.
+<L'irritant concret, au présent, avec une situation typique.>
 
-**Comment c'est résolu aujourd'hui** : [alternative ou bricolage actuel].
-**Pourquoi c'est insuffisant** : [limites concrètes].
-**Ampleur** : [fréquence, volume, coût pour l'utilisateur].
+- **Aujourd'hui** : <comment c'est résolu : concurrent, tableur, rien>.
+- **Pourquoi ça ne suffit pas** : <limites concrètes>.
+- **Ampleur** : <fréquence, volume, coût pour l'utilisateur>.
 
 ## L'audience
 
-### Utilisateur principal
-
-- **Persona** : [rôle, contexte, journée type].
-- **Volume cible** : ordre de grandeur.
-- **Ce qui le bloque aujourd'hui** : [verbatim ou observation].
-
-### Utilisateurs secondaires
-
-- [Rôle 1] — [besoin distinct].
-- [Rôle 2] — [besoin distinct].
-
-### Hors cible explicite
-
-[Qui on n'adresse pas et pourquoi.]
+- **Utilisateur principal** : <rôle, contexte, journée type, ce qui le bloque>. Volume : <ordre de grandeur>.
+- **Utilisateurs secondaires** : <rôle — besoin distinct>. <!-- ou « Aucun. » -->
+- **Hors cible** : <qui on n'adresse pas, et pourquoi>.
 
 ## La proposition de valeur
 
-### Bénéfice utilisateur
-
-[Ce que l'utilisateur gagne, exprimé en chiffre ou en bénéfice nommé concret.]
-
-### Pourquoi nous, plutôt qu'eux
-
-[Raison concrète vs alternatives existantes.]
-
-### Unfair advantage
-
-[Ce qu'on a/fait qui n'est pas reproductible facilement.]
+- **Bénéfice** : <en chiffre ou en bénéfice nommé>.
+- **Pourquoi nous** : <raison concrète face aux alternatives>.
+- **Difficile à copier** : <donnée, expertise, distribution, intégration>. <!-- ou « Rien d'identifié. » -->
 
 ## Métriques de succès
 
-### North Star
-
-[La métrique unique qui dit « ça marche ». Définition + comment elle se mesure.]
-
-### Métriques secondaires
-
-- **Acquisition** : [...]
-- **Activation** : [...]
-- **Rétention** : [...]
-- **Monétisation** : [...]
-
-### Seuils
-
-- À 6 mois : [...]
-- À 1 an : [...]
-- À 3 ans : [...]
-
-### Signal d'arrêt
-
-[À quel signe on dit « on arrête, ça ne marche pas ».]
+- **North Star** : <la métrique qui reflète la valeur livrée, et comment on la mesure>.
+- **Secondaires** : <seulement celles qu'on suivra>.
+- **Seuils** : <à 6 mois, 1 an, 3 ans>. <!-- POC : « Non fixés (POC). » -->
+- **Signal d'arrêt** : <ce qui ferait arrêter>. <!-- POC : « Non fixé (POC). » -->
 
 ## Principes produit
 
-1. **[Principe 1]** — [explication courte, exemple de décision tranchée].
-2. **[Principe 2]** — ...
-3. ...
+1. **<Principe>** — <le débat qu'il tranche, avec un exemple>.
 
 ## Anti-objectifs
 
-Ce qu'on **refuse explicitement** de faire, et pourquoi :
-
-- [Anti-feature ou anti-marché 1] — [raison].
-- ...
+- <Ce qu'on refuse de faire> — <raison>.
 
 ## Hypothèses critiques
 
 | # | Hypothèse | Comment l'invalider | Statut |
-|---|-----------|---------------------|--------|
-| 1 | ... | ... | À tester / Validée / Invalidée |
-| 2 | ... | ... | ... |
+|---|---|---|---|
+| 1 | <…> | <interview, prototype, mesure> | À tester <!-- ou Validée, Invalidée --> |
 
 ## Risques externes
 
-- **[Risque 1]** : [description, mitigation envisagée].
-- ...
+- **<Risque>** : <description, parade envisagée>. <!-- ou « Aucun identifié. » -->
 
 ## Horizons
 
-### 3-6 mois
-
-[Jalons clés. Pas un Gantt.]
-
-### 1 an
-
-[...]
-
-### 3 ans
-
-[...]
+- **3-6 mois** : <jalons qui prouvent que la vision tient>.
+- **1 an** : <…>.
+- **3 ans** : <…>.
+- **Pas maintenant** : <ce qu'on refuse à court terme même si c'est tentant>.
 
 ## Notes pour les features à venir
 
-Pointeurs bruts pour `/forge:feature-pitch` : grandes initiatives évoquées, parcours pressentis, dépendances identifiées. **Ne pas concevoir de feature ici** — juste lister.
-```
+<Pointeurs bruts pour `/forge:feature-pitch` : initiatives, parcours pressentis, dépendances. Lister, pas concevoir.>
+
+## Évolutions
+
+<!-- Une ligne par décision produit qui change la vision, écrite par vision ou sync ; pas de reformulation. « Aucune. » à la création. -->
+- <AAAA-MM-JJ> — <décision> — <raison>.
+````
