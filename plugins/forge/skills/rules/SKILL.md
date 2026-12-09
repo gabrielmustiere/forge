@@ -109,12 +109,12 @@ paie deux fois et finit par contredire l'autre.
 - Les autres agents ne chargent pas `.claude/rules/` : la convention retirée disparaît pour eux. Si
   le dépôt montre qu'ils servent (`.cursor/`, `.github/copilot-instructions.md`, `.codex/`),
   demande avant de retirer.
-- Laisse dans le `CLAUDE.md`, sous « Spécifique Claude Code », un renvoi court vers les zones : une
-  session qui ne fait que créer des fichiers peut ne jamais charger une règle.
+- Le pont `CLAUDE.md` doit renvoyer vers les zones, sous « Spécifique Claude Code » : une session
+  qui ne fait que créer des fichiers peut ne jamais charger une règle. S'il manque, ajoute cette
+  seule ligne, celle du gabarit de `/forge:agents-md` :
 
 ```markdown
-## Conventions par zone
-Les règles de `.claude/rules/` se chargent à l'ouverture des fichiers concernés : `doctrine.md`, `templates.md`.
+- Conventions par zone : `.claude/rules/` (`doctrine.md`, `templates.md`), chargées à l'ouverture des fichiers concernés.
 ```
 
 Termine par les règles écrites et leur compte, les lignes retirées de l'`AGENTS.md`, les candidates

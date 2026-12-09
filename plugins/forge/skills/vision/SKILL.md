@@ -1,6 +1,6 @@
 ---
 name: vision
-description: "Atelier de vision produit (phase 0) : problème, audience, valeur, North Star, principes, anti-objectifs. Écrit ou fait évoluer `forge/vision.md`, lu par `product-backlog` et `feature-pitch`."
+description: "Atelier de vision produit (phase 0) : problème, audience, valeur, North Star, principes, anti-objectifs. Écrit ou fait évoluer `forge/vision.md`, lu par `product-backlog` et `pitch`."
 user_invocable: true
 disable-model-invocation: true
 argument-hint: "[pitch ou évolution visée]"
@@ -14,7 +14,7 @@ allowed-tools:
 # /forge:vision
 
 Écrit `forge/vision.md` : pourquoi le produit existe, pour qui, comment on saura qu'il réussit, et
-ce qu'on refuse de faire. Ni spec de feature (`/forge:feature-pitch`), ni roadmap datée : des
+ce qu'on refuse de faire. Ni spec de feature (`/forge:pitch`), ni roadmap datée : des
 horizons, pas un Gantt. Une idée de feature qui surgit va dans `## Notes pour les features à venir`.
 
 ## Avant de questionner

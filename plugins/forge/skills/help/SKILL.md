@@ -9,7 +9,7 @@ effort: low
 
 # /forge:help — Quelle commande maintenant ?
 
-Affiche ce qui suit tel quel. Si l'utilisateur a décrit sa situation (`$ARGUMENTS`), termine par
+Affiche ce qui suit tel quel, sans les commentaires HTML. Si l'utilisateur a décrit sa situation (`$ARGUMENTS`), termine par
 la ligne de la table qui lui correspond.
 
 | Ta situation | Tape |
@@ -18,7 +18,7 @@ la ligne de la table qui lui correspond.
 | Tu viens de finir une étape | la ligne **Suite** de l'étape donne la commande exacte |
 | Projet neuf, pas de `forge/` | `/forge:vision`, puis `/forge:product-backlog` |
 | Code existant, premier passage de forge | `/forge:stack`, puis `/forge:agents-md` |
-| Un besoin, clair ou flou | `/forge:feature-pitch <besoin>` (mode découverte si c'est flou) |
+| Un besoin, clair ou flou | `/forge:pitch <besoin>` (mode découverte si c'est flou) |
 | Une restructuration ou une évolution technique | `/forge:plan <intention>` |
 | Un pitch ou un plan prêt | `/forge:implem NNN-x-slug` (une petite story n'a besoin que du pitch) |
 | Un plan à éprouver avant de coder | `/forge:grill NNN-x-slug` |
@@ -30,7 +30,7 @@ la ligne de la table qui lui correspond.
 | La documentation utilisateur, le glossaire | `/forge:user-doc NNN-f-slug`, `/forge:glossary` |
 | Une convention propre à une zone du code | `/forge:rules` |
 
-Une feature de bout en bout : `/forge:feature-pitch` → `/forge:plan` → `/forge:implem` →
+Une feature de bout en bout : `/forge:pitch` → `/forge:plan` → `/forge:implem` →
 `/forge:review` → `/forge:sync` → `/forge:release`.
 
 Toujours le préfixe `/forge:` : sans lui, `/help`, `/status` et `/review` lancent les commandes natives de Claude Code. <!-- contre-exemple -->
@@ -44,8 +44,8 @@ Toujours le préfixe `/forge:` : sans lui, `/help`, `/status` et `/review` lance
 Un diff qui ne se scinde pas en commits distincts mélange deux tracks : sépare-les.
 
 Les anciennes commandes `feature-plan`, `refactor-plan`, `tech-plan` mènent à `/forge:plan`,
-`feature-implem`, `refactor-implem`, `tech-implem` à `/forge:implem`, et `feature-interview` à
-`/forge:feature-pitch`, jusqu'en v10.
+`feature-implem`, `refactor-implem`, `tech-implem` à `/forge:implem`, et `feature-pitch` comme
+`feature-interview` à `/forge:pitch`, jusqu'en v10.
 
 Le reste (phases, documents produits, autorisations à poser dans `.claude/settings.json`) :
 https://forge.mustiere.fr/docs/

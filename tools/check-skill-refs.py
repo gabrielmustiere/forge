@@ -12,7 +12,7 @@ Deux erreurs détectées :
      skill existant (renommage oublié, faute de frappe).
 
 Le site et le README ne sont pas soumis à la règle 1 : ils citent volontairement
-la forme sans préfixe comme contre-exemple (« jamais /feature-pitch »). Dans le
+la forme sans préfixe comme contre-exemple (« jamais /pitch »). Dans le
 plugin, une ligne qui le fait à dessein porte le marqueur `<!-- contre-exemple -->`
 (invisible au rendu) : la règle 1 l'ignore, la règle 2 continue de s'appliquer.
 """

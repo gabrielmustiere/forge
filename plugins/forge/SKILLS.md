@@ -1,6 +1,6 @@
 # Inventaire — plugin `forge`
 
-Pipeline de développement stack-agnostique : 20 skills, et 7 anciens noms redirigés jusqu'en v10.
+Pipeline de développement stack-agnostique : 20 skills, et 8 anciens noms redirigés jusqu'en v10.
 
 L'atelier d'un projet vit sous `forge/` : `vision.md`, `product-backlog.md`, `stack.md`,
 `story/NNN-<f|r|t>-<slug>/`, `adr/`. Le format des documents de story est fixé par
@@ -22,7 +22,7 @@ L'atelier d'un projet vit sous `forge/` : `vision.md`, `product-backlog.md`, `st
 
 | Skill | Rôle |
 | --- | --- |
-| [`feature-pitch`](skills/feature-pitch/SKILL.md) | Cadre une feature (règles métier, critères d'acceptation, hors scope) → `pitch.md`. Mode découverte quand le besoin est flou |
+| [`pitch`](skills/pitch/SKILL.md) | Cadre une feature (règles métier, critères d'acceptation, hors scope) → `pitch.md`. Mode découverte quand le besoin est flou |
 | [`plan`](skills/plan/SKILL.md) | Plan technique d'une feature (`f`), d'un refacto (`r`) ou d'une évolution technique (`t`) → `plan.md` |
 | [`grill`](skills/grill/SKILL.md) | Éprouve une idée ou un document en arbre de décision, sans rien écrire |
 
@@ -39,7 +39,7 @@ L'atelier d'un projet vit sous `forge/` : `vision.md`, `product-backlog.md`, `st
 | [`review`](skills/review/SKILL.md) | Juge le diff contre le pitch et le plan, rend un verdict ; `review.md` gardé seulement si un point reste ouvert |
 | [`sync`](skills/sync/SKILL.md) | Réaligne le pitch, coche les critères, marque la story livrée, met à jour backlog/vision/stack/glossaire, déplace la dette, propose les leçons en règles |
 | [`commit`](skills/commit/SKILL.md) | Conventional Commit en français, rebase (jamais de merge), push |
-| [`release`](skills/release/SKILL.md) | Commit, version, CHANGELOG, tag et release GitHub en une validation ; amende le dernier commit local plutôt que d'en créer un |
+| [`release`](skills/release/SKILL.md) | Commit, version, CHANGELOG, tag et release GitHub en une validation ; amende le dernier commit s'il est encore local, sinon crée un commit dédié |
 
 ## Transverses
 
@@ -56,4 +56,5 @@ L'atelier d'un projet vit sous `forge/` : `vision.md`, `product-backlog.md`, `st
 ## Anciens noms (redirigés jusqu'en v10)
 
 `feature-plan`, `refactor-plan`, `tech-plan` → `plan` · `feature-implem`, `refactor-implem`,
-`tech-implem` → `implem` · `feature-interview` → mode découverte de `feature-pitch`.
+`tech-implem` → `implem` · `feature-pitch` → `pitch` · `feature-interview` → mode découverte de
+`pitch`.

@@ -70,7 +70,7 @@
                     "description": "Pipeline de développement stack-agnostique pour Claude Code. Découpe le cycle en étapes courtes, chacune produisant un artefact markdown qui alimente la suivante : quatre phases (poser le décor, cadrer, implémenter, clôturer) et trois tracks symétriques (feature, refacto, tech), servis par les mêmes skills /forge:plan et /forge:implem.",
                     "featureList": [
                         "Phase 0 — poser le décor : vision, product-backlog, stack, agents-md pour l'AGENTS.md du projet, rules pour les règles scopées",
-                        "Phase 1 — cadrer : feature-pitch (avec un mode découverte pour un besoin flou), plan pour les trois tracks, grill pour éprouver une idée",
+                        "Phase 1 — cadrer : pitch (avec un mode découverte pour un besoin flou), plan pour les trois tracks, grill pour éprouver une idée",
                         "Phase 2 — implémenter : implem enchaîne les étapes du plan d'une traite, QA après chacune",
                         "Phase 3 — clôturer : review, sync, puis release qui commite, versionne et tague en une passe",
                         "Trois tracks symétriques : feature (valeur utilisateur), refacto (comportement figé), tech (perf, résilience, sécu)",
@@ -92,7 +92,7 @@
                             "name": "Comment installer le plugin Forge dans Claude Code ?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Dans une session Claude Code, sur n'importe quel projet : /plugin marketplace add gabrielmustiere/forge, puis /plugin install forge@forge, puis /reload-plugins. Les skills sont ensuite namespacées : /forge:help, /forge:feature-pitch, etc."
+                                "text": "Dans une session Claude Code, sur n'importe quel projet : /plugin marketplace add gabrielmustiere/forge, puis /plugin install forge@forge, puis /reload-plugins. Les skills sont ensuite namespacées : /forge:help, /forge:pitch, etc."
                             }
                         },
                         {
@@ -100,7 +100,7 @@
                             "name": "Quels sont les trois tracks de Forge ?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Le track feature couvre la valeur utilisateur (feature-pitch → plan → implem). Le track refacto restructure le code à comportement figé (plan → implem, avec un verrou de tests de caractérisation). Le track tech traite la performance, la résilience, l'observabilité et la sécurité (plan → implem, avec une baseline mesurée). /forge:plan et /forge:implem servent les trois tracks : le type vient du dossier de la story (f, r ou t). Les trois partagent la même clôture : review → sync → release."
+                                "text": "Le track feature couvre la valeur utilisateur (pitch → plan → implem). Le track refacto restructure le code à comportement figé (plan → implem, avec un verrou de tests de caractérisation). Le track tech traite la performance, la résilience, l'observabilité et la sécurité (plan → implem, avec une baseline mesurée). /forge:plan et /forge:implem servent les trois tracks : le type vient du dossier de la story (f, r ou t). Les trois partagent la même clôture : review → sync → release."
                             }
                         },
                         {
@@ -108,7 +108,7 @@
                             "name": "Faut-il passer par tout le pipeline pour un simple bugfix ?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Non. Le track fast couvre les changements de moins de 3 fichiers, sans migration ni impact transverse : on code, on passe la QA du projet, puis /forge:commit. Pour une petite feature, le pitch suffit : feature-pitch → implem → review → release, sans plan."
+                                "text": "Non. Le track fast couvre les changements de moins de 3 fichiers, sans migration ni impact transverse : on code, on passe la QA du projet, /forge:review si le diff le mérite, puis /forge:commit. Pour une petite feature, le pitch suffit : pitch → implem → review → sync → release, sans plan."
                             }
                         },
                         {
@@ -116,7 +116,7 @@
                             "name": "Forge est-il lié à un langage ou un framework ?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Non, le pipeline est stack-agnostique. Les commandes de QA et de test viennent du CLAUDE.md ou de l'AGENTS.md du projet, ou de ses manifestes ; sans source, Forge les demande. Un projet Sylius charge en plus une courte référence de pièges propres à Sylius 2."
+                                "text": "Non, le pipeline est stack-agnostique. Les commandes de QA et de test viennent du CLAUDE.md ou de l'AGENTS.md du projet, ou de ses manifestes ; sans source, Forge les demande. Un projet Sylius charge en plus une courte référence de pièges propres à Sylius."
                             }
                         }
                     ]
@@ -158,7 +158,7 @@
         <p class="hero__lead">Forge pilote tout le cycle de développement en étapes courtes. Chaque étape produit un artefact markdown qui alimente la suivante : vous lancez chaque commande, vous relisez chaque document, et rien n'entre dans git sans votre accord.</p>
         <div class="hero__cmd" aria-hidden="true">
             <span class="hero__cmd-prompt">❯</span>
-            <span class="hero__cmd-text" data-cmd="/forge:feature-pitch checkout-express"></span>
+            <span class="hero__cmd-text" data-cmd="/forge:pitch checkout-express"></span>
             <span class="hero__cmd-cursor"></span>
         </div>
         <div class="hero__actions">
@@ -194,7 +194,7 @@
         <div class="grid-2 mt-16">
             <div class="card">
                 <h3 class="card__title">Skills namespacées</h3>
-                <p class="card__mono">/forge:help · /forge:feature-pitch …</p>
+                <p class="card__mono">/forge:help · /forge:pitch …</p>
             </div>
             <div class="card">
                 <h3 class="card__title">Mettre à jour</h3>
@@ -258,7 +258,7 @@
                     <h4 class="node__title">Track Feature</h4>
                     <p class="node__sub">Valeur utilisateur (user-facing)</p>
                     <ol class="node__steps">
-                        <li>feature-pitch <span class="out">→ pitch.md</span></li>
+                        <li>pitch <span class="out">→ pitch.md</span></li>
                         <li class="opt">(mode découverte si le besoin est flou)</li>
                         <li>plan <span class="out">→ plan.md</span></li>
                     </ol>
@@ -355,11 +355,11 @@
             </div>
             <div class="note">
                 <h3 class="note__title">Petite story — sans plan</h3>
-                <p>Une feature courte, une règle : <code>feature-pitch</code> → <code>implem</code> → <code>review</code> → <code>release</code>. <code>/forge:implem</code> accepte une story qui n'a qu'un pitch.</p>
+                <p>Une feature courte, une règle : <code>pitch</code> → <code>implem</code> → <code>review</code> → <code>sync</code> → <code>release</code>. <code>/forge:implem</code> accepte une story qui n'a qu'un pitch.</p>
             </div>
             <div class="note">
                 <h3 class="note__title">Track fast — bugfix express</h3>
-                <p>Moins de 3 fichiers, pas de migration ni d'impact transverse : on code, QA du projet, puis <code>/forge:commit</code>. Pas de pitch pour un typo.</p>
+                <p>Moins de 3 fichiers, pas de migration ni d'impact transverse : on code, QA du projet, <code>/forge:review</code> si le diff le mérite, puis <code>/forge:commit</code>. Pas de pitch pour un typo.</p>
             </div>
         </div>
     </section>
@@ -375,7 +375,7 @@
             <section class="skill-group" aria-labelledby="grp-phase0">
                 <div class="skill-group__head">
                     <h3 class="skill-group__title" id="grp-phase0">Phase 0 — Poser le décor</h3>
-                    <p class="skill-group__sub">Une fois par projet, puis tenus à jour par sync</p>
+                    <p class="skill-group__sub">Une fois par projet ; vision, backlog et stack suivis par sync</p>
                 </div>
                 <dl class="skill-group__list">
                     <div class="skill">
@@ -408,7 +408,7 @@
                 </div>
                 <dl class="skill-group__list">
                     <div class="skill">
-                        <dt class="skill__cmd"><code>/forge:feature-pitch</code></dt>
+                        <dt class="skill__cmd"><code>/forge:pitch</code></dt>
                         <dd class="skill__desc">Feature — règles métier, critères d'acceptation, hors scope → pitch.md. Mode découverte quand le besoin est flou</dd>
                     </div>
                     <div class="skill">
@@ -455,7 +455,7 @@
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:release</code></dt>
-                        <dd class="skill__desc">Commit, version, CHANGELOG, tag et release GitHub en une validation — amende le dernier commit local plutôt que d'en créer un</dd>
+                        <dd class="skill__desc">Commit, version, CHANGELOG, tag et release GitHub en une validation — amende le dernier commit s'il est encore local, sinon crée un commit dédié</dd>
                     </div>
                 </dl>
             </section>
@@ -484,7 +484,7 @@
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:glossary</code></dt>
-                        <dd class="skill__desc">Glossaire fonctionnel : seulement ce qu'on voit à l'écran → forge/glossaire.md, tenu à jour par sync</dd>
+                        <dd class="skill__desc">Glossaire fonctionnel : seulement ce qu'on voit à l'écran → forge/glossaire.md ou documentation/, tenu à jour par sync</dd>
                     </div>
                     <div class="skill">
                         <dt class="skill__cmd"><code>/forge:help</code></dt>
@@ -498,8 +498,8 @@
             </section>
 
         </div>
-        <p class="section__note">Inventaire complet : <a href="https://github.com/gabrielmustiere/forge/blob/main/plugins/forge/SKILLS.md">plugins/forge/SKILLS.md</a> · Les anciens noms de la v8 (<code>feature-plan</code>, <code>tech-implem</code>, <code>feature-interview</code>…) redirigent vers <code>/forge:plan</code>,
-            <code>/forge:implem</code> et <code>/forge:feature-pitch</code> jusqu'en v10.</p>
+        <p class="section__note">Inventaire complet : <a href="https://github.com/gabrielmustiere/forge/blob/main/plugins/forge/SKILLS.md">plugins/forge/SKILLS.md</a> · Les anciens noms (<code>feature-plan</code>, <code>tech-implem</code>, <code>feature-pitch</code>, <code>feature-interview</code>…) redirigent vers <code>/forge:plan</code>,
+            <code>/forge:implem</code> et <code>/forge:pitch</code> jusqu'en v10.</p>
     </section>
 </main>
 

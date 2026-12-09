@@ -36,7 +36,8 @@ Story : l'argument (slug ou chemin), sinon le dossier `forge/story/NNN-<f|r|t>-s
 le working tree. Annonce-la en une ligne ; ne demande que s'il y a plusieurs candidates ou aucune.
 
 Intention : `pitch.md` (f, plus `plan.md` s'il existe), `plan.md` (r, t). S'il manque, arrête-toi
-et nomme `/forge:feature-pitch` ou `/forge:plan`. Format des documents :
+et nomme `/forge:pitch` ou `/forge:plan`. Un `review.md` au verdict `CORRECTIONS REQUISES` :
+arrête-toi aussi, Suite `/forge:implem NNN-x-slug`. Format des documents :
 `${CLAUDE_SKILL_DIR}/../../references/document-format.md`.
 
 Code livré : le working tree (`git status`, `git diff`, `git diff --cached`, fichiers non suivis
@@ -84,8 +85,8 @@ Seulement ceux qui existent ; tu n'en crées aucun. Ils suivent le code livré, 
 pas. Une retouche suit les conventions du document (journal, date d'en-tête).
 
 - `forge/product-backlog.md` : coche la ligne nommée par `> **Backlog** :` dans le pitch et
-  recalcule le compteur `n/N livrées` de son horizon. Une capacité livrée sans ligne → ajoute-la,
-  cochée. Chaque dette (finding de review non corrigé, élément reporté) s'ajoute à la section
+  recalcule le compteur `n/N livrées` de son horizon. Un pitch sans ligne `Backlog` : signale la
+  story orpheline et renvoie à `/forge:product-backlog`, qui propose le rattachement. Chaque dette (finding de review non corrigé, élément reporté) s'ajoute à la section
   `## Dette`, créée en fin de fichier si besoin : `- [ ] <dette> — story NNN-x-slug`, avec le tag
   du finding s'il en a un.
 - `forge/vision.md` : seulement un jalon atteint (toutes ses lignes de backlog cochées) ou un fait

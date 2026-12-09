@@ -48,9 +48,9 @@ document** (section, ce qu'il dit, ce que le gril a tranché), **Resté ouvert**
 `grilling.md` §3), **Écarté**.
 
 Termine par une ligne `**Suite** — <commande> : <raison>.` vers le skill qui intégrera la
-synthèse, un seul : un pitch → `/forge:feature-pitch NNN-f-slug` ; un plan →
+synthèse, un seul : un pitch → `/forge:pitch NNN-f-slug` ; un plan →
 `/forge:plan NNN-x-slug` (une contradiction métier remonte d'abord au pitch) ; une idée de feature
-→ `/forge:feature-pitch` ; une décision qui passe le test de
+→ `/forge:pitch` ; une décision qui passe le test de
 `${CLAUDE_SKILL_DIR}/../../references/adr-prompting.md` → `/forge:adr` ; un sujet hors code →
 personne. Sinon, l'étape du pipeline où l'on en était (`/forge:status` si elle est inconnue).
 

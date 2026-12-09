@@ -1,6 +1,6 @@
 ---
 name: product-backlog
-description: "Traduit la vision en domaines, capacités, parcours et backlog MVP/V2/V3, avec l'avancement dérivé des stories livrées et la dette ouverte. Écrit ou fait évoluer `forge/product-backlog.md`, lu par `feature-pitch`."
+description: "Traduit la vision en domaines, capacités, parcours et backlog MVP/V2/V3, avec l'avancement dérivé des stories livrées et la dette ouverte. Écrit ou fait évoluer `forge/product-backlog.md`, lu par `pitch`."
 user_invocable: true
 disable-model-invocation: true
 effort: medium
@@ -17,7 +17,7 @@ allowed-tools:
 # /forge:product-backlog
 
 Écrit `forge/product-backlog.md` : la carte des capacités du produit et le backlog priorisé qui en
-découle, assez précis pour que `/forge:feature-pitch` prenne une ligne et la cadre sans repasser
+découle, assez précis pour que `/forge:pitch` prenne une ligne et la cadre sans repasser
 par la vision. Le registre est fonctionnel : des acteurs, des actions, des règles métier ; ni
 entité, ni table, ni endpoint.
 
@@ -52,8 +52,9 @@ git grep -F -e '**Backlog**' -e '**Statut** : livrée' HEAD -- 'forge/story/*/pi
 - Ni la parole de l'utilisateur, ni une case cochée à la main, ni une story en cours ne cochent une
   ligne : la case dit « livré », pas « prévu ». Un pitch modifié mais non commité ne compte pas.
 - La ligne `Backlog` du pitch est le seul appariement. Une story `f` qui n'en a pas n'est rattachée
-  à rien, même si son slug ressemble à une ligne : signale-la comme orpheline (c'est dans son pitch
-  que le rattachement s'ajoute), ne l'apparie pas au jugé.
+  à rien, même si son slug ressemble à une ligne : ne l'apparie pas au jugé. Propose la ligne
+  qu'elle sert (une nouvelle s'il le faut) ; une fois validé, écris ``> **Backlog** : `<slug>` `` à
+  la fin de l'en-tête de son pitch, seule retouche que tu fais hors de ton fichier.
 - Plusieurs stories sur une ligne : cochée dès que l'une est livrée.
 - Un `Backlog` qui pointe un slug absent du fichier : signale-le, ne supprime rien.
 - Les compteurs `n/N livrées` se recalculent avec les cases, jamais à part.
@@ -62,9 +63,8 @@ git grep -F -e '**Backlog**' -e '**Statut** : livrée' HEAD -- 'forge/story/*/pi
 chaque ouverture.
 
 Compatibilité : un backlog d'avant la v9 perd ses lignes d'état à la première passe et ses cases se
-recalculent depuis git. Une story livrée avant la v9 n'a pas de `Statut` : elle compte si son
-`metadata.json` porte `delivery` ou si son `report.md` est commité, et se rattache par le champ
-`backlog` de ce `metadata.json`.
+recalculent depuis git. Une story livrée avant la v9 n'a pas de `Statut` : elle compte et se
+rattache selon `${CLAUDE_SKILL_DIR}/../../references/document-format.md` §6.
 
 ## L'atelier
 
@@ -89,7 +89,7 @@ ligne cochée demande une raison : elle est en production.
 
 Montre en quelques lignes ce que tu vas écrire, puis écris `forge/product-backlog.md`
 (`mkdir -p forge`) selon `${CLAUDE_SKILL_DIR}/references/template.md`, corrections d'avancement
-comprises. Une ligne ajoutée naît décochée.
+comprises. Une ligne ajoutée naît décochée, sauf si un pitch livré s'y rattache.
 
 `## Dette` ne se dérive pas : `/forge:sync` y ajoute les dettes des stories, l'utilisateur ou la
 story qui en traite une la coche. Ne la recalcule pas.
@@ -97,5 +97,5 @@ story qui en traite une la coche. Ne la recalcule pas.
 Termine par un résumé : domaines, capacités, parcours, lignes par horizon avec leur compteur, et
 les capacités qu'aucune ligne ne sert (oubli, anti-objectif ou capacité obsolète). Puis :
 
-**Suite** — `/forge:feature-pitch <slug de la première ligne MVP non cochée>` : cadrer « <pitch de
+**Suite** — `/forge:pitch <slug de la première ligne MVP non cochée>` : cadrer « <pitch de
 la ligne> », prochaine feature du MVP.

@@ -20,12 +20,14 @@ pas. Tu ne commites pas : c'est `/forge:commit` ou `/forge:release`.
   observable.
 - Feature avec un `pitch.md` mais sans `plan.md` : c'est une petite story, accepte-la. Construis
   le plan en tête (approche, étapes, tests) depuis le pitch et le code, sans écrire de `plan.md`.
-  Ni plan ni pitch : propose `/forge:plan` (ou `/forge:feature-pitch` pour une feature).
+  Ni plan ni pitch : propose `/forge:plan` (ou `/forge:pitch` pour une feature).
 - `r` ou `t` : charge `${CLAUDE_SKILL_DIR}/references/type-refacto.md` ou
   `${CLAUDE_SKILL_DIR}/references/type-tech.md`.
 - Lis `forge/stack.md` s'il existe ; projet Sylius → lis
   `${CLAUDE_SKILL_DIR}/../../references/stacks/sylius.md`.
 - Des étapes déjà cochées `[x]` : reprends à la première qui ne l'est pas.
+- Un `review.md` dont des findings restent non cochés : ce sont eux le travail. Corrige-les, coche
+  chacun dans `review.md`, puis termine par la même Suite (`/forge:review`).
 
 Annonce en quelques lignes les étapes et l'approche (r : le verrou ; t : les métriques), puis
 enchaîne sans attendre de réponse.

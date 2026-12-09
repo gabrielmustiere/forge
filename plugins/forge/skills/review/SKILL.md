@@ -3,7 +3,7 @@ name: review
 description: Juge le diff d'une story contre son intention (pitch.md, plan.md) et les standards du projet — conformité, bugs, sécurité, régressions — et rend un verdict fermé ; review.md gardé seulement si un point reste ouvert.
 user_invocable: true
 disable-model-invocation: true
-argument-hint: "[slug de story ou chemin du plan.md]"
+argument-hint: "[slug ou dossier de story ; rien pour relire le diff seul]"
 allowed-tools:
   - Read
   - Grep

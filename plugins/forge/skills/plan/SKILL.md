@@ -34,7 +34,7 @@ arrête-toi et propose `/forge:migrate-forge`.
 
 | Ce qui change | Type |
 |---|---|
-| Un utilisateur ou un admin voit quelque chose de nouveau | `f` : il faut d'abord un pitch → `/forge:feature-pitch` |
+| Un utilisateur ou un admin voit quelque chose de nouveau | `f` : il faut d'abord un pitch → `/forge:pitch` |
 | La structure du code, avec un comportement externe strictement identique | `r` |
 | Infra, outillage, dépendance, base, déploiement, sécurité, perf, sans fonctionnalité nouvelle | `t` |
 

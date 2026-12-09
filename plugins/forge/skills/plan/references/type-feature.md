@@ -5,7 +5,7 @@ au pitch (`> **Amont** : pitch.md`).
 
 **Entrée** : `pitch.md` dans le dossier de la story. Sans pitch, ou avec un pitch trop flou pour
 concevoir (règles non vérifiables, critères absents) : arrête-toi et propose
-`/forge:feature-pitch <slug>` plutôt que d'inventer le fonctionnel. Une règle métier qui change
+`/forge:pitch <slug>` plutôt que d'inventer le fonctionnel. Une règle métier qui change
 pendant l'atelier se corrige dans le pitch, pas dans le plan.
 
 **Explorer** : le code du domaine touché (modèle, services, configuration, vues et leurs

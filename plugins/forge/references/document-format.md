@@ -14,8 +14,8 @@ faut reprendre l'existant ou choisir un autre slug ; n'écrase rien.
 
 | Document | Rôle | Écrit par | Durée de vie |
 |---|---|---|---|
-| `pitch.md` | Quoi livrer et pourquoi (fonctionnel) | `feature-pitch` | durable : la référence des règles métier |
-| `plan.md` | Comment livrer (technique) | `plan` (+ `implem` : cases et écarts) | document de travail, figé après livraison |
+| `pitch.md` | Quoi livrer et pourquoi (fonctionnel) | `pitch` (+ `sync` : réalignement, cases, `Statut`) | durable : la référence des règles métier |
+| `plan.md` | Comment livrer (technique) | `plan` (+ `implem` : cases, baseline, écarts ; + `sync` : critères de sortie, `Statut`) | document de travail, figé après livraison |
 | `review.md` | Verdict sur le diff | `review` | seulement si un point reste ouvert |
 | `report.md` | Ce qui n'a pas d'autre place | `sync` | seulement s'il y a quelque chose |
 | `estimate.md` | Temps à facturer | `estimate` | durable |
@@ -92,12 +92,17 @@ divergé et pourquoi.
 ## 6. Livraison
 
 Une story est **livrée** quand son document d'intention (pitch pour `f`, plan pour `r`/`t`)
-porte `> **Statut** : livrée` dans un commit. `sync` ajoute la ligne, `commit` la livre : le
+porte `> **Statut** : livrée` dans un commit. `sync` ajoute la ligne, `commit` ou `release` la livre : le
 commit qui l'introduit est le commit de livraison.
 
 - Commit de livraison : `git log -S'**Statut** : livrée' --format=%h -- <document> | tail -1`.
 - Version : `git tag --contains <ce commit> --sort=v:refname | head -1`.
 - Dates de la story : `git log --follow --format=%as -- forge/story/NNN-x-slug/`.
+
+Une story d'avant la v9 a un `metadata.json` et pas de `Statut`. Elle compte comme livrée si ce
+`metadata.json` porte `delivery`, ou si son `report.md` est commité. Son commit de livraison est alors
+`delivery.commit`, à défaut le premier commit du `report.md`. Son rattachement au backlog est le
+champ `backlog` du `metadata.json`. Aucun skill n'écrit plus ces fichiers.
 
 ## 7. Findings de review
 

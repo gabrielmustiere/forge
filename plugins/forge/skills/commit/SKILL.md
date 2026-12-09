@@ -73,7 +73,7 @@ la story.
 Si le commit livre une story, termine par une ligne `**Suite** — `, la première qui s'applique :
 - `--no-push` → `/forge:release` : le commit attend sa version ;
 - une ligne non cochée dans `forge/product-backlog.md`, MVP d'abord →
-  `/forge:feature-pitch <slug de la ligne>` : son libellé ;
+  `/forge:pitch <slug de la ligne>` : son libellé ;
 - sinon → `/forge:status` : voir ce qui reste en cours.
 
 Puis `Selon le cas — /forge:release` : n commits attendent un tag depuis `<tag>`, si

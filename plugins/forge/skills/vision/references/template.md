@@ -59,7 +59,7 @@
 
 ## Notes pour les features à venir
 
-<Pointeurs bruts pour `/forge:feature-pitch` : initiatives, parcours pressentis, dépendances. Lister, pas concevoir.>
+<Pointeurs bruts pour `/forge:pitch` : initiatives, parcours pressentis, dépendances. Lister, pas concevoir.>
 
 ## Évolutions
 

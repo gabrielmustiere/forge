@@ -27,7 +27,7 @@ l'autre.
 
 ## 3. Parcours
 
-3 à 7 parcours de bout en bout : acteur (un persona de la vision), déclencheur, étapes en
+3 à 7 parcours de bout en bout : acteur (un utilisateur de « L'audience » de la vision), déclencheur, étapes en
 capacités (`C1.1 → C2.3`), état final, fréquence. Ils servent à prioriser : un parcours central et
 fréquent met ses capacités au MVP.
 
@@ -48,4 +48,5 @@ affiner son propre slug : sa ligne `Backlog` garde celui du backlog.
 - Un parcours principal dont des étapes manquent au MVP est marqué partiel.
 - Un MVP qui porte plus de la moitié des lignes se réduit : reporte le non-essentiel.
 - Une ligne sans capacité est hors périmètre, ou il manque une capacité : reviens à l'étage 2.
-- Sur un projet déjà en route, les stories livrées cochent leurs lignes dès la création.
+- Sur un projet déjà en route, rattache les stories livrées à leurs lignes (`SKILL.md`, « Avancement ») :
+  ces lignes naissent cochées.

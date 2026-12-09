@@ -1,6 +1,6 @@
 # Challenger une décision
 
-La méthode des ateliers (`feature-pitch`, `plan`, `vision`, `adr`, `grill`). Le but n'est pas de
+La méthode des ateliers (`pitch`, `plan`, `vision`, `adr`, `grill`). Le but n'est pas de
 poser des questions, c'est d'obtenir les quelques réponses que seul l'utilisateur connaît.
 
 ## 1. Hypothèses d'abord, questions ensuite
@@ -19,8 +19,8 @@ Vise 3 ou 4 questions pour une story ordinaire.
 
 ## 2. Une question = une recommandation
 
-Chaque question arrive avec ta réponse recommandée et sa raison en une ligne. Avec
-`AskUserQuestion`, l'option recommandée vient en premier et porte `(Recommandé)`. Quand la
+Chaque question arrive avec ta réponse recommandée, proposée en premier, et sa raison en une
+ligne. Quand la
 réponse dépend de ce que seul l'utilisateur sait (priorité commerciale, contrainte client), dis
 « pas de recommandation : ça dépend de X » plutôt que d'en inventer une.
 

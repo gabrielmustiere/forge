@@ -26,7 +26,7 @@ sérieusement envisagé, ce qu'on a retenu au regard de quels critères, et ce q
 Une décision = un ADR. Plusieurs choix indépendants font plusieurs fichiers.
 
 Le skill ne code pas et ne cadre pas un besoin. Une décision qui suppose un cadrage fonctionnel
-manquant renvoie vers `/forge:feature-pitch` ; une décision produit (audience, priorité,
+manquant renvoie vers `/forge:pitch` ; une décision produit (audience, priorité,
 périmètre) relève de `/forge:vision` ou `/forge:product-backlog`.
 
 ## Entrée
@@ -112,4 +112,4 @@ L'ADR est presque toujours une parenthèse : la suite est l'étape que la story 
 `/forge:plan NNN-f-slug` ; d'un `plan.md` → `/forge:implem NNN-x-slug` ; d'une `review.md` →
 `/forge:sync NNN-x-slug` ; d'un `report.md` → `/forge:release`.
 Selon le cas — sujet libre `accepted` qui reste à mettre en œuvre : `/forge:plan <intention>` (r
-ou t) ou `/forge:feature-pitch <besoin>` ; sinon `/forge:status`.
+ou t) ou `/forge:pitch <besoin>` ; sinon `/forge:status`.

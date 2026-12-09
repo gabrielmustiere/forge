@@ -251,7 +251,7 @@
                     </div>
                     <div class="callout callout--accent">
                         <p class="callout__title">Toutes les skills sont préfixées</p>
-                        <p>Le préfixe vient du nom du plugin : on écrit <code>/forge:feature-pitch</code>, jamais <code>/feature-pitch</code>. Attention aux homonymes : <code>/help</code>, <code>/status</code> et <code>/review</code> existent aussi nativement dans Claude Code. Sans le préfixe, ils lancent la commande native — pas celle de Forge, et sans
+                        <p>Le préfixe vient du nom du plugin : on écrit <code>/forge:pitch</code>, jamais <code>/pitch</code>. Attention aux homonymes : <code>/help</code>, <code>/status</code> et <code>/review</code> existent aussi nativement dans Claude Code. Sans le préfixe, ils lancent la commande native — pas celle de Forge, et sans
                             message d'erreur.</p>
                     </div>
                     <p>À une exception près, aucune skill ne se déclenche toute seule : c'est un choix de conception. Des voisines comme <code>/forge:review</code> et <code>/forge:sync</code>, ou <code>/forge:plan</code> et <code>/forge:implem</code>, se ressemblent trop pour un aiguillage automatique, et un mauvais aiguillage produit le mauvais document. C'est vous
@@ -269,12 +269,12 @@
                     <p>Les versions suivent le SemVer et sont annoncées dans le <a href="https://github.com/gabrielmustiere/forge/blob/main/CHANGELOG.md">CHANGELOG</a> au format Keep a Changelog.</p>
                     <div class="callout callout--warn">
                         <p class="callout__title">Passer à Forge 9</p>
-                        <p>Les six skills de cadrage et d'implémentation par track deviennent deux : <code>/forge:plan</code> et <code>/forge:implem</code>. Les anciens noms (<code>feature-plan</code>, <code>refactor-plan</code>, <code>tech-plan</code>, <code>feature-implem</code>, <code>refactor-implem</code>, <code>tech-implem</code>, et <code>feature-interview</code>, devenu le mode découverte de <code>/forge:feature-pitch</code>) redirigent vers la nouvelle commande jusqu'en v10. <code>doc-feature</code>, <code>test-scenario</code> et <code>backfill-metadata</code> sont supprimés.</p>
-                        <p>Le <code>metadata.json</code> des stories n'est plus lu ni écrit : la livraison se lit dans git. Les fichiers existants peuvent rester en place, inertes.</p>
+                        <p>Les six skills de cadrage et d'implémentation par track deviennent deux : <code>/forge:plan</code> et <code>/forge:implem</code>. Les anciens noms (<code>feature-plan</code>, <code>refactor-plan</code>, <code>tech-plan</code>, <code>feature-implem</code>, <code>refactor-implem</code>, <code>tech-implem</code>, et <code>feature-interview</code>, devenu le mode découverte de <code>/forge:pitch</code>) redirigent vers la nouvelle commande jusqu'en v10. En 9.1, <code>/forge:feature-pitch</code> devient <code>/forge:pitch</code> ; l'ancien nom redirige lui aussi jusqu'en v10. <code>doc-feature</code>, <code>test-scenario</code> et <code>backfill-metadata</code> sont supprimés.</p>
+                        <p>Le <code>metadata.json</code> des stories n'est plus écrit : la livraison se lit dans git. Gardez les fichiers existants : ils restent la preuve de livraison des stories d'avant la v9 et leur rattachement au backlog.</p>
                     </div>
                     <div class="callout callout--warn">
                         <p class="callout__title">Un projet encore sous <code>docs/</code></p>
-                        <p>Depuis Forge 8, l'atelier d'un projet vit sous <code>forge/</code> et non plus sous <code>docs/</code>. Sur un projet resté à l'ancienne convention, lancez une fois <code>/forge:migrate-forge</code> (ou <code>/forge:migrate-forge --dry-run</code> pour voir le plan d'abord) : <code>/forge:status</code>, <code>/forge:feature-pitch</code> et <code>/forge:plan</code> s'arrêtent et le proposent tant que l'atelier est sous <code>docs/</code>.</p>
+                        <p>Depuis Forge 8, l'atelier d'un projet vit sous <code>forge/</code> et non plus sous <code>docs/</code>. Sur un projet resté à l'ancienne convention, lancez une fois <code>/forge:migrate-forge</code> (ou <code>/forge:migrate-forge --dry-run</code> pour voir le plan d'abord) : <code>/forge:status</code>, <code>/forge:pitch</code> et <code>/forge:plan</code> s'arrêtent et le proposent tant que l'atelier est sous <code>docs/</code>.</p>
                     </div>
                 </div>
 
@@ -304,7 +304,7 @@ Selon le cas — /forge:grill 047-f-filtres pour éprouver le plan ; /forge:esti
                             </tr>
                             <tr>
                                 <td><code>product-backlog</code></td>
-                                <td><code>/forge:feature-pitch</code> + le slug de la première ligne MVP non cochée</td>
+                                <td><code>/forge:pitch</code> + le slug de la première ligne MVP non cochée</td>
                                 <td>—</td>
                             </tr>
                             <tr>
@@ -314,11 +314,11 @@ Selon le cas — /forge:grill 047-f-filtres pour éprouver le plan ; /forge:esti
                             </tr>
                             <tr>
                                 <td><code>agents-md</code></td>
-                                <td><code>/forge:feature-pitch</code></td>
+                                <td><code>/forge:pitch</code></td>
                                 <td><code>/forge:rules</code> si des conventions sont propres à une zone</td>
                             </tr>
                             <tr>
-                                <td><code>feature-pitch</code></td>
+                                <td><code>pitch</code></td>
                                 <td><code>/forge:plan NNN-f-slug</code></td>
                                 <td><code>/forge:implem NNN-f-slug</code> si la story est petite ; <code>/forge:estimate NNN-f-slug</code> si un chiffrage est attendu</td>
                             </tr>
@@ -349,16 +349,31 @@ Selon le cas — /forge:grill 047-f-filtres pour éprouver le plan ; /forge:esti
                             </tr>
                             <tr>
                                 <td><code>commit</code></td>
-                                <td><code>/forge:feature-pitch</code> + la prochaine ligne non cochée du backlog</td>
-                                <td><code>/forge:release</code> si des commits attendent un tag</td>
+                                <td><code>/forge:release</code> après un <code>--no-push</code> ; sinon <code>/forge:pitch</code> + la prochaine ligne non cochée du backlog</td>
+                                <td><code>/forge:release</code> si des commits attendent un tag ; <code>/forge:status</code> s'il n'y a plus de ligne à prendre</td>
                             </tr>
                             <tr>
                                 <td><code>release</code></td>
-                                <td><code>/forge:feature-pitch</code> + la prochaine ligne non cochée du backlog</td>
+                                <td><code>/forge:pitch</code> + la prochaine ligne non cochée du backlog</td>
                                 <td><code>/forge:status</code></td>
                             </tr>
                             <tr>
-                                <td><code>adr</code>, <code>rules</code>, <code>estimate</code>, <code>user-doc</code>, <code>glossary</code>, <code>grill</code></td>
+                                <td><code>rules</code>, <code>user-doc</code></td>
+                                <td><code>/forge:release</code> : livrer la story en cours</td>
+                                <td><code>/forge:commit</code> hors clôture de story</td>
+                            </tr>
+                            <tr>
+                                <td><code>glossary</code></td>
+                                <td><code>/forge:commit</code> : versionner le glossaire</td>
+                                <td>L'étape de la story en cours, s'il y en a une</td>
+                            </tr>
+                            <tr>
+                                <td><code>grill</code></td>
+                                <td>Le skill qui intègre la synthèse : <code>/forge:pitch</code>, <code>/forge:plan</code> ou <code>/forge:adr</code></td>
+                                <td>L'étape du pipeline où l'on en était</td>
+                            </tr>
+                            <tr>
+                                <td><code>adr</code>, <code>estimate</code></td>
                                 <td>L'étape du pipeline où l'on en était</td>
                                 <td><code>/forge:status</code> si elle est inconnue</td>
                             </tr>
@@ -369,14 +384,14 @@ Selon le cas — /forge:grill 047-f-filtres pour éprouver le plan ; /forge:esti
                     <ul>
                         <li>projet neuf, pas encore de <code>forge/</code> : <code>/forge:vision</code>, puis <code>/forge:product-backlog</code> ;</li>
                         <li>code existant, premier passage de Forge : <code>/forge:stack</code>, puis <code>/forge:agents-md</code> ;</li>
-                        <li>un besoin, clair ou encore flou : <code>/forge:feature-pitch</code> (un refacto ou une évolution technique : <code>/forge:plan</code>) ;</li>
+                        <li>un besoin, clair ou encore flou : <code>/forge:pitch</code> (un refacto ou une évolution technique : <code>/forge:plan</code>) ;</li>
                         <li>reprise après une pause, ou suite incertaine : <code>/forge:status</code>, qui lit vos stories et l'état du dépôt et nomme <strong>une</strong> commande.</li>
                     </ul>
                     <div class="code">
                         <div class="code__label">les chemins d'une story</div>
-                        <pre><code>feature       : /forge:feature-pitch → /forge:plan → /forge:implem → /forge:review → /forge:sync → /forge:release
+                        <pre><code>feature       : /forge:pitch → /forge:plan → /forge:implem → /forge:review → /forge:sync → /forge:release
 refacto, tech :                        /forge:plan → /forge:implem → /forge:review → /forge:sync → /forge:release
-petite story  : /forge:feature-pitch → /forge:implem → /forge:review → /forge:release</code></pre>
+petite story  : /forge:pitch → /forge:implem → /forge:review → /forge:sync → /forge:release</code></pre>
                     </div>
                 </div>
             </section>
@@ -390,7 +405,7 @@ petite story  : /forge:feature-pitch → /forge:implem → /forge:review → /fo
                         <p class="callout__title">Vous lancez chaque étape, rien n'entre dans git sans vous</p>
                         <p>Chaque skill se lance par une commande que vous tapez et laisse son travail dans le working tree, relisible par <code>git diff</code>. Seuls <code>/forge:commit</code> et <code>/forge:release</code> écrivent dans git.</p>
                     </div>
-                    <p>Les ateliers (<code>/forge:feature-pitch</code>, <code>/forge:plan</code>, <code>/forge:vision</code>, <code>/forge:product-backlog</code>, <code>/forge:adr</code>) présentent d'abord leurs hypothèses, posent 3 ou 4 vraies questions, puis écrivent le document sans attendre de « go » : vous le relisez et le corrigez avant l'étape suivante.
+                    <p>Les ateliers (<code>/forge:pitch</code>, <code>/forge:plan</code>, <code>/forge:vision</code>, <code>/forge:product-backlog</code>, <code>/forge:adr</code>) présentent d'abord leurs hypothèses, posent 3 ou 4 vraies questions, puis écrivent le document sans attendre de « go » : vous le relisez et le corrigez avant l'étape suivante.
                         <code>/forge:implem</code> enchaîne les étapes du plan d'une traite et ne s'arrête que sur un problème de conception, une QA rouge qu'il ne sait pas réparer ou un choix que le plan n'avait pas prévu. <code>/forge:release</code> ne demande qu'une confirmation.</p>
                     <p>La conséquence pratique : un document bancal se corrige à l'étape où il naît, pas trois étapes plus loin dans du code déjà écrit.</p>
                 </div>
@@ -504,7 +519,7 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                     <ul>
                         <li><strong>Feature</strong> — un cadrage fonctionnel (<code>pitch.md</code>) avant tout plan technique : quel problème utilisateur, pour qui, pourquoi maintenant. C'est le seul track à passer par cette étape.</li>
                         <li><strong>Refacto</strong> — comportement externe strictement préservé, verrou de tests de caractérisation posé <strong>avant</strong> de toucher au code, exécution incrémentale et réversible.</li>
-                        <li><strong>Tech</strong> — une métrique cible chiffrée, une baseline mesurée <strong>avant</strong> toute modification, une mesure après chaque étape. Le retour arrière peut tenir en une ligne (« <code>git revert</code> + redéploiement ») quand rien de plus n'est justifié.</li>
+                        <li><strong>Tech</strong> — une cible chiffrée ou un critère binaire vérifiable, une baseline remesurée <strong>avant</strong> toute modification, une mesure dès qu'une étape fait bouger la métrique. Le retour arrière peut tenir en une ligne (« <code>git revert</code> + redéploiement ») quand rien de plus n'est justifié.</li>
                     </ul>
                     <p>Le track ne change ni les phases ni les commandes : <code>/forge:plan</code> et <code>/forge:implem</code> adaptent leurs sections au type, lu dans le dossier de la story (<code>f</code>, <code>r</code> ou <code>t</code>) ou passé en argument. Voir la <a href="#reference-title">référence des skills</a>.</p>
                 </div>
@@ -514,7 +529,7 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                     <p>Une feature courte, qui tient en une règle métier, n'a pas besoin de plan : <code>/forge:implem</code> accepte une story qui n'a qu'un <code>pitch.md</code>.</p>
                     <div class="code">
                         <div class="code__label">processus</div>
-                        <pre><code>/forge:feature-pitch → /forge:implem → /forge:review → /forge:release</code></pre>
+                        <pre><code>/forge:pitch → /forge:implem → /forge:review → /forge:sync → /forge:release</code></pre>
                     </div>
                 </div>
 
@@ -541,7 +556,7 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
 
                 <div class="doc-block" id="ref-phase0">
                     <h3>Phase 0 — poser le décor</h3>
-                    <p>Une fois en début de projet, puis révisé quand le produit change. <code>/forge:sync</code> tient ces documents à jour à chaque story livrée.</p>
+                    <p>Une fois en début de projet, puis révisé quand le produit change. <code>/forge:sync</code> met à jour la vision, le backlog et la stack à chaque story livrée, et propose les leçons qui méritent une règle.</p>
                     <div class="table-wrap">
                         <table class="doc-table">
                             <thead>
@@ -597,7 +612,7 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                             </thead>
                             <tbody>
                             <tr>
-                                <td class="cmd"><code>/forge:feature-pitch</code></td>
+                                <td class="cmd"><code>/forge:pitch</code></td>
                                 <td>Cadre une feature : règles métier, critères d'acceptation, hors scope. Un besoin flou n'est pas refusé : le mode découverte le creuse d'abord</td>
                                 <td><code>pitch.md</code></td>
                             </tr>
@@ -665,14 +680,14 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                             </tr>
                             <tr>
                                 <td><code>/forge:release</code></td>
-                                <td>Commit, version, CHANGELOG, tag et release GitHub en une validation. Amende le dernier commit local plutôt que d'en créer un.</td>
+                                <td>Commit, version, CHANGELOG, tag et release GitHub en une validation. Amende le dernier commit s'il est encore local, sinon crée un commit dédié.</td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
                     <div class="callout">
                         <p class="callout__title">La release ferme la story en une passe</p>
-                        <p>Sur un working tree sale, <code>/forge:release</code> commite d'abord, puis amende ce commit avec la version et le <code>CHANGELOG.md</code>, pose le tag, pousse commit et tag ensemble et publie la release GitHub via <code>gh</code>. Une seule confirmation couvre tout. C'est la fin de story par défaut ; <code>/forge:commit</code> reste là pour livrer sans version.</p>
+                        <p>Sur un working tree sale, <code>/forge:release</code> commite d'abord en local, puis amende ce commit avec la version et le <code>CHANGELOG.md</code>, pose le tag, pousse commit et tag ensemble et publie la release GitHub via <code>gh</code>. Une seule confirmation couvre la version, le tag et la publication ; refusée, elle laisse le commit local, que vous pouvez reprendre. C'est la fin de story par défaut ; <code>/forge:commit</code> reste là pour livrer sans version.</p>
                     </div>
                 </div>
 
@@ -705,7 +720,7 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                             </tr>
                             <tr>
                                 <td><code>/forge:glossary</code></td>
-                                <td>Glossaire fonctionnel de l'application, <code>forge/glossaire.md</code> : seulement ce qu'on voit à l'écran, avec les libellés exacts. <code>/forge:sync</code> le tient à jour.</td>
+                                <td>Glossaire fonctionnel de l'application, dans <code>forge/glossaire.md</code> ou en page de <code>documentation/</code> : seulement ce qu'on voit à l'écran, avec les libellés exacts. <code>/forge:sync</code> le tient à jour.</td>
                             </tr>
                             <tr>
                                 <td><code>/forge:help</code></td>
@@ -753,7 +768,7 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                 <div class="doc-block" id="stacks">
                     <h3>Stack et référence Sylius</h3>
                     <p>Forge n'embarque pas de règles génériques par framework : le modèle les connaît, et celles qu'il ne peut pas deviner sont les vôtres. Les skills lisent <code>forge/stack.md</code> s'il existe (produit par <code>/forge:stack</code>), puis les commandes de votre <code>CLAUDE.md</code> ou <code>AGENTS.md</code>.</p>
-                    <p>Seule exception : sur un projet <strong>Sylius</strong>, elles chargent une courte référence de pièges propres à Sylius 2. Vos conventions maison vont dans <code>/forge:rules</code>. Des marketplaces complémentaires (par exemple <a href="https://github.com/gabrielmustiere/skills">gabrielmustiere/skills</a>) exposent des skills plus
+                    <p>Seule exception : sur un projet <strong>Sylius</strong>, elles chargent une courte référence de pièges propres à Sylius. Vos conventions maison vont dans <code>/forge:rules</code>. Des marketplaces complémentaires (par exemple <a href="https://github.com/gabrielmustiere/skills">gabrielmustiere/skills</a>) exposent des skills plus
                         tactiques, propres à un framework, qui se combinent avec le pipeline.</p>
                 </div>
             </section>

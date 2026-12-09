@@ -45,7 +45,7 @@ Phases par track, facteurs IA et barème de marge : `${CLAUDE_SKILL_DIR}/referen
    (taille, couplage, présence de tests). Pitch seul → estimation fonctionnelle, marge au moins
    moyenne, à reconfirmer après le plan (une petite story sans plan reste une base valable) ;
    plan → estimation affinée. Sans aucun des deux, il n'y a rien à mesurer : renvoie vers
-   `/forge:feature-pitch` ou `/forge:plan`. `forge/stack.md` signale les amplificateurs de charge
+   `/forge:pitch` ou `/forge:plan`. `forge/stack.md` signale les amplificateurs de charge
    (multi-canal, multi-thème, code ancien peu testé, CI lente).
 3. **Calibration** : lis les `forge/story/*/estimate.md` du projet. Reste cohérent avec eux, et
    cale-toi sur leurs lignes `## Calibration` quand elles existent : un réalisé vaut mieux que ton

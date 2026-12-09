@@ -114,6 +114,6 @@ Montre en quelques lignes ce que tu vas écrire dans chaque fichier, puis écris
 `@AGENTS.md` et qu'aucune ligne ne figure dans les deux fichiers. Rappelle que `/memory` montre ce
 que Claude Code charge dans une session.
 
-**Suite** — `/forge:feature-pitch` : cadrer la première feature, les instructions projet sont en
+**Suite** — `/forge:pitch` : cadrer la première feature, les instructions projet sont en
 place.
 Selon le cas — `/forge:rules` si des conventions sont propres à une zone du code.

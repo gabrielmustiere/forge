@@ -10,7 +10,6 @@ allowed-tools:
   - Read
   - Write
   - Edit
-  - Skill
   - Bash(git status:*)
   - Bash(git log:*)
   - Bash(git diff:*)
@@ -37,9 +36,9 @@ deux fois).
 
 ## 1. Préparer
 
-- Working tree avec des changements : lance d'abord `/forge:commit --no-push` (outil Skill).
-  S'il est indisponible, demande à l'utilisateur de le taper, puis de relancer `/forge:release`.
-  S'il rend un arbitrage, arrête-toi et relaie-le.
+- Working tree avec des changements : commite-le d'abord selon
+  `${CLAUDE_SKILL_DIR}/../commit/SKILL.md`, comme avec `--no-push` et sans sa ligne Suite. Un
+  arbitrage requis → arrête-toi et relaie-le.
 - `git fetch origin --tags`. En retard sur `origin/<branche>` → `git rebase origin/<branche>`,
   jamais de merge ; conflit → arrêt, sans le résoudre.
 - Mode : `git branch -r --contains HEAD` vide → amend du commit local ; sinon, ou avec
@@ -124,7 +123,8 @@ gh release create vX.Y.Z \
   --notes-file <(awk 'found && /^## \[/{exit} /^## \[X\.Y\.Z\]/{found=1; next} found' CHANGELOG.md)
 ```
 
-> Ne **pas** utiliser une plage `awk '/début/,/fin/'` ici : l'en-tête de version matche à la fois le motif de début (`## [X.Y.Z]`) et le motif de fin (`## [`), donc la plage se referme sur cette seule ligne et l'extraction est vide. Le flag `found` ci-dessus lève l'ambiguïté. Penser à **échapper les points** de la version dans le motif (`X\.Y\.Z`).
+Pas de plage `awk '/début/,/fin/'` : l'en-tête de version correspond aux deux motifs, la plage se
+referme sur lui et l'extraction est vide. Échappe les points de la version (`X\.Y\.Z`).
 
 `--draft` → `--draft` ; version avec `-` → `--prerelease`. Sans `gh` : donne
 `https://github.com/<owner>/<repo>/releases/new?tag=vX.Y.Z` et les notes à coller.
@@ -139,6 +139,6 @@ gh release create vX.Y.Z \
 - Release GitHub : <url>
 ```
 
-**Suite** — `/forge:feature-pitch <slug de la prochaine ligne non cochée du backlog>` : son
+**Suite** — `/forge:pitch <slug de la prochaine ligne non cochée du backlog>` : son
 libellé.
 Selon le cas — `/forge:status` : s'il n'y a pas de backlog ou plus de ligne à prendre.

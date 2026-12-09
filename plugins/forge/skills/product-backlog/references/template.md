@@ -21,7 +21,7 @@
 
 ### P1 — <Nom du parcours>
 
-- **Acteur** : <persona de la vision>.
+- **Acteur** : <un utilisateur de « L'audience » de la vision>.
 - **Déclencheur** : <ce qui lance le parcours>.
 - **Étapes** : C1.1 → C1.3 → C2.5.
 - **État final** : <ce qui a changé>.
@@ -49,7 +49,7 @@
 
 Aucune.
 
-## Notes pour `/forge:feature-pitch`
+## Notes pour `/forge:pitch`
 
 <Pointeurs bruts : sensibilités, écrans esquissés, dépendances externes. Lister, pas concevoir.>
 

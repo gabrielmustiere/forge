@@ -28,7 +28,7 @@ aucun skill. Chaque ligne s'adosse à un fichier lu ou à une commande git ; ce 
 
 Si `forge/` n'existe pas mais `docs/story/` oui, le projet est sous l'ancienne convention :
 arrête-toi et propose `/forge:migrate-forge`. Ni l'un ni l'autre : pas encore de story, oriente
-vers `/forge:vision` (projet neuf) ou `/forge:feature-pitch`.
+vers `/forge:vision` (projet neuf) ou `/forge:pitch`.
 
 ## 1. Dépôt
 
@@ -47,11 +47,11 @@ touche. Étape, le dernier signal vérifié l'emporte :
 |---|---|---|
 | `pitch.md` seul | cadrée | `/forge:plan NNN-f-slug` (`/forge:implem` si petite) |
 | `plan.md`, aucune case cochée dans `## Ordre d'exécution`, pas de code touché | planifiée | `/forge:implem NNN-x-slug` |
-| cases en partie cochées, ou code touché (story sans plan) | en implémentation | `/forge:implem NNN-x-slug` |
-| toutes les cases cochées | implémentée | `/forge:review NNN-x-slug` |
+| cases en partie cochées | en implémentation | `/forge:implem NNN-x-slug` |
+| toutes les cases cochées, ou code touché (story sans plan) | implémentée | `/forge:review NNN-x-slug` ; `/forge:sync` si la review est passée (sans réserve, elle ne laisse pas de `review.md`) ; `/forge:implem` si une story sans plan est inachevée |
 | `review.md` | en review | verdict `CORRECTIONS REQUISES` → `/forge:implem` ; sinon `/forge:sync` |
 | `> **Statut** : livrée` dans le working tree, pas encore commité | clôturée, à commiter | `/forge:release` |
-| `Statut : livrée` commité | livrée | — |
+| `Statut : livrée` commité, ou livrée avant la v9 (`document-format.md` §6) | livrée | — |
 
 Le code touché se lit au working tree, confronté au `## Périmètre` du plan (ou au sujet du pitch).
 Une story livrée porte sa version : commit de livraison puis tag qui le contient, selon
@@ -92,7 +92,7 @@ Une seule reprise conseillée, prise dans la colonne « Reprendre par » :
   l'attacher à une story ou `/forge:review` puis `/forge:commit` s'il est petit ;
 - plusieurs stories en cours → finir la plus avancée, pas la plus récente ;
 - story dormante avec un plan → prévenir qu'il faut le relire avant `/forge:implem` ;
-- rien en cours → `/forge:feature-pitch <première ligne non cochée du backlog>`, ou
+- rien en cours → `/forge:pitch <première ligne non cochée du backlog>`, ou
   `/forge:release` si des commits attendent un tag.
 
 Deux signaux qui se contredisent (la branche nomme 045, le working tree touche 047) se disent.

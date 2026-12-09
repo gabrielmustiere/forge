@@ -12,26 +12,26 @@ Installation dans une session Claude Code :
 /reload-plugins
 ```
 
-Les skills sont namespacées par le nom du plugin : `/forge:help`, `/forge:feature-pitch`, etc. Mise à jour : `/plugin marketplace update forge` puis `/reload-plugins`.
+Les skills sont namespacées par le nom du plugin : `/forge:help`, `/forge:pitch`, etc. Mise à jour : `/plugin marketplace update forge` puis `/reload-plugins`.
 
 ## Structure du pipeline
 
 Le pipeline compte 20 skills et se lit sur deux axes. La **phase** dit *quand* : quatre phases, dans l'ordre. Le **track** (feature `f`, refacto `r`, tech `t`) dit *quelles sections* écrivent `/forge:plan` et `/forge:implem` : le type vient du dossier de la story ou de l'argument.
 
 - **Phase 0 — poser le décor** (une fois pour le projet, documents tenus à jour par `sync`) : `vision` → `forge/vision.md`, `product-backlog` → `forge/product-backlog.md`, `stack` → `forge/stack.md` (ce que le dépôt ne dit pas : hébergement, environnements, secrets, CI), `agents-md` → `AGENTS.md` et son pont `CLAUDE.md`, `rules` → `.claude/rules/`.
-- **Phase 1 — cadrer** : `feature-pitch` → `pitch.md` (track feature, avec un mode découverte quand le besoin est flou), puis `plan` → `plan.md` pour les trois tracks (tests de caractérisation en refacto, métrique cible et baseline en tech). `grill` éprouve une idée ou un document sans rien écrire. Les ateliers présentent leurs hypothèses, posent 3 ou 4 vraies questions, puis écrivent sans attendre de « go ».
+- **Phase 1 — cadrer** : `pitch` → `pitch.md` (track feature, avec un mode découverte quand le besoin est flou), puis `plan` → `plan.md` pour les trois tracks (tests de caractérisation en refacto, métrique cible et baseline en tech). `grill` éprouve une idée ou un document sans rien écrire. Les ateliers présentent leurs hypothèses, posent 3 ou 4 vraies questions, puis écrivent sans attendre de « go ».
 - **Phase 2 — implémenter** : `implem` enchaîne les étapes du plan d'une traite, QA du projet après chacune, et ne s'arrête que sur un problème de conception, une QA rouge irréparable ou un choix que le plan n'avait pas prévu. Il coche les étapes et consigne les écarts dans le plan.
 - **Phase 3 — clôturer**, commune aux trois tracks : `review` (verdict, `review.md` seulement si un point reste ouvert) → `sync` (pitch réaligné, critères cochés, story marquée livrée, dette déplacée dans le backlog, leçons proposées en règles) → `release` (commit, version, CHANGELOG, tag et release GitHub en une passe). `commit` livre sans version. `user-doc` s'intercale avant la release si l'écran a changé.
 
 Les chemins d'une story :
 
 ```
-feature       : feature-pitch → plan → implem → review → sync → release
+feature       : pitch → plan → implem → review → sync → release
 refacto, tech :                 plan → implem → review → sync → release
-petite story  : feature-pitch → implem → review → release
+petite story  : pitch → implem → review → sync → release
 ```
 
-Les trois tracks : **feature** (valeur utilisateur observable), **refacto** (comportement externe strictement figé, verrou de tests de caractérisation avant toute modification), **tech** (perf, résilience, observabilité, sécu — métrique cible chiffrée, baseline). Hors de ce découpage, le **track fast** couvre les bugfixes : moins de 3 fichiers, pas de migration ni d'impact transverse → on code, on passe la QA du projet, puis `/forge:commit`.
+Les trois tracks : **feature** (valeur utilisateur observable), **refacto** (comportement externe strictement figé, verrou de tests de caractérisation avant toute modification), **tech** (perf, résilience, observabilité, sécu — métrique cible chiffrée, baseline). Hors de ce découpage, le **track fast** couvre les bugfixes : moins de 3 fichiers, pas de migration ni d'impact transverse → on code, on passe la QA du projet, `/forge:review` si le diff le mérite, puis `/forge:commit`.
 
 Tous les artefacts vivent à plat dans `forge/story/` au format `NNN-<f|r|t>-<slug>` (compteur global d'abord, puis le tag de track), pour que le tri lexicographique donne la timeline du projet. Exemple : `forge/story/042-f-checkout-express/`. Une story est livrée quand son pitch (feature) ou son plan (refacto, tech) porte `> **Statut** : livrée` dans un commit : `git log -S` retrouve le commit de livraison, `git tag --contains` la version.
 
@@ -40,18 +40,21 @@ Tous les artefacts vivent à plat dans `forge/story/` au format `NNN-<f|r|t>-<sl
 | Après | Suite | Selon le cas |
 |---|---|---|
 | `vision` | `/forge:product-backlog` | — |
-| `product-backlog` | `/forge:feature-pitch <slug de la première ligne MVP non cochée>` | — |
+| `product-backlog` | `/forge:pitch <slug de la première ligne MVP non cochée>` | — |
 | `stack` | `/forge:agents-md` | — |
-| `agents-md` | `/forge:feature-pitch` | `/forge:rules` si des conventions sont propres à une zone |
-| `feature-pitch` | `/forge:plan NNN-f-slug` | `/forge:implem NNN-f-slug` si la story est petite ; `/forge:estimate NNN-f-slug` si un chiffrage est attendu |
+| `agents-md` | `/forge:pitch` | `/forge:rules` si des conventions sont propres à une zone |
+| `pitch` | `/forge:plan NNN-f-slug` | `/forge:implem NNN-f-slug` si la story est petite ; `/forge:estimate NNN-f-slug` si un chiffrage est attendu |
 | `plan` | `/forge:implem NNN-x-slug` | `/forge:grill NNN-x-slug` pour éprouver le plan ; `/forge:estimate NNN-x-slug` |
 | `implem` | `/forge:review NNN-x-slug` | — |
 | `review` (prêt) | `/forge:sync NNN-x-slug` | — |
 | `review` (corrections) | `/forge:implem NNN-x-slug`, puis une nouvelle review | — |
 | `sync` | `/forge:release` : commit, version et tag en une passe | `/forge:commit` pour livrer sans version ; `/forge:user-doc NNN-f-slug` avant, si l'écran a changé |
-| `commit` | `/forge:feature-pitch <prochaine ligne non cochée du backlog>` | `/forge:release` si des commits attendent un tag |
-| `release` | `/forge:feature-pitch <prochaine ligne non cochée du backlog>` | `/forge:status` |
-| `adr`, `rules`, `estimate`, `user-doc`, `glossary`, `grill` | l'étape du pipeline où l'on en était | `/forge:status` si elle est inconnue |
+| `commit` | `/forge:release` après un `--no-push` ; sinon `/forge:pitch <prochaine ligne non cochée du backlog>` | `/forge:release` si des commits attendent un tag ; `/forge:status` s'il n'y a plus de ligne à prendre |
+| `release` | `/forge:pitch <prochaine ligne non cochée du backlog>` | `/forge:status` |
+| `rules`, `user-doc` | `/forge:release` : livrer la story en cours | `/forge:commit` hors clôture de story |
+| `glossary` | `/forge:commit` : versionner le glossaire | l'étape de la story en cours, s'il y en a une |
+| `grill` | le skill qui intègre la synthèse : `/forge:pitch`, `/forge:plan` ou `/forge:adr` | l'étape du pipeline où l'on en était |
+| `adr`, `estimate` | l'étape du pipeline où l'on en était | `/forge:status` si elle est inconnue |
 
 ## Skills
 
@@ -60,23 +63,23 @@ Tous les artefacts vivent à plat dans `forge/story/` au format `NNN-<f|r|t>-<sl
 - `/forge:stack` — consigne ce que le dépôt ne dit pas : hébergement, environnements, secrets, CI, contraintes → `forge/stack.md`.
 - `/forge:agents-md` — écrit l'`AGENTS.md` (source de vérité, lisible par tous les agents) et le pont `CLAUDE.md` ; amorce un projet neuf.
 - `/forge:rules` — écrit les règles `.claude/rules/` scopées par `paths`, dont celles tirées des leçons de `sync`.
-- `/forge:feature-pitch` — cadre une feature (règles métier, critères d'acceptation, hors scope) → `pitch.md`. Mode découverte quand le besoin est flou.
+- `/forge:pitch` — cadre une feature (règles métier, critères d'acceptation, hors scope) → `pitch.md`. Mode découverte quand le besoin est flou.
 - `/forge:plan` — plan technique d'une feature (`f`), d'un refacto (`r`) ou d'une évolution technique (`t`) → `plan.md`.
 - `/forge:grill` — éprouve une idée ou un document en arbre de décision, sans rien écrire.
 - `/forge:implem` — exécute le plan d'une traite (QA après chaque étape) ; verrou de caractérisation en `r`, baseline en `t` ; trace les écarts dans le plan.
 - `/forge:review` — juge le diff contre le pitch et le plan, rend un verdict ; `review.md` gardé seulement si un point reste ouvert.
 - `/forge:sync` — réaligne le pitch, coche les critères, marque la story livrée, met à jour backlog/vision/stack/glossaire, déplace la dette, propose les leçons en règles.
 - `/forge:commit` — Conventional Commit en français, rebase (jamais de merge), push.
-- `/forge:release` — commit, version, CHANGELOG, tag et release GitHub en une validation ; amende le dernier commit local plutôt que d'en créer un.
+- `/forge:release` — commit, version, CHANGELOG, tag et release GitHub en une validation ; amende le dernier commit s'il est encore local, sinon crée un commit dédié.
 - `/forge:adr` — Architecture Decision Record → `forge/adr/NNNN-slug.md`.
 - `/forge:estimate` — temps « tout compris » d'une story, en heures, avec et sans IA → `estimate.md`.
 - `/forge:status` — point de situation en lecture seule et la commande pour reprendre.
 - `/forge:user-doc` — documentation utilisateur Diataxis d'une feature livrée, au standard `documentation/`.
-- `/forge:glossary` — glossaire fonctionnel : seulement ce qu'on voit à l'écran → `forge/glossaire.md`.
+- `/forge:glossary` — glossaire fonctionnel : seulement ce qu'on voit à l'écran → `forge/glossaire.md` ou une page de `documentation/`.
 - `/forge:help` — quelle commande taper maintenant.
 - `/forge:migrate-forge` — une fois par projet : déplace l'atelier de `docs/` vers `forge/`.
 
-Les anciens noms (`feature-plan`, `refactor-plan`, `tech-plan` → `/forge:plan` ; `feature-implem`, `refactor-implem`, `tech-implem` → `/forge:implem` ; `feature-interview` → mode découverte de `/forge:feature-pitch`) redirigent jusqu'en v10.
+Les anciens noms (`feature-plan`, `refactor-plan`, `tech-plan` → `/forge:plan` ; `feature-implem`, `refactor-implem`, `tech-implem` → `/forge:implem` ; `feature-pitch` → `/forge:pitch` ; `feature-interview` → mode découverte de `/forge:pitch`) redirigent jusqu'en v10.
 
 ## Liens
 
