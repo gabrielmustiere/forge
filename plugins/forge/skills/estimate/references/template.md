@@ -13,7 +13,7 @@
 
 ## Décomposition par phase
 
-<!-- Seulement les phases du track (method.md §1). Chaque ligne a son signal. -->
+<!-- Seulement les phases du type (method.md §1). Chaque ligne a son signal. -->
 
 | Phase | Sans IA | Avec IA | État | Signal |
 |---|:-:|:-:|---|---|

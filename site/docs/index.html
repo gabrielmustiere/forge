@@ -19,12 +19,12 @@
     <meta property="og:image" content="https://forge.mustiere.fr/assets/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. 3 tracks symétriques, 20 skills, stack-agnostique.">
+    <meta property="og:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. Un pipeline, trois types de story, 20 skills, stack-agnostique.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Documentation — Forge, plugin Claude Code">
     <meta name="twitter:description" content="Prérequis, installation, concepts du pipeline, référence des 20 skills, configuration et dépannage.">
     <meta name="twitter:image" content="https://forge.mustiere.fr/assets/og.png">
-    <meta name="twitter:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. 3 tracks symétriques, 20 skills, stack-agnostique.">
+    <meta name="twitter:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. Un pipeline, trois types de story, 20 skills, stack-agnostique.">
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0e12'/><rect x='11' y='11' width='10' height='10' fill='%233fd6f2'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -164,9 +164,9 @@
                         <ul class="toc__list">
                             <li><a href="#regle-or">La règle d'or</a></li>
                             <li><a href="#artefacts">Artefacts et forge/story</a></li>
-                            <li><a href="#choisir-track">Choisir son track</a></li>
+                            <li><a href="#type-story">Le type d'une story</a></li>
                             <li><a href="#petite-story">La petite story</a></li>
-                            <li><a href="#track-fast">Le track fast</a></li>
+                            <li><a href="#correctif-rapide">Le correctif rapide</a></li>
                         </ul>
                     </div>
                     <div class="toc__group">
@@ -412,7 +412,7 @@ petite story  : /forge:pitch → /forge:implem → /forge:review → /forge:sync
 
                 <div class="doc-block" id="artefacts">
                     <h3>Artefacts et <code>forge/story/</code></h3>
-                    <p>Tous les artefacts vivent à plat dans <code>forge/story/</code>, numérotés globalement puis taggés par track. Le numéro vient <strong>en premier</strong> pour que le tri lexicographique d'un simple <code>ls</code> donne la
+                    <p>Tous les artefacts vivent à plat dans <code>forge/story/</code>, numérotés globalement puis marqués par leur type. Le numéro vient <strong>en premier</strong> pour que le tri lexicographique d'un simple <code>ls</code> donne la
                         timeline du projet.</p>
                     <div class="code">
                         <div class="code__label">arborescence</div>
@@ -420,7 +420,7 @@ petite story  : /forge:pitch → /forge:implem → /forge:review → /forge:sync
 forge/story/043-r-extract-pricing/    <span class="comment"># r = refacto</span>
 forge/story/044-t-redis-cache/        <span class="comment"># t = évolution technique</span></code></pre>
                     </div>
-                    <p>Le format est <code>NNN-&lt;f|r|t&gt;-&lt;slug&gt;</code>. Les numéros s'incrémentent globalement, tous tracks confondus : 042-f → 043-r → 044-t → 045-f.</p>
+                    <p>Le format est <code>NNN-&lt;f|r|t&gt;-&lt;slug&gt;</code>. Les numéros s'incrémentent globalement, tous types confondus : 042-f → 043-r → 044-t → 045-f.</p>
 
                     <h4>Les documents d'une story</h4>
                     <div class="table-wrap">
@@ -479,9 +479,9 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                     </div>
                 </div>
 
-                <div class="doc-block" id="choisir-track">
-                    <h3>Choisir son track</h3>
-                    <p>Quatre questions, dans l'ordre. La première qui répond « oui » donne le track.</p>
+                <div class="doc-block" id="type-story">
+                    <h3>Le type d'une story</h3>
+                    <p>Forge n'a qu'un pipeline. Chaque story porte un type, <code>f</code>, <code>r</code> ou <code>t</code>, inscrit dans le nom de son dossier : il décide des sections du plan et des garde-fous de <code>/forge:implem</code>, pas des commandes. Quatre questions, dans l'ordre ; la première qui répond « oui » donne le chemin.</p>
                     <div class="table-wrap">
                         <table class="doc-table">
                             <thead>
@@ -505,23 +505,23 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                             </tr>
                             <tr>
                                 <td>Moins de 3 fichiers, pas de migration, pas d'impact transverse ?</td>
-                                <td><strong>Fast</strong></td>
+                                <td><strong>Correctif rapide</strong>, sans story</td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
                     <div class="callout callout--warn">
                         <p class="callout__title">Piège : le changement qui mélange les catégories</p>
-                        <p>Si vous ne pouvez pas scinder votre diff en commits distincts — le refacto pur, puis l'ajout de la brique technique, puis la feature qui s'en sert — vous avez probablement mélangé deux tracks. Séparez.</p>
+                        <p>Si vous ne pouvez pas scinder votre diff en commits distincts — le refacto pur, puis l'ajout de la brique technique, puis la feature qui s'en sert — vous avez probablement mélangé deux types de story. Séparez.</p>
                     </div>
 
-                    <h4>Ce que chaque track impose</h4>
+                    <h4>Ce que chaque type impose</h4>
                     <ul>
-                        <li><strong>Feature</strong> — un cadrage fonctionnel (<code>pitch.md</code>) avant tout plan technique : quel problème utilisateur, pour qui, pourquoi maintenant. C'est le seul track à passer par cette étape.</li>
+                        <li><strong>Feature</strong> — un cadrage fonctionnel (<code>pitch.md</code>) avant tout plan technique : quel problème utilisateur, pour qui, pourquoi maintenant. C'est le seul type à passer par cette étape.</li>
                         <li><strong>Refacto</strong> — comportement externe strictement préservé, verrou de tests de caractérisation posé <strong>avant</strong> de toucher au code, exécution incrémentale et réversible.</li>
                         <li><strong>Tech</strong> — une cible chiffrée ou un critère binaire vérifiable, une baseline remesurée <strong>avant</strong> toute modification, une mesure dès qu'une étape fait bouger la métrique. Le retour arrière peut tenir en une ligne (« <code>git revert</code> + redéploiement ») quand rien de plus n'est justifié.</li>
                     </ul>
-                    <p>Le track ne change ni les phases ni les commandes : <code>/forge:plan</code> et <code>/forge:implem</code> adaptent leurs sections au type, lu dans le dossier de la story (<code>f</code>, <code>r</code> ou <code>t</code>) ou passé en argument. Voir la <a href="#reference-title">référence des skills</a>.</p>
+                    <p>Le type ne change ni les phases ni les commandes : <code>/forge:plan</code> et <code>/forge:implem</code> adaptent leurs sections au type, lu dans le dossier de la story (<code>f</code>, <code>r</code> ou <code>t</code>) ou passé en argument. Voir la <a href="#reference-title">référence des skills</a>.</p>
                 </div>
 
                 <div class="doc-block" id="petite-story">
@@ -533,9 +533,9 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                     </div>
                 </div>
 
-                <div class="doc-block" id="track-fast">
-                    <h3>Le track fast</h3>
-                    <p>Tout ne mérite pas un pitch. Le track fast couvre les bugfixes et petits changements, sous <strong>trois conditions cumulatives</strong> :</p>
+                <div class="doc-block" id="correctif-rapide">
+                    <h3>Le correctif rapide</h3>
+                    <p>Tout ne mérite pas une story. Le correctif rapide couvre les bugfixes et petits changements, sous <strong>trois conditions cumulatives</strong> :</p>
                     <ul>
                         <li>Moins de 3 fichiers modifiés ;</li>
                         <li>Pas de changement de schéma (migration) ni de nouveau service ou entité ;</li>
@@ -545,14 +545,14 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                         <div class="code__label">processus</div>
                         <pre><code>coder → QA du projet → tests ciblés → /forge:review <span class="comment">(optionnel)</span> → /forge:commit</code></pre>
                     </div>
-                    <p>En cas de doute, partez sur le track approprié : on peut toujours basculer du structurant vers le fast si l'analyse révèle que c'est trivial. L'inverse coûte plus cher.</p>
+                    <p>En cas de doute, ouvrez une story : on peut toujours basculer vers le correctif rapide si l'analyse révèle que c'est trivial. L'inverse coûte plus cher.</p>
                 </div>
             </section>
 
             <section class="doc-section" aria-labelledby="reference-title">
                 <h2 id="reference-title">Référence des skills</h2>
                 <p>Vingt skills, quatre phases et des transverses. La <strong>phase</strong> dit <em>quand</em> : on pose le décor une fois pour le projet, puis chaque story traverse le cadrage, l'implémentation et la clôture, dans cet ordre. Le <a
-                    href="#choisir-track">track</a> dit <em>quelles sections</em> écrivent <code>/forge:plan</code> et <code>/forge:implem</code>. Perdu en cours de route ? <code>/forge:help</code> dit quelle commande taper.</p>
+                    href="#type-story">type</a> de la story dit <em>quelles sections</em> écrivent <code>/forge:plan</code> et <code>/forge:implem</code>. Perdu en cours de route ? <code>/forge:help</code> dit quelle commande taper.</p>
 
                 <div class="doc-block" id="ref-phase0">
                     <h3>Phase 0 — poser le décor</h3>
@@ -629,7 +629,7 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
                             </tbody>
                         </table>
                     </div>
-                    <p>Les trois tracks produisent un <code>plan.md</code> au squelette commun ; les sections propres à un type (caractérisation d'un refacto, métriques d'une évolution technique) s'y ajoutent. Seul le track feature intercale un <code>pitch.md</code> en amont.</p>
+                    <p>Les trois types produisent un <code>plan.md</code> au squelette commun ; les sections propres à un type (caractérisation d'un refacto, métriques d'une évolution technique) s'y ajoutent. Seule une feature intercale un <code>pitch.md</code> en amont.</p>
                 </div>
 
                 <div class="doc-block" id="ref-implementer">
@@ -656,7 +656,7 @@ git tag --contains &lt;commit&gt; --sort=v:refname | head -1</code></pre>
 
                 <div class="doc-block" id="ref-cloturer">
                     <h3>Phase 3 — clôturer</h3>
-                    <p>Commune aux trois tracks : les mêmes skills, quel que soit le chemin parcouru avant.</p>
+                    <p>La même pour toutes les stories : les mêmes skills, quel que soit le chemin parcouru avant.</p>
                     <div class="table-wrap">
                         <table class="doc-table">
                             <thead>

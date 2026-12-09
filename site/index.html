@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Forge — pipeline de développement Claude Code, de l'idée à la release</title>
-    <meta name="description" content="Forge est un plugin Claude Code stack-agnostique : 3 tracks symétriques, 20 skills, et un artefact markdown à chaque étape. De la vision projet jusqu'à la release.">
+    <meta name="description" content="Forge est un plugin Claude Code stack-agnostique : un pipeline, trois types de story, 20 skills, et un artefact markdown à chaque étape. De la vision projet jusqu'à la release.">
     <link rel="canonical" href="https://forge.mustiere.fr/">
     <meta name="author" content="Gabriel Mustiere">
     <meta name="theme-color" content="#0a0e12">
@@ -14,17 +14,17 @@
     <meta property="og:site_name" content="Forge">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:title" content="Forge — le pipeline de développement, de l'idée à la release">
-    <meta property="og:description" content="Plugin Claude Code stack-agnostique : 3 tracks symétriques, 20 skills, un artefact markdown à chaque étape.">
+    <meta property="og:description" content="Plugin Claude Code stack-agnostique : un pipeline, trois types de story, 20 skills, un artefact markdown à chaque étape.">
     <meta property="og:url" content="https://forge.mustiere.fr/">
     <meta property="og:image" content="https://forge.mustiere.fr/assets/og.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. 3 tracks symétriques, 20 skills, stack-agnostique.">
+    <meta property="og:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. Un pipeline, trois types de story, 20 skills, stack-agnostique.">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Forge — le pipeline de développement, de l'idée à la release">
-    <meta name="twitter:description" content="Plugin Claude Code stack-agnostique : 3 tracks symétriques, 20 skills, un artefact markdown à chaque étape.">
+    <meta name="twitter:description" content="Plugin Claude Code stack-agnostique : un pipeline, trois types de story, 20 skills, un artefact markdown à chaque étape.">
     <meta name="twitter:image" content="https://forge.mustiere.fr/assets/og.png">
-    <meta name="twitter:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. 3 tracks symétriques, 20 skills, stack-agnostique.">
+    <meta name="twitter:image:alt" content="Forge — le pipeline de développement, de l'idée à la release. Un pipeline, trois types de story, 20 skills, stack-agnostique.">
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230a0e12'/><rect x='11' y='11' width='10' height='10' fill='%233fd6f2'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,13 +67,13 @@
                     "author": {
                         "@id": "https://forge.mustiere.fr/#author"
                     },
-                    "description": "Pipeline de développement stack-agnostique pour Claude Code. Découpe le cycle en étapes courtes, chacune produisant un artefact markdown qui alimente la suivante : quatre phases (poser le décor, cadrer, implémenter, clôturer) et trois tracks symétriques (feature, refacto, tech), servis par les mêmes skills /forge:plan et /forge:implem.",
+                    "description": "Pipeline de développement stack-agnostique pour Claude Code. Découpe le cycle en étapes courtes, chacune produisant un artefact markdown qui alimente la suivante : quatre phases (poser le décor, cadrer, implémenter, clôturer) et trois types de story (feature, refacto, tech) qui changent le contenu du plan, pas les commandes : /forge:plan et /forge:implem servent les trois.",
                     "featureList": [
                         "Phase 0 — poser le décor : vision, product-backlog, stack, agents-md pour l'AGENTS.md du projet, rules pour les règles scopées",
-                        "Phase 1 — cadrer : pitch (avec un mode découverte pour un besoin flou), plan pour les trois tracks, grill pour éprouver une idée",
+                        "Phase 1 — cadrer : pitch (avec un mode découverte pour un besoin flou), plan pour les trois types de story, grill pour éprouver une idée",
                         "Phase 2 — implémenter : implem enchaîne les étapes du plan d'une traite, QA après chacune",
                         "Phase 3 — clôturer : review, sync, puis release qui commite, versionne et tague en une passe",
-                        "Trois tracks symétriques : feature (valeur utilisateur), refacto (comportement figé), tech (perf, résilience, sécu)",
+                        "Un seul pipeline, trois types de story : feature (valeur utilisateur), refacto (comportement figé), tech (perf, résilience, sécu)",
                         "Artefacts unifiés dans forge/story/ au format NNN-<f|r|t>-<slug>, livraison lue dans git",
                         "Commandes de QA lues dans le CLAUDE.md ou l'AGENTS.md du projet, référence dédiée pour Sylius"
                     ],
@@ -97,10 +97,10 @@
                         },
                         {
                             "@type": "Question",
-                            "name": "Quels sont les trois tracks de Forge ?",
+                            "name": "Quels types de story Forge distingue-t-il ?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Le track feature couvre la valeur utilisateur (pitch → plan → implem). Le track refacto restructure le code à comportement figé (plan → implem, avec un verrou de tests de caractérisation). Le track tech traite la performance, la résilience, l'observabilité et la sécurité (plan → implem, avec une baseline mesurée). /forge:plan et /forge:implem servent les trois tracks : le type vient du dossier de la story (f, r ou t). Les trois partagent la même clôture : review → sync → release."
+                                "text": "Forge n'a qu'un pipeline ; chaque story porte un type, inscrit dans son dossier (f, r ou t). Une feature apporte une valeur utilisateur et commence par un pitch. Un refacto restructure le code à comportement figé, avec un verrou de tests de caractérisation. Une évolution tech améliore la performance, la résilience, l'observabilité ou la sécurité, avec une baseline mesurée. Le type change les sections du plan et les garde-fous de /forge:implem, pas les commandes : toutes les stories passent par plan → implem → review → sync → release."
                             }
                         },
                         {
@@ -108,7 +108,7 @@
                             "name": "Faut-il passer par tout le pipeline pour un simple bugfix ?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Non. Le track fast couvre les changements de moins de 3 fichiers, sans migration ni impact transverse : on code, on passe la QA du projet, /forge:review si le diff le mérite, puis /forge:commit. Pour une petite feature, le pitch suffit : pitch → implem → review → sync → release, sans plan."
+                                "text": "Non. Le correctif rapide, sans story, couvre les changements de moins de 3 fichiers, sans migration ni impact transverse : on code, on passe la QA du projet, /forge:review si le diff le mérite, puis /forge:commit. Pour une petite feature, le pitch suffit : pitch → implem → review → sync → release, sans plan."
                             }
                         },
                         {
@@ -166,7 +166,7 @@
             <a class="btn btn--ghost" href="#pipeline">Voir le pipeline</a>
         </div>
         <ul class="hero__facts">
-            <li>3 tracks symétriques</li>
+            <li>1 pipeline, 3 types de story</li>
             <li>20 skills</li>
             <li>Apache 2.0</li>
         </ul>
@@ -209,7 +209,7 @@
             <span class="section__num" aria-hidden="true">02</span>
             <h2 id="pipeline-title">Le pipeline</h2>
         </div>
-        <p class="section__intro">Quatre phases dans le temps, trois tracks symétriques selon la nature du changement. Chaque étape produit un artefact (<code>pitch.md</code>, <code>plan.md</code>…) que vous relisez dans le working tree : les ateliers posent leurs
+        <p class="section__intro">Quatre phases dans le temps, un seul pipeline : le type de la story (feature, refacto, tech) change le contenu du plan, pas les commandes. Chaque étape produit un artefact (<code>pitch.md</code>, <code>plan.md</code>…) que vous relisez dans le working tree : les ateliers posent leurs
             hypothèses et 3 ou 4 vraies questions, puis écrivent sans attendre de « go ».</p>
 
         <div class="phase">
@@ -251,11 +251,11 @@
         <div class="phase">
             <div class="phase__head">
                 <span class="badge badge--accent">PHASE 1</span>
-                <h3 class="phase__label">Cadrer — dans un seul des trois tracks</h3>
+                <h3 class="phase__label">Cadrer — selon le type de la story</h3>
             </div>
             <ul class="phase__items">
                 <li class="node">
-                    <h4 class="node__title">Track Feature</h4>
+                    <h4 class="node__title">Feature · f</h4>
                     <p class="node__sub">Valeur utilisateur (user-facing)</p>
                     <ol class="node__steps">
                         <li>pitch <span class="out">→ pitch.md</span></li>
@@ -264,7 +264,7 @@
                     </ol>
                 </li>
                 <li class="node">
-                    <h4 class="node__title">Track Refacto</h4>
+                    <h4 class="node__title">Refacto · r</h4>
                     <p class="node__sub">Comportement figé, code restructuré</p>
                     <ol class="node__steps">
                         <li>plan <span class="out">→ plan.md</span></li>
@@ -272,7 +272,7 @@
                     </ol>
                 </li>
                 <li class="node">
-                    <h4 class="node__title">Track Tech</h4>
+                    <h4 class="node__title">Tech · t</h4>
                     <p class="node__sub">Perf, résilience, observabilité, sécu</p>
                     <ol class="node__steps">
                         <li>plan <span class="out">→ plan.md</span></li>
@@ -313,7 +313,7 @@
         <div class="phase">
             <div class="phase__head">
                 <span class="badge badge--accent">PHASE 3</span>
-                <h3 class="phase__label">Clôturer — commune aux trois tracks</h3>
+                <h3 class="phase__label">Clôturer — la même pour toutes les stories</h3>
             </div>
             <ol class="phase__items phase__items--5">
                 <li class="node">
@@ -358,7 +358,7 @@
                 <p>Une feature courte, une règle : <code>pitch</code> → <code>implem</code> → <code>review</code> → <code>sync</code> → <code>release</code>. <code>/forge:implem</code> accepte une story qui n'a qu'un pitch.</p>
             </div>
             <div class="note">
-                <h3 class="note__title">Track fast — bugfix express</h3>
+                <h3 class="note__title">Correctif rapide — sans story</h3>
                 <p>Moins de 3 fichiers, pas de migration ni d'impact transverse : on code, QA du projet, <code>/forge:review</code> si le diff le mérite, puis <code>/forge:commit</code>. Pas de pitch pour un typo.</p>
             </div>
         </div>
@@ -369,7 +369,7 @@
             <span class="section__num" aria-hidden="true">03</span>
             <h2 id="skills-title">Les skills</h2>
         </div>
-        <p class="section__intro">Vingt skills rangées par phase. <code>/forge:plan</code> et <code>/forge:implem</code> servent les trois tracks : le type vient du dossier de la story. Perdu en cours de route ? <code>/forge:help</code> dit quelle commande taper.</p>
+        <p class="section__intro">Vingt skills rangées par phase. <code>/forge:plan</code> et <code>/forge:implem</code> servent les trois types de story : le type vient du dossier de la story. Perdu en cours de route ? <code>/forge:help</code> dit quelle commande taper.</p>
         <div class="skills">
 
             <section class="skill-group" aria-labelledby="grp-phase0">
@@ -438,7 +438,7 @@
             <section class="skill-group" aria-labelledby="grp-cloturer">
                 <div class="skill-group__head">
                     <h3 class="skill-group__title" id="grp-cloturer">Phase 3 — Clôturer</h3>
-                    <p class="skill-group__sub">Commune aux trois tracks</p>
+                    <p class="skill-group__sub">La même pour toutes les stories</p>
                 </div>
                 <dl class="skill-group__list">
                     <div class="skill">

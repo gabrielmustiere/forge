@@ -283,7 +283,7 @@
 
   /* Toutes les cartes partagent la même anatomie : identifiant en haut, artefact
      en bas (margin-top: auto). Le liseré cyan est un état de survol, jamais une
-     mise en avant permanente — les tracks sont symétriques. */
+     mise en avant permanente : aucun type de story ne prime. */
   .node {
     display: flex; flex-direction: column;
     border: 1px solid var(--border-strong); border-radius: 10px;

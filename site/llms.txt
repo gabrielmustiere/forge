@@ -16,12 +16,12 @@ Les skills sont namespacées par le nom du plugin : `/forge:help`, `/forge:pitch
 
 ## Structure du pipeline
 
-Le pipeline compte 20 skills et se lit sur deux axes. La **phase** dit *quand* : quatre phases, dans l'ordre. Le **track** (feature `f`, refacto `r`, tech `t`) dit *quelles sections* écrivent `/forge:plan` et `/forge:implem` : le type vient du dossier de la story ou de l'argument.
+Le pipeline compte 20 skills et se lit sur deux axes. La **phase** dit *quand* : quatre phases, dans l'ordre. Le **type** de la story (feature `f`, refacto `r`, tech `t`) dit *quelles sections* écrivent `/forge:plan` et `/forge:implem` : il vient du dossier de la story ou de l'argument. Il n'y a qu'un pipeline ; le type ne change pas les commandes.
 
 - **Phase 0 — poser le décor** (une fois pour le projet, documents tenus à jour par `sync`) : `vision` → `forge/vision.md`, `product-backlog` → `forge/product-backlog.md`, `stack` → `forge/stack.md` (ce que le dépôt ne dit pas : hébergement, environnements, secrets, CI), `agents-md` → `AGENTS.md` et son pont `CLAUDE.md`, `rules` → `.claude/rules/`.
-- **Phase 1 — cadrer** : `pitch` → `pitch.md` (track feature, avec un mode découverte quand le besoin est flou), puis `plan` → `plan.md` pour les trois tracks (tests de caractérisation en refacto, métrique cible et baseline en tech). `grill` éprouve une idée ou un document sans rien écrire. Les ateliers présentent leurs hypothèses, posent 3 ou 4 vraies questions, puis écrivent sans attendre de « go ».
+- **Phase 1 — cadrer** : `pitch` → `pitch.md` (feature seulement, avec un mode découverte quand le besoin est flou), puis `plan` → `plan.md` pour les trois types (tests de caractérisation en refacto, métrique cible et baseline en tech). `grill` éprouve une idée ou un document sans rien écrire. Les ateliers présentent leurs hypothèses, posent 3 ou 4 vraies questions, puis écrivent sans attendre de « go ».
 - **Phase 2 — implémenter** : `implem` enchaîne les étapes du plan d'une traite, QA du projet après chacune, et ne s'arrête que sur un problème de conception, une QA rouge irréparable ou un choix que le plan n'avait pas prévu. Il coche les étapes et consigne les écarts dans le plan.
-- **Phase 3 — clôturer**, commune aux trois tracks : `review` (verdict, `review.md` seulement si un point reste ouvert) → `sync` (pitch réaligné, critères cochés, story marquée livrée, dette déplacée dans le backlog, leçons proposées en règles) → `release` (commit, version, CHANGELOG, tag et release GitHub en une passe). `commit` livre sans version. `user-doc` s'intercale avant la release si l'écran a changé.
+- **Phase 3 — clôturer**, la même pour toutes les stories : `review` (verdict, `review.md` seulement si un point reste ouvert) → `sync` (pitch réaligné, critères cochés, story marquée livrée, dette déplacée dans le backlog, leçons proposées en règles) → `release` (commit, version, CHANGELOG, tag et release GitHub en une passe). `commit` livre sans version. `user-doc` s'intercale avant la release si l'écran a changé.
 
 Les chemins d'une story :
 
@@ -31,9 +31,9 @@ refacto, tech :                 plan → implem → review → sync → release
 petite story  : pitch → implem → review → sync → release
 ```
 
-Les trois tracks : **feature** (valeur utilisateur observable), **refacto** (comportement externe strictement figé, verrou de tests de caractérisation avant toute modification), **tech** (perf, résilience, observabilité, sécu — métrique cible chiffrée, baseline). Hors de ce découpage, le **track fast** couvre les bugfixes : moins de 3 fichiers, pas de migration ni d'impact transverse → on code, on passe la QA du projet, `/forge:review` si le diff le mérite, puis `/forge:commit`.
+Les trois types de story : **feature** (valeur utilisateur observable), **refacto** (comportement externe strictement figé, verrou de tests de caractérisation avant toute modification), **tech** (perf, résilience, observabilité, sécu — métrique cible chiffrée, baseline). Hors story, le **correctif rapide** couvre les bugfixes : moins de 3 fichiers, pas de migration ni d'impact transverse → on code, on passe la QA du projet, `/forge:review` si le diff le mérite, puis `/forge:commit`.
 
-Tous les artefacts vivent à plat dans `forge/story/` au format `NNN-<f|r|t>-<slug>` (compteur global d'abord, puis le tag de track), pour que le tri lexicographique donne la timeline du projet. Exemple : `forge/story/042-f-checkout-express/`. Une story est livrée quand son pitch (feature) ou son plan (refacto, tech) porte `> **Statut** : livrée` dans un commit : `git log -S` retrouve le commit de livraison, `git tag --contains` la version.
+Tous les artefacts vivent à plat dans `forge/story/` au format `NNN-<f|r|t>-<slug>` (compteur global d'abord, puis la lettre du type), pour que le tri lexicographique donne la timeline du projet. Exemple : `forge/story/042-f-checkout-express/`. Une story est livrée quand son pitch (feature) ou son plan (refacto, tech) porte `> **Statut** : livrée` dans un commit : `git log -S` retrouve le commit de livraison, `git tag --contains` la version.
 
 ## Quelle commande maintenant ?
 

@@ -35,7 +35,7 @@ défendable, phase par phase.
 - **Chaque chiffre a son signal** : « implémentation : 12 h — 6 fichiers dont une migration avec
   reprise des données existantes », jamais une durée nue.
 
-Phases par track, facteurs IA et barème de marge : `${CLAUDE_SKILL_DIR}/references/method.md`.
+Phases par type de story, facteurs IA et barème de marge : `${CLAUDE_SKILL_DIR}/references/method.md`.
 
 ## Déroulement
 

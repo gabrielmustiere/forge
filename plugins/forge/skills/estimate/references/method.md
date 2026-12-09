@@ -1,6 +1,6 @@
 # Méthode de chiffrage
 
-## 1. Phases par track
+## 1. Phases par type de story
 
 | Phase | f | r | t | Ce qu'elle couvre |
 |---|:-:|:-:|:-:|---|

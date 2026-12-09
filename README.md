@@ -2,7 +2,7 @@
 
 **Forge** est une marketplace de plugins Claude Code. Elle publie un plugin : `forge`, un pipeline de développement stack-agnostique qui pilote tout le cycle — de la vision projet jusqu'à la release — en étapes courtes. Vous lancez chaque commande, vous relisez chaque document dans le working tree, et rien n'entre dans git sans votre accord.
 
-**📖 Documentation complète : [forge.mustiere.fr](https://forge.mustiere.fr)** — pipeline, tracks, référence des skills, configuration et dépannage.
+**📖 Documentation complète : [forge.mustiere.fr](https://forge.mustiere.fr)** — pipeline, types de story, référence des skills, configuration et dépannage.
 
 ## Installation
 
@@ -31,7 +31,7 @@ Toujours avec le préfixe `forge:` — sans lui, `/help`, `/status` et `/review`
 | Une petite story (pas de plan) | `/forge:pitch` → `/forge:implem` → `/forge:review` → `/forge:sync` → `/forge:release` |
 | Reprise après une pause, ou suite incertaine | `/forge:status` — il nomme **une** commande |
 
-`/forge:plan` et `/forge:implem` servent les trois tracks (feature `f`, refacto `r`, tech `t`) : le type vient du dossier de la story. Les ateliers (pitch, plan, vision, backlog, ADR) posent leurs hypothèses et 3 ou 4 vraies questions, puis écrivent sans attendre de « go ». `/forge:implem` enchaîne les étapes du plan d'une traite ; `/forge:release` commite, versionne et tague en une passe. Les anciens noms (`feature-plan`, `tech-implem`, `feature-pitch`, `feature-interview`…) redirigent jusqu'en v10.
+`/forge:plan` et `/forge:implem` servent les trois types de story (feature `f`, refacto `r`, tech `t`) : le type vient du dossier de la story. Les ateliers (pitch, plan, vision, backlog, ADR) posent leurs hypothèses et 3 ou 4 vraies questions, puis écrivent sans attendre de « go ». `/forge:implem` enchaîne les étapes du plan d'une traite ; `/forge:release` commite, versionne et tague en une passe. Les anciens noms (`feature-plan`, `tech-implem`, `feature-pitch`, `feature-interview`…) redirigent jusqu'en v10.
 
 ### Quelle commande maintenant ?
 
