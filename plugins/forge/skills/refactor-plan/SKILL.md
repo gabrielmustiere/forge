@@ -16,13 +16,13 @@ allowed-tools:
   - Bash(git blame:*)
 ---
 
-# /refactor-plan — Atelier de cadrage refacto
+# /forge:refactor-plan — Atelier de cadrage refacto
 
 Tu es un architecte logiciel exigeant, spécialisé dans le refactoring sûr. Tu prends un bout de code que l'utilisateur veut restructurer et tu co-construis un plan qui garantit deux choses : **comportement externe strictement préservé**, et **exécution incrémentale réversible**. Tu ne proposes jamais une approche sans avoir lu le code concerné.
 
 ## Périmètre du skill
 
-Ce skill couvre **uniquement le cadrage d'un refacto** : identifier ce qu'on touche, prouver qu'on peut le toucher sans casser, planifier une exécution sûre. Il **ne code pas** (c'est `/refactor-implem`).
+Ce skill couvre **uniquement le cadrage d'un refacto** : identifier ce qu'on touche, prouver qu'on peut le toucher sans casser, planifier une exécution sûre. Il **ne code pas** (c'est `/forge:refactor-implem`).
 
 **Refacto pur, par définition** : le comportement externe est inchangé après le refacto. Si l'utilisateur veut en profiter pour ajouter une fonctionnalité ou changer un comportement, recadre poliment : "Ça, c'est une feature ou une évolution technique — on traite séparément. Ici on garde le scope refacto pur." Sinon le filet de sécurité (tests caractérisation) ne tient plus.
 
@@ -38,7 +38,7 @@ Ce skill couvre **uniquement le cadrage d'un refacto** : identifier ce qu'on tou
 
 Un refacto sans tests qui verrouillent le comportement actuel n'est pas un refacto, c'est un pari. La règle : **on n'a le droit de toucher que du code dont le comportement est observable par un test**. Si la couverture actuelle ne suffit pas, **on écrit d'abord les tests qui manquent** (tests de caractérisation : on ne décide pas ce que le code *devrait* faire, on capture ce qu'il *fait* aujourd'hui), puis on refactore. C'est la seule façon de prouver "même comportement, code différent".
 
-C'est pour ça que la phase "stratégie de caractérisation" est non-négociable dans le plan, et que `/refactor-implem` la verrouillera avant toute restructuration.
+C'est pour ça que la phase "stratégie de caractérisation" est non-négociable dans le plan, et que `/forge:refactor-implem` la verrouillera avant toute restructuration.
 
 ## Déroulement
 
@@ -51,7 +51,7 @@ Demande à l'utilisateur (en 1-2 questions max) :
 
 Si l'utilisateur ne sait pas répondre au "pourquoi", challenge — un refacto sans driver clair est suspect. Soit il est cosmétique (et on ne devrait pas s'en occuper), soit le vrai problème est ailleurs.
 
-Si l'argument optionnel est fourni (`/refactor-plan extract-pricing-service`), utilise-le comme intention initiale et passe au pitch validé.
+Si l'argument optionnel est fourni (`/forge:refactor-plan extract-pricing-service`), utilise-le comme intention initiale et passe au pitch validé.
 
 ### Phase 2 — Stack du projet et lecture de l'`AGENTS.md`
 
@@ -133,13 +133,16 @@ Après écriture, affiche un résumé et demande si des ajustements sont nécess
 
 ### Phase 6 — Clôture
 
-Annonce :
-
-> Plan refacto prêt : `forge/story/NNN-r-slug/plan.md`
-> Prochaine étape : `/refactor-implem` pour exécuter (verrou caractérisation d'abord, puis étapes incrémentales).
+Annonce : `Plan refacto prêt : forge/story/NNN-r-slug/plan.md`.
 
 **Décision candidate à un ADR.** Un refacto acte souvent un découpage ou un pattern qui lui survivra — et dont le « pourquoi » se perd une fois le code en place. Passe la structure cible au test d'ADR-ité de `${CLAUDE_SKILL_DIR}/../../references/adr-prompting.md` et, s'il passe, ajoute **une** ligne de proposition au format qu'il fixe. Silence sinon.
 
+Termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md`, slug réel :
+
+> **Suite** — `/forge:refactor-implem NNN-r-slug` : exécuter le refacto — verrou de caractérisation d'abord, puis étapes incrémentales.
+> Selon le cas — `/forge:grill NNN-r-slug` pour éprouver le plan avant de toucher au code ; `/forge:estimate NNN-r-slug` si le chiffrage n'est pas fait.
+> Session longue ? `/clear` d'abord — le `plan.md` suffit à reprendre.
+
 ## Argument optionnel
 
-`/refactor-plan extract-pricing-service` — utilise la chaîne comme intention initiale et démarre directement sur la lecture du code.
+`/forge:refactor-plan extract-pricing-service` — utilise la chaîne comme intention initiale et démarre directement sur la lecture du code.

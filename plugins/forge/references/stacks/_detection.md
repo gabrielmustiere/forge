@@ -1,8 +1,8 @@
 # Stack du projet : chargement ou détection
 
-Procédure partagée par les skills du workflow (`/vision`, `/product-backlog`, `/feature-interview`,
-`/feature-pitch`, `/feature-plan`, `/feature-implem`, `/refactor-plan`, `/refactor-implem`,
-`/tech-plan`, `/tech-implem`, `/review`, `/adr`, `/estimate`) pour établir le framework en usage et
+Procédure partagée par les skills du workflow (`/forge:vision`, `/forge:product-backlog`, `/forge:feature-interview`,
+`/forge:feature-pitch`, `/forge:feature-plan`, `/forge:feature-implem`, `/forge:refactor-plan`, `/forge:refactor-implem`,
+`/forge:tech-plan`, `/forge:tech-implem`, `/forge:review`, `/forge:adr`, `/forge:estimate`) pour établir le framework en usage et
 charger les bonnes règles. À faire **au démarrage** de ces skills, avant toute proposition technique.
 
 **Avant les trois cas**, applique la garde [`legacy-docs.md`](../legacy-docs.md)
@@ -18,14 +18,14 @@ Trois cas, du moins coûteux au plus coûteux — le premier qui s'applique gagn
 
 ## Cas 1 — Stack déjà établi dans la session
 
-Si une skill précédente de la même session a déjà appliqué cette procédure (ex. `/feature-pitch`
-enchaîné sur `/feature-plan`) et que son résultat est toujours dans ton contexte — `forge/stack.md`
+Si une skill précédente de la même session a déjà appliqué cette procédure (ex. `/forge:feature-pitch`
+enchaîné sur `/forge:feature-plan`) et que son résultat est toujours dans ton contexte — `forge/stack.md`
 et la ou les références stack lus en entier —, **ne relis rien** : ni `forge/stack.md`, ni les
 références, ni ce fichier. Reprends le stack établi et affiche la ligne de résumé.
 
 Relis quand même si :
 
-- `forge/stack.md` a changé depuis (ex. `/stack` lancé entre-temps dans la session) ;
+- `forge/stack.md` a changé depuis (ex. `/forge:stack` lancé entre-temps dans la session) ;
 - le contexte a été résumé et tu n'as plus le contenu intégral des références — une référence
   résumée n'est pas une référence chargée.
 
@@ -33,14 +33,14 @@ Au moindre doute, relis : une relecture coûte moins cher qu'une règle framewor
 
 ## Cas 2 — `forge/stack.md` existe (chargement)
 
-Vérifie la présence de `forge/stack.md` (produit par `/stack`). S'il existe, lis-le : c'est la
+Vérifie la présence de `forge/stack.md` (produit par `/forge:stack`). S'il existe, lis-le : c'est la
 cartographie complète et validée par l'utilisateur (langages, backend, frontend, données, ops,
 devops), bien plus riche que la détection légère. Tu y trouves directement le framework, les
 versions, les services et l'outillage réel.
 
 Utilise-le comme source principale et **ne scanne pas** `composer.json`/`package.json` : le fichier
 les résume déjà. Exception : un détail absent de `stack.md`, ou un soupçon qu'il est périmé
-(mtime/changelog très ancien vs deps récentes → suggérer `/stack` en mode Éditer/Enrichir).
+(mtime/changelog très ancien vs deps récentes → suggérer `/forge:stack` en mode Éditer/Enrichir).
 
 ## Cas 3 — Détection légère (sans `forge/stack.md`)
 
@@ -49,7 +49,7 @@ les résume déjà. Exception : un détail absent de `stack.md`, ou un soupçon 
 3. **Appliquer les règles de résolution** ci-dessous.
 4. **Afficher le résultat à l'utilisateur en une ligne** puis continuer.
 
-Suggère à l'utilisateur de lancer `/stack` une fois pour cartographier durablement le projet : les
+Suggère à l'utilisateur de lancer `/forge:stack` une fois pour cartographier durablement le projet : les
 skills suivantes passeront alors par le cas 2, sans rien détecter.
 
 ## Règles de résolution
@@ -70,7 +70,7 @@ Les références (`symfony.md`, `sylius.md`) sont dans le **même dossier que ce
 
 ## Skills dédiés disponibles (stack Symfony / Sylius)
 
-Quand le stack détecté est `symfony` ou `sylius`, les skills du plugin `symfony` sont disponibles pour approfondir les opérations Doctrine. Les skills du workflow (`/feature-implem`, `/refactor-implem`, `/tech-implem`, `/review`) peuvent y **rediriger** l'utilisateur plutôt que de détailler ces opérations inline — elles restent focalisées sur le pipeline :
+Quand le stack détecté est `symfony` ou `sylius`, les skills du plugin `symfony` sont disponibles pour approfondir les opérations Doctrine. Les skills du workflow (`/forge:feature-implem`, `/forge:refactor-implem`, `/forge:tech-implem`, `/forge:review`) peuvent y **rediriger** l'utilisateur plutôt que de détailler ces opérations inline — elles restent focalisées sur le pipeline :
 
 | Besoin pendant une sous-tâche                               | Skill à suggérer                 |
 |-------------------------------------------------------------|----------------------------------|
@@ -78,7 +78,7 @@ Quand le stack détecté est `symfony` ou `sylius`, les skills du plugin `symfon
 | Écrire/réviser une requête repository (DQL, QueryBuilder)    | `/symfony:doctrine-query`        |
 | Générer, relire, exécuter ou annuler une migration           | `/symfony:doctrine-migration`    |
 
-Règle : quand une sous-tâche de `/feature-implem` ou `/refactor-implem` touche principalement un de ces trois domaines, proposer à l'utilisateur d'invoquer la skill dédiée (« Cette sous-tâche est centrée sur le mapping — tu veux enchaîner via `/symfony:doctrine-entity` ? ») plutôt que de tout dérouler en ligne. Les skills du pipeline gardent leur orchestration (checkpoints, QA, report), les skills `symfony` fournissent la procédure précise.
+Règle : quand une sous-tâche de `/forge:feature-implem` ou `/forge:refactor-implem` touche principalement un de ces trois domaines, proposer à l'utilisateur d'invoquer la skill dédiée (« Cette sous-tâche est centrée sur le mapping — tu veux enchaîner via `/symfony:doctrine-entity` ? ») plutôt que de tout dérouler en ligne. Les skills du pipeline gardent leur orchestration (checkpoints, QA, report), les skills `symfony` fournissent la procédure précise.
 
 ## Résumé à afficher
 

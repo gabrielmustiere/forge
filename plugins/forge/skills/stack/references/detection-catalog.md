@@ -1,6 +1,6 @@
 # Catalogue de détection de stack
 
-Procédure de scan utilisée par `/stack`. Organisée par **couche**. Pour chaque couche : les fichiers à chercher, et le signal à en extraire. Ne lis que les fichiers réellement présents (un `Glob`/`find` d'abord). Chaque techno retenue doit citer le fichier qui la prouve.
+Procédure de scan utilisée par `/forge:stack`. Organisée par **couche**. Pour chaque couche : les fichiers à chercher, et le signal à en extraire. Ne lis que les fichiers réellement présents (un `Glob`/`find` d'abord). Chaque techno retenue doit citer le fichier qui la prouve.
 
 > Règle d'or : si aucun fichier de cette liste n'atteste une techno, elle ne va **pas** dans la section « Détecté ». Soit c'est un trou à poser en question (Phase 3), soit ça n'existe pas dans ce projet.
 

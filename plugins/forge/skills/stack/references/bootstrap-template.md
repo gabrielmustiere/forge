@@ -1,6 +1,6 @@
 # Amorçage depuis le template Symfony par défaut
 
-Procédure utilisée par `/stack` dans le **cas greenfield** (mode Création, aucune brique
+Procédure utilisée par `/forge:stack` dans le **cas greenfield** (mode Création, aucune brique
 technique détectée et aucun choix arrêté). Plutôt que de graver un `forge/stack.md` vide,
 on amorce le projet depuis le template de référence, puis on le personnalise à son nom.
 

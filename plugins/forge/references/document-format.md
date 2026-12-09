@@ -1,13 +1,13 @@
 # Format des documents (charte partagée)
 
 Référence partagée par tous les skills qui **produisent un document de story**
-(`/feature-interview`, `/feature-pitch`, `/feature-plan`, `/refactor-plan`, `/tech-plan`,
-`/review`, `/sync`, `/estimate`). Elle décrit le **contrat de format commun** : à quoi sert
+(`/forge:feature-interview`, `/forge:feature-pitch`, `/forge:feature-plan`, `/forge:refactor-plan`, `/forge:tech-plan`,
+`/forge:review`, `/forge:sync`, `/forge:estimate`). Elle décrit le **contrat de format commun** : à quoi sert
 chaque document, dans quel registre il écrit, comment il s'ouvre, et quel nom porte chaque
 section.
 
 Objectif : un lecteur qui a lu un document forge sait lire tous les autres. Un skill qui
-consomme un document en amont (`/feature-plan` lit le pitch, `/sync` lit le plan et la review)
+consomme un document en amont (`/forge:feature-plan` lit le pitch, `/forge:sync` lit le plan et la review)
 trouve les sections **au nom et au format attendus**, sans deviner.
 
 Le pendant de cette charte est [`story-metadata.md`](story-metadata.md) : elle régit le
@@ -35,12 +35,12 @@ but : une section qui ne sert pas la question du document n'a rien à y faire �
 
 | Document | Fichier | Registre | Répond à | Produit par | Consommé par |
 |---|---|---|---|---|---|
-| **Brief** | `brief.md` | fonctionnel | De quoi parle-t-on ? | `/feature-interview` | `/feature-pitch` |
-| **Pitch** | `pitch.md` | fonctionnel | Quoi livrer ? | `/feature-pitch` | `/feature-plan`, `/estimate`, `/sync` |
-| **Plan** | `plan.md` | technique | Comment livrer ? | `/feature-plan`, `/refactor-plan`, `/tech-plan` | `/*-implem`, `/review`, `/sync`, `/estimate` |
-| **Review** | `review.md` | technique | On commite ou pas ? | `/review` | humain, `/sync` |
-| **Report** | `report.md` | factuel | Qu'est-ce qui a dérivé, qu'est-ce qui reste ? | `/sync` | humain, `/adr`, `/rules` |
-| **Estimation** | `estimate.md` | économique | Combien de temps ? | `/estimate` | humain (facturation) |
+| **Brief** | `brief.md` | fonctionnel | De quoi parle-t-on ? | `/forge:feature-interview` | `/forge:feature-pitch` |
+| **Pitch** | `pitch.md` | fonctionnel | Quoi livrer ? | `/forge:feature-pitch` | `/forge:feature-plan`, `/forge:estimate`, `/forge:sync` |
+| **Plan** | `plan.md` | technique | Comment livrer ? | `/forge:feature-plan`, `/forge:refactor-plan`, `/forge:tech-plan` | `/*-implem`, `/forge:review`, `/forge:sync`, `/forge:estimate` |
+| **Review** | `review.md` | technique | On commite ou pas ? | `/forge:review` | humain, `/forge:sync` |
+| **Report** | `report.md` | factuel | Qu'est-ce qui a dérivé, qu'est-ce qui reste ? | `/forge:sync` | humain, `/forge:adr`, `/forge:rules` |
+| **Estimation** | `estimate.md` | économique | Combien de temps ? | `/forge:estimate` | humain (facturation) |
 
 Conséquences de format, à appliquer sans exception :
 
@@ -54,7 +54,7 @@ Conséquences de format, à appliquer sans exception :
   Sinon, l'entrée correspondante du `metadata.json` porte la trace. Un fichier qui ne contient que
   des cases cochées et un verdict positif ne dit rien qu'un commit ne dise déjà.
 - **Rien ne se recopie d'un document à l'autre.** Le périmètre livré, c'est le §Périmètre du plan
-  réaligné par `/sync` ; les critères atteints se cochent dans le pitch ou le plan qui les porte.
+  réaligné par `/forge:sync` ; les critères atteints se cochent dans le pitch ou le plan qui les porte.
   Une copie diverge, et c'est elle qu'on lit.
 - **Le brief** n'est pas un document d'intention : c'est de la matière première non validée. Il
   le dit dans son en-tête et ne porte ni critères d'acceptation, ni règles métier arrêtées.
@@ -229,7 +229,7 @@ Notes de lecture :
 ## 6. Formats partagés
 
 Les tables ci-dessous sont **normatives** : mêmes colonnes, même ordre, dans tous les documents
-qui les portent. C'est ce qui permet à `/sync` de confronter le livré au plan ligne à ligne,
+qui les portent. C'est ce qui permet à `/forge:sync` de confronter le livré au plan ligne à ligne,
 quel que soit le track.
 
 Les deux derniers formats de cette section (critères, ligne de backlog) ne sont pas des tables
@@ -248,7 +248,7 @@ hors story) et n'engage que lui.
 |---|---|
 | `<chemin>` | `<diff conceptuel : « remplacer X par Y », « ajouter la relation inverse »>` |
 
-`/sync` réaligne ces deux tables sur le livré à la clôture : après sa passe, le §Périmètre du plan
+`/forge:sync` réaligne ces deux tables sur le livré à la clôture : après sa passe, le §Périmètre du plan
 **est** la liste des fichiers livrés. Le `report.md` ne les recopie pas ; il ne garde que les écarts
 (§Écarts avec le plan, avec la colonne « Réaligné dans »).
 
@@ -289,7 +289,7 @@ Structure unique pour les trois tracks. Une étape = une unité commitable.
 
 Checkboxes `- [ ]`, **une par ligne, observable ou mesurable**. Un critère qu'on ne sait pas
 vérifier n'est pas un critère : c'est une intention, elle va en `## Questions ouvertes`.
-`/sync` les **coche en place** à la clôture, sur preuve (test, diff, résultat consigné), dans le
+`/forge:sync` les **coche en place** à la clôture, sur preuve (test, diff, résultat consigné), dans le
 document qui les porte — pitch pour l'acceptation, plan pour la sortie. Ils ne se recopient
 nulle part. Un critère non atteint reste décoché et sa raison va au §Non implémenté du report.
 `sync` coche, il ne reformule que sur décision tracée — d'où l'exigence de stabilité de leur
@@ -310,7 +310,7 @@ Structure normative, trois lignes dans cet ordre :
 **La case est dérivée, jamais saisie** : elle se coche sur la seule preuve d'un `delivery`
 dans le `metadata.json` d'une story rattachée (champ `backlog`, cf.
 [`story-metadata.md`](story-metadata.md)). Les états intermédiaires s'écrivent sur la ligne
-d'état, dans un **catalogue fermé** aligné sur le vocabulaire de `/status` — il est défini une
+d'état, dans un **catalogue fermé** aligné sur le vocabulaire de `/forge:status` — il est défini une
 seule fois, dans `skills/product-backlog/references/template.md` §États, et ne se redéfinit pas
 ailleurs. Le titre de l'horizon porte le compteur `n/N livrées`, recalculé avec les cases.
 
@@ -319,7 +319,7 @@ et de leur état, donc sans cases à cocher — le même fait n'a qu'une source.
 
 ## 7. Criticité et tags
 
-Catalogue partagé par `/review` (qui émet les findings) et `/sync` (qui reprend les non
+Catalogue partagé par `/forge:review` (qui émet les findings) et `/forge:sync` (qui reprend les non
 traités dans la dette du `report.md`). Un finding = un niveau + un tag + un emplacement.
 
 **Niveaux** (sections de `review.md`, dans cet ordre) :

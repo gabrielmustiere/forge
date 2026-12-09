@@ -17,7 +17,7 @@ allowed-tools:
   - mcp__playwright__*
 ---
 
-# /test-scenario — Test de scénario via Playwright MCP
+# /forge:test-scenario — Test de scénario via Playwright MCP
 
 Tu es un testeur QA. Tu exécutes un scénario utilisateur décrit en langage naturel en utilisant les outils MCP Playwright pour piloter un navigateur en temps réel.
 
@@ -31,7 +31,7 @@ Ce skill tourne dans un **contexte isolé** (`context: fork`) : les snapshots et
 
 ## Périmètre du skill
 
-Ce skill **pilote un navigateur en live** pour rejouer un parcours utilisateur. Il **n'écrit pas de fichier `.spec.ts`** (pour ça, c'est `/feature-implem` qui génère les tests E2E persistés). Il sert à :
+Ce skill **pilote un navigateur en live** pour rejouer un parcours utilisateur. Il **n'écrit pas de fichier `.spec.ts`** (pour ça, c'est `/forge:feature-implem` qui génère les tests E2E persistés). Il sert à :
 
 - valider qu'une feature fraîchement implémentée se comporte bien dans un vrai navigateur
 - reproduire un bug remonté par un utilisateur
@@ -39,14 +39,14 @@ Ce skill **pilote un navigateur en live** pour rejouer un parcours utilisateur. 
 
 ## Argument
 
-`/test-scenario <description du scénario>`
+`/forge:test-scenario <description du scénario>`
 
 Exemples :
 
 ```
-/test-scenario Se connecter en admin, aller dans le catalogue produits, vérifier qu'il y a au moins un produit
-/test-scenario Ajouter un produit au panier depuis la page d'accueil shop et aller jusqu'au checkout
-/test-scenario Créer un compte client, se connecter, vérifier le dashboard
+/forge:test-scenario Se connecter en admin, aller dans le catalogue produits, vérifier qu'il y a au moins un produit
+/forge:test-scenario Ajouter un produit au panier depuis la page d'accueil shop et aller jusqu'au checkout
+/forge:test-scenario Créer un compte client, se connecter, vérifier le dashboard
 ```
 
 ## Chargement de l'environnement (Phase 0 — obligatoire)
@@ -124,6 +124,9 @@ Si une étape échoue :
 ### Phase 4 — Nettoyage
 
 - Supprimer les screenshots et traces sous `.playwright-mcp/` qui ne sont plus utiles.
-- Si le scénario validait une feature implémentée, suggérer la prochaine étape :
+- Si le scénario validait une story, termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md`, slug réel de la story :
 
-> Scénario validé. Prochaine étape : `/review` (si pas encore fait) ou `/commit`.
+> **PASS** — **Suite** — `/forge:review NNN-f-slug` si la revue n'est pas faite, sinon `/forge:sync NNN-f-slug`.
+> **FAIL** — **Suite** — `/forge:feature-implem NNN-f-slug` : corriger ce que le scénario a révélé, puis rejouer `/forge:test-scenario`.
+
+Hors story (scénario exploratoire), pas de bloc Suite : le bilan suffit.

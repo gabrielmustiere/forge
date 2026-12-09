@@ -25,7 +25,7 @@ allowed-tools:
   - mcp__chrome-devtools__*
 ---
 
-# /user-doc — Documentation fonctionnelle d'une feature
+# /forge:user-doc — Documentation fonctionnelle d'une feature
 
 Tu rédiges la documentation **destinée aux utilisateurs** d'une feature passée par le track
 feature : ce qu'ils peuvent faire, comment, ce qui se passe dans chaque cas, et pourquoi ça
@@ -90,7 +90,7 @@ documentation.
 `validee` qu'il modifie : sa dernière version validée reste en ligne jusqu'à la validation suivante
 (standard §Versions publiées). Le projet la fait
 relire (par un outil de relecture qui ouvre une PR, ou par sa commande de secours). Une relecture
-qui annote des blocs met la page `a-reprendre` ; `/user-doc --reprendre` la traite et la renvoie
+qui annote des blocs met la page `a-reprendre` ; `/forge:user-doc --reprendre` la traite et la renvoie
 `a-relire`.
 
 ## Références à charger
@@ -177,7 +177,7 @@ dédiée, après la phase 6) ; `--theme <dossier>` → **mode Thème** (ci-desso
 
 **Identifier la story** :
 
-- Argument fourni (`/user-doc 042-f-import-clients-csv`, ou le slug seul) → le dossier
+- Argument fourni (`/forge:user-doc 042-f-import-clients-csv`, ou le slug seul) → le dossier
   `forge/story/` correspondant.
 - Sinon, déduis-la du working tree (`git status --porcelain forge/story/`) : un seul dossier `-f-`
   modifié, c'est lui. Plusieurs candidats ou aucun → demande.
@@ -337,7 +337,7 @@ si.
 
 **Option `--no-capture`**, ou aucun moyen disponible : saute cette phase. Chaque capture prévue
 devient un emplacement explicite dans la page (`templates.md` §Capture manquante), avec
-`status: à-faire` dans le manifeste. La clôture les liste, et `/user-doc --refresh` les prendra
+`status: à-faire` dans le manifeste. La clôture les liste, et `/forge:user-doc --refresh` les prendra
 plus tard.
 
 **Environnement**, comme `/forge:test-scenario` : lis la section environnement de l'`AGENTS.md`
@@ -474,19 +474,16 @@ Couverture : <x>/<y> cas · exclus : <IDs et raisons>
 Fichiers : <liste des chemins>
 ```
 
-Puis l'étape suivante :
+Rappelle que les pages attendent leur relecture : le moyen de relecture du projet
+(`_conventions.md`) prend le relais. Puis termine par le bloc **Suite** de
+`${CLAUDE_SKILL_DIR}/../../references/next-step.md` :
 
-- avant livraison → `/forge:commit` embarquera le code, les documents réalignés et la
-  documentation dans le même commit ;
-- story déjà livrée → `/forge:commit` produira un commit de documentation seul ;
-- mode Thème → `/forge:commit` produira un commit de documentation seul ;
-- captures à faire → `/forge:user-doc <story> --refresh` quand l'environnement sera disponible ;
-- dans tous les cas, les pages attendent leur relecture : le moyen de relecture du projet
-  (`_conventions.md`) prend le relais.
+> **Suite** — `/forge:commit` : <avant livraison : il embarquera le code, les documents réalignés et la documentation dans le même commit | story déjà livrée ou mode Thème : commit de documentation seul>.
+> Selon le cas — `/forge:user-doc <NNN-f-slug> --refresh` quand l'environnement sera disponible, si des captures restent à faire.
 
 ## Mode Reprendre
 
-Entrée : `/user-doc --reprendre` (toutes les pages `a-reprendre`) ou `/user-doc --reprendre <page>`
+Entrée : `/forge:user-doc --reprendre` (toutes les pages `a-reprendre`) ou `/forge:user-doc --reprendre <page>`
 (une seule). Il traite les **demandes de réécriture** laissées par la relecture, et rien d'autre :
 pas de matrice, pas de nouvelle page, pas de refonte.
 
@@ -516,12 +513,12 @@ pourquoi, les écarts au code signalés. Puis `/forge:commit` pour un commit de 
 
 ## Arguments
 
-- `/user-doc 042-f-import-clients-csv` : documente cette story (le mode se déduit).
-- `/user-doc` : déduit la story du working tree, ou demande.
-- `/user-doc <story> --refresh` : force le mode Rafraîchir (re-vérification et reprise des
+- `/forge:user-doc 042-f-import-clients-csv` : documente cette story (le mode se déduit).
+- `/forge:user-doc` : déduit la story du working tree, ou demande.
+- `/forge:user-doc <story> --refresh` : force le mode Rafraîchir (re-vérification et reprise des
   captures).
-- `/user-doc <story> --no-capture` : rédige sans navigateur, captures laissées « à faire ».
-- `/user-doc --theme <dossier>` : documente ou complète un dossier de `documentation/` à partir du
+- `/forge:user-doc <story> --no-capture` : rédige sans navigateur, captures laissées « à faire ».
+- `/forge:user-doc --theme <dossier>` : documente ou complète un dossier de `documentation/` à partir du
   code, sans story. Accepte `--refresh` et `--no-capture`.
-- `/user-doc --reprendre [page]` : réécrit les blocs annotés par la relecture, sur toutes les pages
+- `/forge:user-doc --reprendre [page]` : réécrit les blocs annotés par la relecture, sur toutes les pages
   `a-reprendre` ou sur une seule.

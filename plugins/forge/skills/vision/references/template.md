@@ -121,5 +121,5 @@ Ce qu'on **refuse explicitement** de faire, et pourquoi :
 
 ## Notes pour les features à venir
 
-Pointeurs bruts pour `/feature-pitch` : grandes initiatives évoquées, parcours pressentis, dépendances identifiées. **Ne pas concevoir de feature ici** — juste lister.
+Pointeurs bruts pour `/forge:feature-pitch` : grandes initiatives évoquées, parcours pressentis, dépendances identifiées. **Ne pas concevoir de feature ici** — juste lister.
 ```

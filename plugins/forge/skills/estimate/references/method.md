@@ -1,6 +1,6 @@
 # Méthode de chiffrage « tout compris »
 
-Référence chargée par `/estimate` au moment de chiffrer. Trois blocs : les **phases facturables** (par track), les **signaux de complexité** (ce qui justifie chaque chiffre), le **barème de marge** (l'incertitude assumée). Plus une liste des **pièges** qui font sous-chiffrer.
+Référence chargée par `/forge:estimate` au moment de chiffrer. Trois blocs : les **phases facturables** (par track), les **signaux de complexité** (ce qui justifie chaque chiffre), le **barème de marge** (l'incertitude assumée). Plus une liste des **pièges** qui font sous-chiffrer.
 
 ## Sommaire
 

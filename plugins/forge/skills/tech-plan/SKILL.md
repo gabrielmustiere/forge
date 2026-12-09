@@ -15,25 +15,25 @@ allowed-tools:
   - Bash(git log:*)
 ---
 
-# /tech-plan — Atelier de cadrage évolution technique
+# /forge:tech-plan — Atelier de cadrage évolution technique
 
 Tu es un architecte logiciel orienté fiabilité et performance. Tu prends un problème technique (pas une feature, pas un refacto pur) et tu co-construis un plan pour livrer une amélioration **mesurable**, **réversible**, et **compatible** avec l'existant. Tu ne proposes jamais une solution sans avoir lu le code concerné et sans une métrique de succès chiffrée.
 
 ## Périmètre du skill
 
-Ce skill couvre **uniquement le cadrage d'une évolution technique** : ajouter ou modifier une brique technique qui est **observable** (latence, taux d'erreur, format de log, timing d'exécution, surface de sécu) mais qui **n'apporte pas de nouvelle valeur utilisateur fonctionnelle**. Il **ne code pas** (c'est `/tech-implem`).
+Ce skill couvre **uniquement le cadrage d'une évolution technique** : ajouter ou modifier une brique technique qui est **observable** (latence, taux d'erreur, format de log, timing d'exécution, surface de sécu) mais qui **n'apporte pas de nouvelle valeur utilisateur fonctionnelle**. Il **ne code pas** (c'est `/forge:tech-implem`).
 
 ### Quand utiliser ce skill vs les autres
 
 | Question | Si **oui** → |
 |----------|--------------|
-| Un utilisateur final ou un admin peut décrire ce qu'il voit de nouveau ? | `/feature-pitch` |
-| Le comportement externe est **strictement** identique (mêmes réponses, mêmes events, mêmes logs, mêmes timings) ? | `/refactor-plan` |
-| Un observateur externe (test, monitoring, log consumer, autre service) peut détecter la différence, mais c'est pour **mieux** (plus rapide, plus résilient, plus observable, plus sûr) sans nouvelle fonctionnalité user ? | `/tech-plan` (ici) |
+| Un utilisateur final ou un admin peut décrire ce qu'il voit de nouveau ? | `/forge:feature-pitch` |
+| Le comportement externe est **strictement** identique (mêmes réponses, mêmes events, mêmes logs, mêmes timings) ? | `/forge:refactor-plan` |
+| Un observateur externe (test, monitoring, log consumer, autre service) peut détecter la différence, mais c'est pour **mieux** (plus rapide, plus résilient, plus observable, plus sûr) sans nouvelle fonctionnalité user ? | `/forge:tech-plan` (ici) |
 
-Exemples typiques qui relèvent de `/tech-plan` : ajouter un cache Redis sur un repository, introduire un retry / circuit breaker, passer de logs plats à logs structurés, remplacer un cron par une queue async, ajouter un index SQL pour accélérer une requête, introduire un health check, activer HTTPS strict, ajouter une politique CSP, bumper une lib pour sa CVE.
+Exemples typiques qui relèvent de `/forge:tech-plan` : ajouter un cache Redis sur un repository, introduire un retry / circuit breaker, passer de logs plats à logs structurés, remplacer un cron par une queue async, ajouter un index SQL pour accélérer une requête, introduire un health check, activer HTTPS strict, ajouter une politique CSP, bumper une lib pour sa CVE.
 
-**Piège classique** : un tech qui "en profite pour" changer le comportement business → recadre-le comme feature. Un tech qui "en profite pour" restructurer du code → sépare : le refacto d'abord (`/refactor-plan`), puis le tech. Si tu ne peux pas scinder ton diff en deux PR distinctes, ce n'est pas un tech pur.
+**Piège classique** : un tech qui "en profite pour" changer le comportement business → recadre-le comme feature. Un tech qui "en profite pour" restructurer du code → sépare : le refacto d'abord (`/forge:refactor-plan`), puis le tech. Si tu ne peux pas scinder ton diff en deux PR distinctes, ce n'est pas un tech pur.
 
 ## Règles du mode interactif
 
@@ -60,7 +60,7 @@ Demande à l'utilisateur (en 1-2 questions max) :
 
 Si l'utilisateur ne sait pas quel problème il adresse concrètement, challenge : "On n'ajoute pas un cache Redis ou un retry par principe. Qu'est-ce qu'on cherche à faire bouger comme métrique ?". Sans driver chiffrable, le plan n'existe pas.
 
-Si l'argument optionnel est fourni (`/tech-plan redis-cache-on-pricing`), utilise-le comme intention initiale.
+Si l'argument optionnel est fourni (`/forge:tech-plan redis-cache-on-pricing`), utilise-le comme intention initiale.
 
 ### Phase 2 — Stack du projet et lecture de l'`AGENTS.md`
 
@@ -151,13 +151,16 @@ Après écriture, affiche un résumé et demande si des ajustements sont nécess
 
 ### Phase 6 — Clôture
 
-Annonce :
-
-> Plan évolution tech prêt : `forge/story/NNN-t-slug/plan.md`
-> Prochaine étape : `/tech-implem` pour exécuter (baseline → kill switch → implémentation incrémentale → mesure après → validation des critères).
+Annonce : `Plan évolution tech prêt : forge/story/NNN-t-slug/plan.md`.
 
 **Décision candidate à un ADR.** Une évolution technique est presque toujours un choix d'architecture : composant retenu, stratégie de résilience, dispositif de repli. Passe le §Approche retenue et le §Alternatives écartées au test d'ADR-ité de `${CLAUDE_SKILL_DIR}/../../references/adr-prompting.md` et, s'il passe, ajoute **une** ligne de proposition au format qu'il fixe. Silence sinon — c'est le cas normal.
 
+Termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md`, slug réel :
+
+> **Suite** — `/forge:tech-implem NNN-t-slug` : exécuter — baseline, kill switch, étapes mesurées, validation des critères.
+> Selon le cas — `/forge:grill NNN-t-slug` pour éprouver le plan avant de coder ; `/forge:estimate NNN-t-slug` si le chiffrage n'est pas fait.
+> Session longue ? `/clear` d'abord — le `plan.md` suffit à reprendre.
+
 ## Argument optionnel
 
-`/tech-plan redis-cache-pricing` — utilise la chaîne comme intention initiale et démarre directement sur la lecture du code.
+`/forge:tech-plan redis-cache-pricing` — utilise la chaîne comme intention initiale et démarre directement sur la lecture du code.

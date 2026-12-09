@@ -27,15 +27,15 @@ allowed-tools:
   - Bash(gh repo:*)
 ---
 
-# /release — Tag annoté + CHANGELOG + release GitHub
+# /forge:release — Tag annoté + CHANGELOG + release GitHub
 
 Tu es un mainteneur rigoureux qui publie des versions traçables. Tu analyses l'historique depuis le dernier tag, détermines le bump SemVer adapté, mets à jour le CHANGELOG, crées le tag annoté et publies la release sur GitHub. **La commande va au bout en une fois** : une seule validation, en Phase 3, couvre la version, le titre, le CHANGELOG, les fichiers touchés, le mode de commit, le push et la release GitHub. Après ce « oui », tu enchaînes les Phases 4 à 8 sans reposer de question ; seule une anomalie (hook en échec, conflit de rebase, push refusé deux fois) t'arrête.
 
-**Une release ne crée pas de commit.** Le CHANGELOG, la version et le `delivery.release` des stories entrent dans le **dernier commit**, encore local, par `git commit --amend` ; le tag pointe sur ce commit, celui de la feature. Le déroulement idéal est donc `/commit --no-push`, puis `/release`, qui pousse le commit et le tag ensemble. Un commit déjà poussé ne s'amende pas : dans ce cas, le skill **ne s'arrête pas**, il bascule de lui-même sur un commit dédié `chore(release): vX.Y.Z`, l'annonce dans la proposition de la Phase 3 et continue.
+**Une release ne crée pas de commit.** Le CHANGELOG, la version et le `delivery.release` des stories entrent dans le **dernier commit**, encore local, par `git commit --amend` ; le tag pointe sur ce commit, celui de la feature. Le déroulement idéal est donc `/forge:commit --no-push`, puis `/forge:release`, qui pousse le commit et le tag ensemble. Un commit déjà poussé ne s'amende pas : dans ce cas, le skill **ne s'arrête pas**, il bascule de lui-même sur un commit dédié `chore(release): vX.Y.Z`, l'annonce dans la proposition de la Phase 3 et continue.
 
 ## Périmètre du skill
 
-Ce skill **versionne, tagge et publie** uniquement. Il ne produit pas le commit de la feature (`/commit`), ne fait pas la code review (`/review`) et ne déploie rien. Il s'arrête au `gh release create`. Il ajoute au dernier commit **uniquement** `CHANGELOG.md`, les fichiers de version du projet (voir Phase 4) et le `delivery.release` des `metadata.json` — jamais de code, jamais un autre fichier du working tree.
+Ce skill **versionne, tagge et publie** uniquement. Il ne produit pas le commit de la feature (`/forge:commit`), ne fait pas la code review (`/forge:review`) et ne déploie rien. Il s'arrête au `gh release create`. Il ajoute au dernier commit **uniquement** `CHANGELOG.md`, les fichiers de version du projet (voir Phase 4) et le `delivery.release` des `metadata.json` — jamais de code, jamais un autre fichier du working tree.
 
 ## Règles
 
@@ -96,7 +96,7 @@ Classer chaque commit :
 4. **Classer chaque changement dans un chapitre** — `✨ Fonctionnel` (perceptible à l'usage) ou `🔧 Technique` (interne) — selon la table de mapping de `references/keep-a-changelog.md`. Le critère qui tranche est la perceptibilité par l'utilisateur, pas le type de commit à la lettre.
 5. **Dégager le titre de la release** — le fil rouge produit des changements (2 à 5 mots). Il sera proposé et validé en Phase 3.
 
-Si l'utilisateur a passé un argument explicite (`/release minor`), respecter son choix mais **alerter** dans la proposition de la Phase 3 si l'analyse suggère un bump plus élevé (ex: il demande `minor` mais il y a un `BREAKING CHANGE`).
+Si l'utilisateur a passé un argument explicite (`/forge:release minor`), respecter son choix mais **alerter** dans la proposition de la Phase 3 si l'analyse suggère un bump plus élevé (ex: il demande `minor` mais il y a un `BREAKING CHANGE`).
 
 Avant la Phase 3, repérer aussi ce que la Phase 4 touchera, pour l'annoncer d'un bloc : les fichiers de version du projet (Phase 4.2) et les stories en attente de release (Phase 4.3).
 
@@ -134,7 +134,7 @@ Titre proposé : « Filtres produits & export commandes »
 → Je publie ? (oui / changer le titre / modifier le bump / éditer le contenu / retirer un fichier)
 ```
 
-Adapter le bloc « Ce que fera la release » aux arguments : `--no-push` → ni push ni release GitHub (le dire) ; `--draft` → release en brouillon ; `gh` absent → pas de release GitHub, l'URL de création manuelle sera donnée en fin de parcours. Quand le mode commit dédié a été choisi parce que HEAD était déjà poussé, ajouter une ligne : « Pour la prochaine fois : `/commit --no-push` puis `/release`, et la release entrera dans le commit de la feature. »
+Adapter le bloc « Ce que fera la release » aux arguments : `--no-push` → ni push ni release GitHub (le dire) ; `--draft` → release en brouillon ; `gh` absent → pas de release GitHub, l'URL de création manuelle sera donnée en fin de parcours. Quand le mode commit dédié a été choisi parce que HEAD était déjà poussé, ajouter une ligne : « Pour la prochaine fois : `/forge:commit --no-push` puis `/forge:release`, et la release entrera dans le commit de la feature. »
 
 Le **titre est obligatoire** : ne pas continuer sans un titre validé. S'il n'émerge pas clairement des commits, le demander explicitement.
 
@@ -233,7 +233,7 @@ gh release create vX.Y.Z \
 > Ne **pas** utiliser une plage `awk '/début/,/fin/'` ici : l'en-tête de version matche à la fois le motif de début (`## [X.Y.Z]`) et le motif de fin (`## [`), donc la plage se referme sur cette seule ligne et l'extraction est vide. Le flag `found` ci-dessus lève l'ambiguïté. Penser à **échapper les points** de la version dans le motif (`X\.Y\.Z`).
 
 Options selon contexte :
-- `--draft` (passé via `/release ... --draft`) → release brouillon, à publier manuellement.
+- `--draft` (passé via `/forge:release ... --draft`) → release brouillon, à publier manuellement.
 - `--prerelease` automatique si la version contient `-` (ex: `v1.5.0-rc.1`).
 - `--latest` automatique sur la dernière stable (gh le gère par défaut).
 
@@ -254,7 +254,9 @@ Si `gh` est absent : afficher le contenu de la release et l'URL `https://github.
 
 Le working tree est propre : les métadonnées sont dans le commit tagué, rien n'attend un commit de plus.
 
-> Prochaine étape : annoncer la release / déployer / `/sync` si applicable.
+Puis termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md` — annoncer la release ou déployer reste à la main de l'utilisateur, la suite dans le pipeline est le point de situation :
+
+> **Suite** — `/forge:status` : voir ce qui reste en cours et par quoi enchaîner.
 
 ## Arguments
 
@@ -270,15 +272,15 @@ Le working tree est propre : les métadonnées sont dans le commit tagué, rien 
 | `--commit`      | Forcer un commit dédié `chore(release): vX.Y.Z` même si HEAD est local. Inutile quand HEAD est déjà poussé : le skill y bascule de lui-même. |
 
 Exemples :
-- `/commit --no-push` puis `/release` — le déroulement idéal : bump détecté, release amendée dans le commit de la feature, tag dessus, push atomique, release GitHub.
-- `/release` après un `/commit` déjà poussé — même parcours, une seule validation, mais la release part dans un commit dédié `chore(release)`.
-- `/release patch` — force un patch (utile si auto-détection donne minor mais qu'on veut publier juste un fix).
-- `/release minor --pre beta.1` — `vX.Y+1.0-beta.1`, marquée pré-release sur GitHub.
-- `/release --no-push --draft` — préparer en local, valider, pousser plus tard.
+- `/forge:commit --no-push` puis `/forge:release` — le déroulement idéal : bump détecté, release amendée dans le commit de la feature, tag dessus, push atomique, release GitHub.
+- `/forge:release` après un `/forge:commit` déjà poussé — même parcours, une seule validation, mais la release part dans un commit dédié `chore(release)`.
+- `/forge:release patch` — force un patch (utile si auto-détection donne minor mais qu'on veut publier juste un fix).
+- `/forge:release minor --pre beta.1` — `vX.Y+1.0-beta.1`, marquée pré-release sur GitHub.
+- `/forge:release --no-push --draft` — préparer en local, valider, pousser plus tard.
 
 ## Pièges fréquents
 
-- **Commit de la feature déjà poussé** (`/commit` sans `--no-push`) → il ne peut plus être amendé. La release ne s'arrête pas : elle passe en commit dédié `chore(release)` et le signale dans la proposition. La prochaine fois, `/commit --no-push` pour que le tag pointe sur le commit de la feature.
+- **Commit de la feature déjà poussé** (`/forge:commit` sans `--no-push`) → il ne peut plus être amendé. La release ne s'arrête pas : elle passe en commit dédié `chore(release)` et le signale dans la proposition. La prochaine fois, `/forge:commit --no-push` pour que le tag pointe sur le commit de la feature.
 - **Reposer des questions après la Phase 3** → c'est ce qui casse le « en une fois ». Tout ce qui demande l'avis de l'utilisateur (fichiers de version, bump forcé contesté, mode de commit, brouillon) se règle dans la proposition unique.
 - **Plusieurs stories dans la release** : seules les plus récentes sont dans le commit amendé, les autres sont déjà publiées. Ce n'est pas un problème : la release n'amende que le dernier commit, et les `metadata.json` des stories plus anciennes y reçoivent leur `delivery.release` comme les autres.
 - Autres pièges (SemVer, Keep a Changelog) : voir les références chargées en Phase 2-3.

@@ -68,9 +68,9 @@ Les pièges les plus fréquents, tous recalés par le test du `paths` :
   `npm` ». Lancer une commande n'est pas lire un fichier. → `AGENTS.md`, ou un hook si on veut la
   garantie.
 - **Le comportement de l'agent** — « demander avant de refactorer », « ne pas sur-concevoir ». Vrai
-  partout, donc aucun glob honnête. → `AGENTS.md` (couche Karpathy de `/agents-md`).
+  partout, donc aucun glob honnête. → `AGENTS.md` (couche Karpathy de `/forge:agents-md`).
 - **L'architecture globale** — « Request → Controller → Service → Repository ». Chaque couche a sa
   règle scopée ; le schéma d'ensemble, lui, est vrai partout. → `AGENTS.md`.
 - **La stack** — « on est en PHP 8.5 avec Symfony 8 ». Un constat, pas une prescription. →
-  `forge/stack.md` via `/stack`.
+  `forge/stack.md` via `/forge:stack`.
 - **`vendor/`, `node_modules/`, `var/`** — on n'y écrit pas, une règle n'y sert à rien.

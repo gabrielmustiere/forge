@@ -309,7 +309,7 @@ profils:
 <!-- un paragraphe par profil : ce qu'il vient chercher, et la première page à lire -->
 ```
 
-À la même passe, `/user-doc` crée `documentation/_conventions.md`, avec les règles que le projet
+À la même passe, `/forge:user-doc` crée `documentation/_conventions.md`, avec les règles que le projet
 doit fixer (standard §Ce qui appartient au projet), remplies de ce que l'utilisateur a tranché et
 marquées « à compléter » pour le reste.
 
@@ -335,4 +335,4 @@ C06 : bandeau d'erreur après l'import d'un fichier dont une ligne n'a pas d'e-m
 ```
 
 L'entrée du manifeste porte `status: à-faire` (ou le moyen de capture du projet garde la capture en
-attente). `/user-doc --refresh` remplace le bloc par l'image.
+attente). `/forge:user-doc --refresh` remplace le bloc par l'image.

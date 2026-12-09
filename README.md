@@ -18,7 +18,18 @@ Les skills sont namespacées par le nom du plugin : `/forge:help`, `/forge:featu
 
 Mettre à jour : `/plugin marketplace update forge` puis `/reload-plugins`.
 
-Une fois installé, `/forge:help` est le GPS du pipeline. La documentation détaillée vit sur [forge.mustiere.fr/docs](https://forge.mustiere.fr/docs/).
+## Démarrer
+
+Toujours avec le préfixe `forge:` — sans lui, `/help`, `/status` et `/review` lancent les commandes natives de Claude Code.
+
+| Situation | Commande |
+| --- | --- |
+| Projet neuf | `/forge:vision`, puis `/forge:product-backlog` |
+| Code existant, premier passage | `/forge:stack`, puis `/forge:agents-md` |
+| Une feature à livrer | `/forge:feature-pitch` → `/forge:feature-plan` → `/forge:feature-implem` → `/forge:review` → `/forge:sync` → `/forge:commit` |
+| Reprise après une pause, ou suite incertaine | `/forge:status` — il nomme **une** commande |
+
+Chaque étape se termine par une ligne **Suite** qui donne la commande suivante, prête à copier. `/forge:help` affiche la carte complète ; la documentation détaillée vit sur [forge.mustiere.fr/docs](https://forge.mustiere.fr/docs/).
 
 ## Ce que contient ce dépôt
 

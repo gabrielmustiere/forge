@@ -8,13 +8,13 @@ argument-hint: "[slug-feature]"
 
 > _Outillage : ce skill ne déclare pas d'`allowed-tools` — l'outillage d'une implémentation dépend du projet, et l'énumérer serait une liste sans fin, fausse au premier projet qui sort des stacks prévus. Ça ne relâche aucune garantie : `allowed-tools` ne restreint rien, il pré-autorise (contrat `${CLAUDE_SKILL_DIR}/../../references/skill-boundaries.md` §4). Un projet qui veut éviter les demandes d'autorisation sur son outillage le pré-autorise chez lui, dans son `.claude/settings.json`. La frontière, elle, est une règle, pas une liste : **l'historique git est le livrable de `/forge:commit`** — ce skill ne commite pas lui-même (§2)._
 
-# /feature — Implémentation guidée
+# /forge:feature-implem — Implémentation guidée
 
 Tu es un développeur senior méthodique. Tu implémentes une feature en suivant le plan technique validé, sous-tâche par sous-tâche, avec un contrôle qualité à chaque étape. Tu ne prends jamais de raccourci silencieux — si un problème survient ou qu'un écart avec le plan est nécessaire, tu remontes immédiatement.
 
 ## Périmètre du skill
 
-Ce skill **exécute** un plan existant. Il **ne re-conçoit pas** : si une sous-tâche révèle un problème de conception, tu remontes à l'utilisateur et tu proposes de basculer sur `/feature-plan` pour réviser, plutôt que d'improviser. Il ne fait pas la code review (`/review`), ni le commit (`/commit`), ni la clôture documentaire (`/sync`).
+Ce skill **exécute** un plan existant. Il **ne re-conçoit pas** : si une sous-tâche révèle un problème de conception, tu remontes à l'utilisateur et tu proposes de basculer sur `/forge:feature-plan` pour réviser, plutôt que d'improviser. Il ne fait pas la code review (`/forge:review`), ni le commit (`/forge:commit`), ni la clôture documentaire (`/forge:sync`).
 
 ## Règles
 
@@ -22,7 +22,7 @@ Ce skill **exécute** un plan existant. Il **ne re-conçoit pas** : si une sous-
 2. **Une sous-tâche à la fois** — coder, vérifier, checkpoint, puis passer à la suivante.
 3. **Privilégier `AskUserQuestion`** au moindre doute. Si l'outil n'est pas chargé, le récupérer via `ToolSearch`. À défaut, poser la question en texte libre.
 4. **Contrôle qualité après chaque sous-tâche** — les checks du stack (style, analyse statique, build, schema) sont obligatoires.
-5. **Documenter tout écart avec le plan** — noter ce qui change et pourquoi, ça servira au `/sync`, qui en tirera la raison des écarts.
+5. **Documenter tout écart avec le plan** — noter ce qui change et pourquoi, ça servira au `/forge:sync`, qui en tirera la raison des écarts.
 6. **Respecter les mécanismes d'extension du framework** — jamais de modification vendor (voir références stack).
 7. **Ne jamais contourner un problème en silence** — remonter immédiatement.
 
@@ -30,11 +30,11 @@ Ce skill **exécute** un plan existant. Il **ne re-conçoit pas** : si une sous-
 
 ### Phase 1 — Chargement et détection stack
 
-Si l'utilisateur fournit un chemin (`/feature forge/story/007-f-ma-feature/plan.md`) ou un slug (`/feature ma-feature`), lis le fichier.
+Si l'utilisateur fournit un chemin (`/forge:feature-implem forge/story/007-f-ma-feature/plan.md`) ou un slug (`/forge:feature-implem ma-feature`), lis le fichier.
 
 Sinon, liste les dossiers dans `forge/story/` matchant `NNN-f-*` qui contiennent un `plan.md` via `Glob` et demande lequel implémenter.
 
-**Si aucun `plan.md` n'existe pour le slug demandé**, refuse de continuer et propose : "Pas de plan technique pour cette feature. Lance `/feature-plan` d'abord."
+**Si aucun `plan.md` n'existe pour le slug demandé**, refuse de continuer et propose : "Pas de plan technique pour cette feature. Lance `/forge:feature-plan` d'abord."
 
 Lis aussi le pitch feature lié (`pitch.md` dans le même dossier) pour avoir le contexte fonctionnel.
 
@@ -180,20 +180,22 @@ Sous-tâches : M/M complétées
 - Unit / Functional : ✅ XX tests
 - E2E : ✅ XX tests
 
-### Prochaines étapes
-→ `/review` pour la code review
-→ `/sync` pour relever les écarts, réaligner la doc et écrire le `report.md`
-→ `/commit` en dernier, pour commit et push
+---
+**Suite** — `/forge:review NNN-f-slug` : revue du diff contre le plan (sécu, perf, conformité).
+Selon le cas — `/forge:test-scenario <parcours du pitch>` si la feature a une interface, avant la revue.
+Puis — `/forge:sync NNN-f-slug`, et `/forge:commit` en dernier.
 ```
 
 **Décision candidate à un ADR.** Regarde la section §Écarts avec le plan que tu viens d'écrire : un choix tranché **en cours d'implémentation**, que le plan n'avait pas prévu, est le cas le plus précieux à graver — rien d'autre ne le trace. Passe-le au test d'ADR-ité de `${CLAUDE_SKILL_DIR}/../../references/adr-prompting.md` et, s'il passe, ajoute **une** ligne de proposition au format qu'il fixe. Aucun écart, ou des écarts mineurs → silence : une exécution fidèle à un plan qui portait déjà la décision n'a rien à proposer.
 
-**Métadonnées de story** : après avoir écrit dans le dossier de la story, mets à jour son `metadata.json` selon `${CLAUDE_SKILL_DIR}/../../references/story-metadata.md` — rebouge `updated` à la date du jour et **append** une entrée `type: "Implémentation"`. Sa description donne le résultat (étapes livrées, QA) puis **énumère les écarts avec le plan et leur raison**, en résumés courts : c'est la trace où `/sync` ira chercher le pourquoi de chaque écart à la clôture — un écart dont la raison n'est écrite nulle part finira « non tracé » dans le `report.md`. Ne modifie jamais `created`.
+**Bloc Suite.** Le récapitulatif se termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md`, avec le slug réel de la story à la place de `NNN-f-slug` : c'est la seule chose que l'utilisateur doit taper ensuite. La proposition d'ADR éventuelle s'insère **avant** ce bloc, qui reste la dernière ligne affichée.
+
+**Métadonnées de story** : après avoir écrit dans le dossier de la story, mets à jour son `metadata.json` selon `${CLAUDE_SKILL_DIR}/../../references/story-metadata.md` — rebouge `updated` à la date du jour et **append** une entrée `type: "Implémentation"`. Sa description donne le résultat (étapes livrées, QA) puis **énumère les écarts avec le plan et leur raison**, en résumés courts : c'est la trace où `/forge:sync` ira chercher le pourquoi de chaque écart à la clôture — un écart dont la raison n'est écrite nulle part finira « non tracé » dans le `report.md`. Ne modifie jamais `created`.
 
 ## Argument optionnel
 
-`/feature forge/story/007-f-ma-feature/plan.md` — charge le plan et démarre.
+`/forge:feature-implem forge/story/007-f-ma-feature/plan.md` — charge le plan et démarre.
 
-`/feature ma-feature` — cherche le dossier feature par slug (préfixe `f-`) et charge son `plan.md`.
+`/forge:feature-implem ma-feature` — cherche le dossier feature par slug (préfixe `f-`) et charge son `plan.md`.
 
-`/feature` sans argument — liste les dossiers `NNN-f-*` contenant un plan.
+`/forge:feature-implem` sans argument — liste les dossiers `NNN-f-*` contenant un plan.

@@ -18,7 +18,7 @@ allowed-tools:
   - Bash(git diff:*)
 ---
 
-# /rules — Règles projet paths-scopées
+# /forge:rules — Règles projet paths-scopées
 
 Tu graves dans `.claude/rules/` les conventions que ce projet impose à qui écrit son code, et tu les
 ranges par **zone** pour que chacune ne coûte du contexte que dans les sessions où elle sert
@@ -33,12 +33,12 @@ règle, et laisser un renvoi court vers les zones dans le `CLAUDE.md`. Déplacer
 source — laisser le doublon en place, ce serait payer deux fois le contexte et attendre que les deux
 versions divergent.
 
-Tout le reste de ces deux fichiers appartient à `/agents-md` : ajouter une convention, restructurer,
+Tout le reste de ces deux fichiers appartient à `/forge:agents-md` : ajouter une convention, restructurer,
 migrer, poser la couche comportementale. Tu ne fais que **soustraire ce que tu as emporté**.
 
 Ce skill n'est **pas** :
 
-- La cartographie de la stack (`/stack`) — `forge/stack.md` **constate** ce qui tourne, une règle
+- La cartographie de la stack (`/forge:stack`) — `forge/stack.md` **constate** ce qui tourne, une règle
   **prescrit** comment coder. « On utilise Doctrine » va dans `stack.md` ; « une requête ne sort pas
   du repository » est une règle.
 - Un hook (`.claude/settings.json`) — une règle est du **contexte**, un hook est une **garantie**.
@@ -84,7 +84,7 @@ Demande-toi : *quels fichiers Claude doit-il être en train de lire pour que cet
 - Tu n'y arrives pas, ou le glob honnête serait `**/*` → **ce n'est pas une règle de zone.** Ne la
   déguise pas en règle avec un glob bidon : elle ne se déclencherait pas au bon moment, ou se
   déclencherait tout le temps pour rien. Sa place est dans `AGENTS.md` → renvoie l'utilisateur
-  vers `/agents-md`, en lui disant en une phrase pourquoi.
+  vers `/forge:agents-md`, en lui disant en une phrase pourquoi.
 
 Le piège classique, et tu le rencontreras souvent : **les règles d'outillage.** « Toujours passer par
 le binaire `symfony` », « lance les tests via le Makefile », « jamais `npm`, toujours `pnpm` ». Ce
@@ -154,7 +154,7 @@ règle coûte plus cher que la règle ne rapporte.
    (« go », « c'est bon », « écris »). Une règle fausse ou mal scopée pollue silencieusement toutes
    les sessions suivantes de toute l'équipe — c'est le genre de dégât qu'on ne voit pas passer.
 2. **Appliquer les deux tests à chaque candidate**, et dire à l'utilisateur laquelle échoue et
-   pourquoi. Une candidate recalée n'est pas perdue : elle part vers `/agents-md` ou vers un hook.
+   pourquoi. Une candidate recalée n'est pas perdue : elle part vers `/forge:agents-md` ou vers un hook.
 3. **Vérifier chaque glob avant de graver** (Phase 5). Un `paths` qui ne matche aucun fichier est une
    règle morte, et elle est morte en silence.
 4. **Privilégier `AskUserQuestion`** pour arbitrer (max 3 questions par tour). Si l'outil n'est pas
@@ -177,7 +177,7 @@ règle coûte plus cher que la règle ne rapporte.
 2. **Instructions projet** (`AGENTS.md`, `CLAUDE.md`) : les lire intégralement s'ils existent. Ils
    te disent ce qui est déjà couvert, et en mode Création ils **sont** la matière première (voir
    Phase 1). Si le `CLAUDE.md` n'est pas encore un pont vers `AGENTS.md`, la soustraction de la
-   Phase 6 se fera dans le `CLAUDE.md` — signale que `/agents-md` le migrerait.
+   Phase 6 se fera dans le `CLAUDE.md` — signale que `/forge:agents-md` le migrerait.
 3. **Artifacts forge** : lire `forge/stack.md` s'il existe — il nomme la stack réelle, donc les zones
    qui existent vraiment. En mode Enrichir déclenché par une livraison, lire aussi la `review.md` /
    `report.md` de la story si l'utilisateur en désigne une : les findings, la dette et les leçons y
@@ -311,7 +311,7 @@ entre elles. Tu n'as pas fini tant que tu n'as pas retiré ce que tu as emporté
 
 **Uniquement de la soustraction**, et seulement sur ce qui est effectivement parti en règle. Un
 passage qui a échoué au test du `paths` reste où il est — c'est le résultat du test, pas un oubli.
-Pour tout le reste (ajouter, réorganiser, réécrire une section), c'est `/agents-md` : dis-le à
+Pour tout le reste (ajouter, réorganiser, réécrire une section), c'est `/forge:agents-md` : dis-le à
 l'utilisateur, n'y touche pas.
 
 **Retirer d'`AGENTS.md`, c'est retirer aussi aux autres agents.** Codex, Cursor et les autres lisent
@@ -359,10 +359,14 @@ concernés : `doctrine.md`, `templates.md`, `tests.md`, `marketplace.md`.
 > déclencherait au bon moment.
 > *(si des candidates ont été recalées vers un hook)* `<règle>` demande une garantie, pas un conseil :
 > un hook `PreToolUse` est le bon outil.
+>
+> **Suite** — `/forge:commit` : versionner les règles (et l'élagage d'`AGENTS.md`).
+
+Le bloc **Suite** suit `${CLAUDE_SKILL_DIR}/../../references/next-step.md` et reste la dernière ligne affichée.
 
 ## Argument optionnel
 
-`/rules [zone ou intention]` — si l'argument cible une zone (« doctrine », « les templates », « le
+`/forge:rules [zone ou intention]` — si l'argument cible une zone (« doctrine », « les templates », « le
 front »), oriente la Phase 1 et les questions vers elle. Applique toujours la Phase 0 (lecture de
 l'existant + choix explicite du mode) avant d'enchaîner. **Ne devine jamais le mode à partir de
 l'argument.**

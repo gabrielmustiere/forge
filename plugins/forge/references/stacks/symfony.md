@@ -1,6 +1,6 @@
 # Stack — Symfony
 
-Référence chargée par `/feature-plan`, `/feature-implem`, `/refactor-plan`, `/refactor-implem`, `/tech-plan`, `/tech-implem`, `/review`, `/help` quand le projet est détecté comme Symfony (ou Sylius, qui étend Symfony). C'est un **radar de points de vigilance** pour concevoir et reviewer — pas un tutoriel procédural (les procédures étape par étape sont l'affaire de skills dédiées).
+Référence chargée par `/forge:feature-plan`, `/forge:feature-implem`, `/forge:refactor-plan`, `/forge:refactor-implem`, `/forge:tech-plan`, `/forge:tech-implem`, `/forge:review`, `/forge:help` quand le projet est détecté comme Symfony (ou Sylius, qui étend Symfony). C'est un **radar de points de vigilance** pour concevoir et reviewer — pas un tutoriel procédural (les procédures étape par étape sont l'affaire de skills dédiées).
 
 ## Détection
 

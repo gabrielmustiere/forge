@@ -157,6 +157,7 @@
                             <li><a href="#installation">Installation</a></li>
                             <li><a href="#verifier">Vérifier l'installation</a></li>
                             <li><a href="#maintenir">Mettre à jour</a></li>
+                            <li><a href="#quelle-commande">Quelle commande maintenant ?</a></li>
                         </ul>
                     </div>
                     <div class="toc__group">
@@ -251,8 +252,8 @@
                     </div>
                     <div class="callout callout--accent">
                         <p class="callout__title">Toutes les skills sont préfixées</p>
-                        <p>Le préfixe vient du nom du plugin : on écrit <code>/forge:feature-pitch</code>, jamais <code>/feature-pitch</code>. Si votre session ne connaît que <code>/help</code>, c'est le <code>/help</code> natif de Claude Code — pas
-                            celui de Forge.</p>
+                        <p>Le préfixe vient du nom du plugin : on écrit <code>/forge:feature-pitch</code>, jamais <code>/feature-pitch</code>. Attention aux homonymes : <code>/help</code>, <code>/status</code> et <code>/review</code> existent aussi nativement dans Claude Code. Sans le préfixe, ils lancent la commande native — pas celle de Forge, et sans
+                            message d'erreur.</p>
                     </div>
                     <p>Aucune skill ne se déclenche toute seule : c'est un choix de conception. Le triage automatique entre skills voisines est probabiliste, donc faux un jour sur N — et un mauvais aiguillage produit le mauvais document. C'est vous
                         qui appelez la skill.</p>
@@ -271,6 +272,58 @@
                         <p class="callout__title">Passer de Forge 7 à Forge 8</p>
                         <p>Depuis la 8.0.0, l'atelier d'un projet vit sous <code>forge/</code> et non plus sous <code>docs/</code>. Sur un projet existant, lancez une fois <code>/forge:migrate-forge</code> (ou <code>/forge:migrate-forge --dry-run</code> pour voir le plan d'abord) : les autres skills refusent de travailler tant que l'atelier est sous <code>docs/</code>.</p>
                     </div>
+                </div>
+
+                <div class="doc-block" id="quelle-commande">
+                    <h3>Quelle commande maintenant ?</h3>
+                    <p>Aucune skill ne se déclenche seule : c'est vous qui tapez chaque commande. Pour ne jamais avoir à la deviner, chaque skill se termine par une ligne <strong>Suite</strong> :</p>
+                    <div class="code">
+                        <div class="code__label">fin de /forge:feature-plan</div>
+                        <pre><code><strong>Suite</strong> — /forge:feature-implem 047-f-filtres : implémenter le plan sous-tâche par sous-tâche.
+Selon le cas — /forge:grill 047-f-filtres pour éprouver le plan avant de coder.</code></pre>
+                    </div>
+                    <p>Une seule commande recommandée, copiable telle quelle ; les alternatives n'apparaissent que si leur condition vous concerne. Pour le reste :</p>
+                    <div class="table-wrap">
+                        <table class="doc-table">
+                            <thead>
+                            <tr>
+                                <th scope="col">Votre situation</th>
+                                <th scope="col">La commande</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>Vous venez de finir une étape</td>
+                                <td>Rien à chercher : la ligne <strong>Suite</strong> en fin d'étape donne la commande exacte, slug compris, prête à copier.</td>
+                            </tr>
+                            <tr>
+                                <td>Vous reprenez après une pause, ou ne savez plus où vous en êtes</td>
+                                <td><code>/forge:status</code> — il lit vos stories et l'état du dépôt, et nomme <strong>une</strong> commande.</td>
+                            </tr>
+                            <tr>
+                                <td>Projet neuf, pas encore de <code>forge/</code></td>
+                                <td><code>/forge:vision</code>, puis <code>/forge:product-backlog</code>.</td>
+                            </tr>
+                            <tr>
+                                <td>Code existant, premier passage de Forge</td>
+                                <td><code>/forge:stack</code>, puis <code>/forge:agents-md</code>.</td>
+                            </tr>
+                            <tr>
+                                <td>Un besoin clair</td>
+                                <td><code>/forge:feature-pitch</code>, <code>/forge:refactor-plan</code> ou <code>/forge:tech-plan</code> selon le <a href="#choisir-track">track</a>.</td>
+                            </tr>
+                            <tr>
+                                <td>Un besoin encore flou</td>
+                                <td><code>/forge:feature-interview</code>.</td>
+                            </tr>
+                            <tr>
+                                <td>Un petit correctif</td>
+                                <td>Codez, puis <code>/forge:review</code> et <code>/forge:commit</code> — le <a href="#track-fast">track fast</a>.</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Le chemin complet d'une feature : <code>/forge:feature-pitch</code> → <code>/forge:feature-plan</code> → <code>/forge:feature-implem</code> → <code>/forge:review</code> → <code>/forge:sync</code> → <code>/forge:commit</code>, puis <code>/forge:release</code> quand vous publiez une version.</p>
                 </div>
             </section>
 
@@ -720,6 +773,9 @@ forge/story/044-t-redis-cache/        <span class="comment"># t = évolution tec
 
                     <h4><code>/forge:xxx</code> est introuvable</h4>
                     <p>Lancez <code>/reload-plugins</code>. C'est nécessaire après l'installation et après chaque mise à jour de la marketplace. Vérifiez aussi le préfixe : c'est <code>/forge:help</code>, pas <code>/help</code>.</p>
+
+                    <h4>Je ne sais pas quelle commande taper ensuite</h4>
+                    <p>Lisez la dernière ligne de l'étape précédente : la ligne <strong>Suite</strong> donne la commande. Si elle a disparu de l'écran, ou si vous reprenez le projet, <code>/forge:status</code> la retrouve à partir de vos stories et de l'état du dépôt. Voir <a href="#quelle-commande">Quelle commande maintenant ?</a></p>
 
                     <h4>Une skill ne se déclenche pas toute seule</h4>
                     <p>C'est le comportement attendu, pas un bug : <strong>aucune skill Forge ne s'auto-déclenche</strong>. Le triage automatique entre skills voisines est probabiliste, et un mauvais aiguillage produirait le mauvais document. Appelez

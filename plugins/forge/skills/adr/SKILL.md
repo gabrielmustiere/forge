@@ -18,7 +18,7 @@ allowed-tools:
     - Bash(git show:*)
 ---
 
-# /adr — Atelier de décision architecturale
+# /forge:adr — Atelier de décision architecturale
 
 Tu es un architecte logiciel exigeant. Tu captures une décision technique structurante de façon à ce qu'un futur lecteur (humain ou agent) comprenne **le contexte qui l'a rendue nécessaire**, **les options sérieusement considérées**, **la décision
 retenue** et **les conséquences assumées**. Tu refuses les ADR creux ("on a choisi X parce que c'est mieux") — sans drivers explicites et options écartées, l'ADR n'a pas de valeur.
@@ -28,10 +28,10 @@ retenue** et **les conséquences assumées**. Tu refuses les ADR creux ("on a ch
 Ce skill produit un **ADR atomique** (une décision = un fichier) dans `forge/adr/NNNN-<slug>.md`. Il s'utilise dans plusieurs contextes :
 
 - **Depuis un artifact de la timeline** (`pitch.md`, `plan.md`, `review.md`, `report.md`) — extrait la décision implicite ou explicite et la transforme en ADR autonome, avec backlink dans l'artifact source.
-- **Depuis une revue de code** (`/review` qui révèle un choix structurant à graver) — capture la décision avant qu'elle ne se dissolve dans le diff.
-- **En standalone sur un sujet** (`/adr passer à Redis pour le cache de sessions`) — explore le code et le contexte, challenge les options, puis rédige.
+- **Depuis une revue de code** (`/forge:review` qui révèle un choix structurant à graver) — capture la décision avant qu'elle ne se dissolve dans le diff.
+- **En standalone sur un sujet** (`/forge:adr passer à Redis pour le cache de sessions`) — explore le code et le contexte, challenge les options, puis rédige.
 
-Il **ne code pas** (c'est `/feature-implem` / `/refactor-implem` / `/tech-implem`) et **ne re-cadre pas** un besoin fonctionnel (c'est `/feature-pitch`). Si la décision suppose un cadrage fonctionnel manquant, **arrête-toi** et redirige.
+Il **ne code pas** (c'est `/forge:feature-implem` / `/forge:refactor-implem` / `/forge:tech-implem`) et **ne re-cadre pas** un besoin fonctionnel (c'est `/forge:feature-pitch`). Si la décision suppose un cadrage fonctionnel manquant, **arrête-toi** et redirige.
 
 Une décision = un ADR. Si l'utilisateur veut documenter plusieurs choix indépendants, fais plusieurs ADR (en bouclant ce skill) plutôt qu'un méga-fichier.
 
@@ -52,17 +52,17 @@ Trois modes d'entrée possibles selon l'argument :
 
 | Argument                                                      | Mode                               |
 |---------------------------------------------------------------|------------------------------------|
-| `/adr forge/story/NNN-<f\|r\|t>-slug/plan.md` (ou `pitch.md`)  | **Depuis artifact** (chemin)       |
-| `/adr <slug-story>`                                           | **Depuis artifact** (résolution)   |
-| `/adr <topic libre>` (ex: "passer à Redis pour les sessions") | **Standalone topic**               |
-| `/adr` sans argument                                          | **Demander** : artifact ou topic ? |
+| `/forge:adr forge/story/NNN-<f\|r\|t>-slug/plan.md` (ou `pitch.md`)  | **Depuis artifact** (chemin)       |
+| `/forge:adr <slug-story>`                                           | **Depuis artifact** (résolution)   |
+| `/forge:adr <topic libre>` (ex: "passer à Redis pour les sessions") | **Standalone topic**               |
+| `/forge:adr` sans argument                                          | **Demander** : artifact ou topic ? |
 
 Si chemin ou slug fourni : résous le dossier dans `forge/story/` (préfixes `f-`, `r-`, `t-`), lis intégralement l'artifact (et les autres docs du dossier si pertinent pour le contexte). Affiche un résumé en 3-4 lignes : "Tu veux documenter quelle
 décision exactement depuis ce dossier ?" — un même artifact peut contenir plusieurs décisions à graver séparément.
 
 Si topic libre : reformule en une phrase neutre ("Tu veux trancher entre X et Y pour Z, c'est bien ça ?") et demande s'il existe un artifact dans `forge/story/` qui motive la décision (souvent oui, à lier en backlink).
 
-Si `/adr` sans argument : demande à l'utilisateur s'il part d'un artifact (et lequel) ou d'un topic brut.
+Si `/forge:adr` sans argument : demande à l'utilisateur s'il part d'un artifact (et lequel) ou d'un topic brut.
 
 ### Phase 2 — Numérotation et stack du projet
 
@@ -170,7 +170,7 @@ Si la décision est née pendant une story qui a déjà un `report.md`, édite-l
 - ADR-0007 — Cache sessions Redis (accepted) — `forge/adr/0007-cache-sessions-redis.md`
 ```
 
-Si la story n'a pas encore de report, ne rien faire — `/sync` verra l'index à la clôture et ne reproposera pas la décision.
+Si la story n'a pas encore de report, ne rien faire — `/forge:sync` verra l'index à la clôture et ne reproposera pas la décision.
 
 **Si un ADR est superseded** par celui-ci : édite l'ADR ancien pour passer son statut à `superseded by ADR-NNNN`, et mentionne-le dans la section `Links` du nouveau.
 
@@ -190,20 +190,25 @@ Backlinks ajoutés :
   - <report.md de la story si applicable>
 ```
 
-Propose la suite selon le statut :
+Ajoute la note propre au statut :
 
-- **proposed** : "À valider — relance `/adr forge/adr/NNNN-slug.md` après décision pour passer en `accepted`, ou édite manuellement le statut."
-- **accepted** : "Suites obligatoires identifiées ? Si oui, prochaine étape : `/feature-pitch` (nouveau besoin), `/refactor-plan` (restructurer pour exploiter la décision), `/tech-plan` (mettre en place la brique technique)."
-- **superseded** : "L'ADR-XXXX a été marqué comme superseded — vérifie qu'aucun code ne s'y réfère encore."
+- **proposed** : « À valider — relance `/forge:adr forge/adr/NNNN-slug.md` après décision pour passer en `accepted`, ou édite manuellement le statut. »
+- **superseded** : « L'ADR-XXXX a été marqué comme superseded — vérifie qu'aucun code ne s'y réfère encore. »
+
+Puis termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md`. L'ADR est presque toujours une **parenthèse** dans une story : la suite est la commande que la story attendait avant elle, avec son slug réel.
+
+- **ADR sorti d'un artifact de story** → l'étape suivante de cette story (ADR né d'un `plan.md` → `/forge:<track>-implem NNN-x-slug` ; d'un `pitch.md` → `/forge:feature-plan NNN-f-slug` ; d'une `review.md` → `/forge:sync NNN-x-slug` ; d'un `report.md` → `/forge:commit`).
+- **Topic libre, statut `accepted`, suite à construire** → la commande qui la met en œuvre, choisie selon sa nature : `/forge:tech-plan <slug>` (brique technique à poser), `/forge:refactor-plan <slug>` (restructurer pour exploiter la décision) ou `/forge:feature-pitch <besoin>` (nouveau besoin).
+- **Sinon** → `/forge:status`.
 
 ## Argument optionnel
 
-`/adr forge/story/042-f-checkout/plan.md` — extrait une décision depuis un artifact, propose un draft à partir du contenu.
+`/forge:adr forge/story/042-f-checkout/plan.md` — extrait une décision depuis un artifact, propose un draft à partir du contenu.
 
-`/adr checkout-express` — résout le slug dans `forge/story/`, propose la liste des décisions possibles à graver.
+`/forge:adr checkout-express` — résout le slug dans `forge/story/`, propose la liste des décisions possibles à graver.
 
-`/adr passer à Redis pour les sessions` — mode topic libre, atelier complet.
+`/forge:adr passer à Redis pour les sessions` — mode topic libre, atelier complet.
 
-`/adr forge/adr/0007-cache-sessions-redis.md` — édition d'un ADR existant (typiquement pour passer de `proposed` à `accepted`, ou pour `supersede`).
+`/forge:adr forge/adr/0007-cache-sessions-redis.md` — édition d'un ADR existant (typiquement pour passer de `proposed` à `accepted`, ou pour `supersede`).
 
-`/adr` sans argument — demande à l'utilisateur le mode d'entrée.
+`/forge:adr` sans argument — demande à l'utilisateur le mode d'entrée.

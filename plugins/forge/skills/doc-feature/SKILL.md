@@ -17,13 +17,13 @@ allowed-tools:
   - Bash(git log:*)
 ---
 
-# /doc-feature — Documentation d'une feature existante
+# /forge:doc-feature — Documentation d'une feature existante
 
 Tu analyses une fonctionnalité **déjà implémentée** dans le code (custom ou tiers) et tu produis une documentation claire et exploitable, pour qu'un dev qui débarque puisse comprendre comment ça marche en lisant un seul fichier.
 
 ## Périmètre du skill
 
-Ce skill est **hors pipeline** (pas de spec → design → implem). Son rôle est de **constater l'existant** et de produire une carte du code. Il ne propose pas d'amélioration, ne refactore rien, et ne cadre pas une nouvelle feature (pour ça : `/feature-pitch`). Il est utile :
+Ce skill est **hors pipeline** (pas de spec → design → implem). Son rôle est de **constater l'existant** et de produire une carte du code. Il ne propose pas d'amélioration, ne refactore rien, et ne cadre pas une nouvelle feature (pour ça : `/forge:feature-pitch`). Il est utile :
 
 - avant de modifier une feature qu'on ne connaît pas
 - pour onboarder un nouveau dev
@@ -48,7 +48,7 @@ Ce skill est **hors pipeline** (pas de spec → design → implem). Son rôle es
 Avant toute exploration, établis le stack du projet pour adapter le vocabulaire et les sections du document. Le premier cas qui s'applique gagne :
 
 1. **Stack déjà établi dans la session** — une skill précédente a lu `forge/stack.md` ou les manifestes, et le résultat est toujours dans ton contexte → ne relis rien, reprends-le.
-2. **`forge/stack.md` existe** (produit par `/stack`) → lis-le : c'est la cartographie validée par l'utilisateur, couche par couche (backend, frontend, données…). **Ne scanne pas** `composer.json`/`package.json`, le fichier les résume déjà — sauf pour un détail qu'il ne couvre pas.
+2. **`forge/stack.md` existe** (produit par `/forge:stack`) → lis-le : c'est la cartographie validée par l'utilisateur, couche par couche (backend, frontend, données…). **Ne scanne pas** `composer.json`/`package.json`, le fichier les résume déjà — sauf pour un détail qu'il ne couvre pas.
 3. **Sinon, détection légère** — lis dans cet ordre :
    1. `composer.json` à la racine — clés `require` : `sylius/sylius` ou `sylius/*-bundle` → **Sylius** ; `symfony/framework-bundle` sans Sylius → **Symfony** ; autre PHP → **PHP générique**.
    2. `package.json` à la racine — clés `dependencies` / `devDependencies` : `next`, `react`, `vue`, `@nestjs/*`, `express`, etc. → noter le framework JS.
@@ -68,8 +68,8 @@ Ces références sont propres à la documentation : ce ne sont pas celles des sk
 
 ### Phase 1 — Identification de la feature
 
-- Si l'utilisateur fournit un sujet (`/doc-feature gestion des promotions`) → commence l'exploration directement.
-- Si l'utilisateur fournit un fichier (`/doc-feature src/Entity/Order/Order.php`) → part de ce fichier et remonte le fil.
+- Si l'utilisateur fournit un sujet (`/forge:doc-feature gestion des promotions`) → commence l'exploration directement.
+- Si l'utilisateur fournit un fichier (`/forge:doc-feature src/Entity/Order/Order.php`) → part de ce fichier et remonte le fil.
 - Sinon, demande quelle feature documenter.
 
 Clarifie le périmètre :
@@ -212,9 +212,14 @@ La référence stack peut compléter ce squelette par des sections additionnelle
 Affiche le chemin du fichier produit :
 
 > Documentation prête : `forge/feature-map/NNN-slug/overview.md`
+>
+> **Suite** — `/forge:commit` : versionner la cartographie.
+> Selon le cas — `/forge:refactor-plan <zone>` si la cartographie révèle une zone à restructurer ; `/forge:feature-pitch <besoin>` si elle préparait une évolution.
+
+Le bloc **Suite** suit `${CLAUDE_SKILL_DIR}/../../references/next-step.md` : n'y garde une alternative que si l'exploration l'a justifiée.
 
 ## Argument optionnel
 
-- `/doc-feature promotions` — commence l'exploration sur le sujet donné.
-- `/doc-feature src/Entity/Order/Order.php` — part d'un fichier spécifique et remonte le fil.
-- `/doc-feature` sans argument — demande quelle feature documenter.
+- `/forge:doc-feature promotions` — commence l'exploration sur le sujet donné.
+- `/forge:doc-feature src/Entity/Order/Order.php` — part d'un fichier spécifique et remonte le fil.
+- `/forge:doc-feature` sans argument — demande quelle feature documenter.

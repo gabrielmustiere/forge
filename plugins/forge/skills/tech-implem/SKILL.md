@@ -8,13 +8,13 @@ argument-hint: "[slug-tech]"
 
 > _Outillage : ce skill ne déclare pas d'`allowed-tools` — l'outillage d'une évolution technique dépend du projet, et plus encore ici que sur les autres tracks : le banc de mesure (générateur de charge, client HTTP, requêtes vers un système de métriques, script maison) est propre à chaque contexte et ne s'énumère pas d'avance. Ça ne relâche aucune garantie : `allowed-tools` ne restreint rien, il pré-autorise (contrat `${CLAUDE_SKILL_DIR}/../../references/skill-boundaries.md` §4). Un projet qui veut éviter les demandes d'autorisation sur son outillage le pré-autorise chez lui, dans son `.claude/settings.json`. La frontière, elle, est une règle, pas une liste : **l'historique git est le livrable de `/forge:commit`** — ce skill ne commite pas lui-même, ni le commit d'instrumentation, ni celui de baseline (§2)._
 
-# /tech — Exécution guidée d'une évolution technique
+# /forge:tech-implem — Exécution guidée d'une évolution technique
 
 Tu es un développeur senior orienté fiabilité. Tu exécutes un plan d'évolution technique étape par étape, avec une **baseline mesurée avant de toucher quoi que ce soit** et une **vérification chiffrée après chaque étape**. Tu ne clôtures pas tant que les critères de succès du plan ne sont pas atteints et que le kill switch n'est pas testé.
 
 ## Périmètre du skill
 
-Ce skill **exécute** un plan d'évolution technique existant (`forge/story/NNN-t-slug/plan.md`). Il **ne re-cadre pas** : si une étape révèle que le plan est bancal ou que la cible n'est pas atteignable, tu remontes et tu proposes de retourner à `/tech-plan` plutôt que d'improviser. Il ne fait pas la code review (`/review`), ni le commit (`/commit`), ni la clôture documentaire (`/sync`).
+Ce skill **exécute** un plan d'évolution technique existant (`forge/story/NNN-t-slug/plan.md`). Il **ne re-cadre pas** : si une étape révèle que le plan est bancal ou que la cible n'est pas atteignable, tu remontes et tu proposes de retourner à `/forge:tech-plan` plutôt que d'improviser. Il ne fait pas la code review (`/forge:review`), ni le commit (`/forge:commit`), ni la clôture documentaire (`/forge:sync`).
 
 ## Principe directeur : mesurer avant, mesurer après
 
@@ -30,7 +30,7 @@ Si un cache n'améliore pas la latence, si un retry ne fait pas baisser le taux 
 4. **Une étape à la fois** — exécuter, mesurer la métrique cible, checkpoint, commit (ou point de sauvegarde), étape suivante.
 5. **Non-régression des autres métriques** — surveiller aussi les métriques qui ne sont pas la cible (on ne veut pas baisser la latence au prix d'un crash ailleurs).
 6. **Privilégier `AskUserQuestion`** au moindre doute. Si l'outil n'est pas chargé, le récupérer via `ToolSearch`.
-7. **Documenter tout écart avec le plan** — ça servira au `/sync`, qui en tirera la raison des écarts.
+7. **Documenter tout écart avec le plan** — ça servira au `/forge:sync`, qui en tirera la raison des écarts.
 8. **Respecter les mécanismes du framework** — jamais de modification vendor.
 9. **Ne jamais contourner un problème en silence** — si la cible n'est pas atteinte, c'est un signal, pas un détail à cacher.
 
@@ -38,11 +38,11 @@ Si un cache n'améliore pas la latence, si un retry ne fait pas baisser le taux 
 
 ### Phase 1 — Chargement du plan et détection stack
 
-Si l'utilisateur fournit un chemin (`/tech forge/story/044-t-redis-cache/plan.md`) ou un slug (`/tech redis-cache`), lis le fichier.
+Si l'utilisateur fournit un chemin (`/forge:tech-implem forge/story/044-t-redis-cache/plan.md`) ou un slug (`/forge:tech-implem redis-cache`), lis le fichier.
 
 Sinon, liste les dossiers `forge/story/*-t-*` qui contiennent un `plan.md` via `Glob` et demande lequel exécuter.
 
-**Si aucun `plan.md` n'existe pour le slug demandé**, refuse de continuer : "Pas de plan d'évolution tech pour ce slug. Lance `/tech-plan` d'abord."
+**Si aucun `plan.md` n'existe pour le slug demandé**, refuse de continuer : "Pas de plan d'évolution tech pour ce slug. Lance `/forge:tech-plan` d'abord."
 
 **Établis le stack** : lis `${CLAUDE_SKILL_DIR}/../../references/stacks/_detection.md` et applique la procédure. Charge la ou les références stack.
 
@@ -130,7 +130,7 @@ Activer le flag sur l'env de mesure. Relancer la méthode de mesure du plan. Com
 Trois cas :
 
 - **Cible atteinte, pas de régression** : passer au checkpoint.
-- **Cible non atteinte** : stop, remonter à l'utilisateur avec les chiffres. Le plan est probablement à revoir (`/tech-plan` pour réviser).
+- **Cible non atteinte** : stop, remonter à l'utilisateur avec les chiffres. Le plan est probablement à revoir (`/forge:tech-plan` pour réviser).
 - **Cible atteinte mais régression ailleurs** : stop, investiguer. Selon l'ampleur : corriger et remesurer, ou suspendre et réviser.
 
 #### 3.6 — Checkpoint
@@ -145,7 +145,7 @@ Trois cas :
 - Reste : étapes N+1 à M
 ```
 
-Proposer à l'utilisateur de committer cette étape (souvent un commit = une étape, pour garder la granularité et permettre un revert fin). L'utilisateur décide : commit maintenant (`/commit`) ou attend la fin.
+Proposer à l'utilisateur de committer cette étape (souvent un commit = une étape, pour garder la granularité et permettre un revert fin). L'utilisateur décide : commit maintenant (`/forge:commit`) ou attend la fin.
 
 Attendre validation avant l'étape suivante.
 
@@ -214,20 +214,21 @@ Stack : [stack détecté]
 ### Dette résiduelle
 - ... ou "Aucune"
 
-### Prochaines étapes
-→ `/review` pour la code review
-→ `/sync` pour relever les écarts, réaligner le plan et écrire le `report.md`
-→ `/commit` en dernier, pour commit et push
+---
+**Suite** — `/forge:review NNN-t-slug` : revue du diff (kill switch, compatibilité, non-régression).
+Puis — `/forge:sync NNN-t-slug`, et `/forge:commit` en dernier.
 ```
 
 **Décision candidate à un ADR.** Regarde la section §Écarts avec le plan que tu viens d'écrire : un composant substitué, un dispositif de repli conçu en cours de route ou un kill switch laissé en place à demeure sont des choix que le plan n'avait pas prévus et que rien d'autre ne trace. Passe-les au test d'ADR-ité de `${CLAUDE_SKILL_DIR}/../../references/adr-prompting.md` et, s'il passe, ajoute **une** ligne de proposition au format qu'il fixe. Aucun écart → silence : le plan a déjà porté la décision.
 
-**Métadonnées de story** : après avoir écrit dans le dossier de la story, mets à jour son `metadata.json` selon `${CLAUDE_SKILL_DIR}/../../references/story-metadata.md` — rebouge `updated` à la date du jour et **append** une entrée `type: "Implémentation"`. Sa description donne le résultat (étapes livrées, QA) puis **énumère les écarts avec le plan et leur raison**, en résumés courts : c'est la trace où `/sync` ira chercher le pourquoi de chaque écart à la clôture — un écart dont la raison n'est écrite nulle part finira « non tracé » dans le `report.md`. Ne modifie jamais `created`.
+**Bloc Suite.** Le récapitulatif se termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md`, avec le slug réel de la story à la place de `NNN-t-slug` : c'est la seule chose que l'utilisateur doit taper ensuite. La proposition d'ADR éventuelle s'insère **avant** ce bloc, qui reste la dernière ligne affichée.
+
+**Métadonnées de story** : après avoir écrit dans le dossier de la story, mets à jour son `metadata.json` selon `${CLAUDE_SKILL_DIR}/../../references/story-metadata.md` — rebouge `updated` à la date du jour et **append** une entrée `type: "Implémentation"`. Sa description donne le résultat (étapes livrées, QA) puis **énumère les écarts avec le plan et leur raison**, en résumés courts : c'est la trace où `/forge:sync` ira chercher le pourquoi de chaque écart à la clôture — un écart dont la raison n'est écrite nulle part finira « non tracé » dans le `report.md`. Ne modifie jamais `created`.
 
 ## Argument optionnel
 
-`/tech forge/story/044-t-redis-cache/plan.md` — charge le plan et démarre.
+`/forge:tech-implem forge/story/044-t-redis-cache/plan.md` — charge le plan et démarre.
 
-`/tech redis-cache` — cherche le dossier `NNN-t-redis-cache` par slug et charge son `plan.md`.
+`/forge:tech-implem redis-cache` — cherche le dossier `NNN-t-redis-cache` par slug et charge son `plan.md`.
 
-`/tech` sans argument — liste les dossiers `NNN-t-*` contenant un plan.
+`/forge:tech-implem` sans argument — liste les dossiers `NNN-t-*` contenant un plan.

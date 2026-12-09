@@ -74,4 +74,4 @@ L'en-tête ci-dessus RESTE dans le fichier commité. Retirer ce bloc et tous les
 
 > _Skill : ne garder que si l'estimation a été produite sur brief ou pitch seul. Indique quand et comment l'affiner._
 
-- Estimation produite sur **<brief / pitch>** seul → relancer `/estimate` après `/feature-plan` pour l'affiner avant engagement ferme.
+- Estimation produite sur **<brief / pitch>** seul → relancer `/forge:estimate` après `/forge:feature-plan` pour l'affiner avant engagement ferme.

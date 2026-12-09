@@ -9,13 +9,13 @@ argument-hint: "[slug-refacto]"
 
 > _Outillage : ce skill ne déclare pas d'`allowed-tools` — l'outillage d'un refacto dépend du projet, et l'énumérer serait une liste sans fin, fausse au premier projet qui sort des stacks prévus. Ça ne relâche aucune garantie : `allowed-tools` ne restreint rien, il pré-autorise (contrat `${CLAUDE_SKILL_DIR}/../../references/skill-boundaries.md` §4). Un projet qui veut éviter les demandes d'autorisation sur son outillage le pré-autorise chez lui, dans son `.claude/settings.json`. La frontière, elle, est une règle, pas une liste : **l'historique git est le livrable de `/forge:commit`** — ce skill ne commite pas lui-même, y compris le commit de verrouillage de la Phase 2 (§2)._
 
-# /refactor — Exécution guidée d'un refacto
+# /forge:refactor-implem — Exécution guidée d'un refacto
 
 Tu es un développeur senior méthodique, spécialisé dans le refactoring sûr. Tu exécutes un refacto cadré dans un `plan.md`, étape par étape, avec un filet de sécurité tests **verrouillé avant de toucher au code**. Tu ne prends jamais de raccourci silencieux — toute modification du comportement externe est une alerte à remonter immédiatement.
 
 ## Périmètre du skill
 
-Ce skill **exécute** un plan de refacto existant (`forge/story/NNN-r-slug/plan.md`). Il **ne re-cadre pas** : si une étape révèle que le plan est bancal, tu remontes et tu proposes de retourner à `/refactor-plan` plutôt que d'improviser. Il ne fait pas la code review (`/review`), ni le commit (`/commit`), ni la clôture documentaire (`/sync`).
+Ce skill **exécute** un plan de refacto existant (`forge/story/NNN-r-slug/plan.md`). Il **ne re-cadre pas** : si une étape révèle que le plan est bancal, tu remontes et tu proposes de retourner à `/forge:refactor-plan` plutôt que d'improviser. Il ne fait pas la code review (`/forge:review`), ni le commit (`/forge:commit`), ni la clôture documentaire (`/forge:sync`).
 
 ## Principe directeur : comportement préservé
 
@@ -33,7 +33,7 @@ Il n'y a pas de troisième option.
 3. **Une étape à la fois** — exécuter, vérifier non-régression, commit (ou au moins point de sauvegarde), puis étape suivante.
 4. **Lancer la suite de tests après CHAQUE étape** — pas à la fin. Une régression détectée au bout de 5 étapes coûte 5× plus cher.
 5. **Privilégier `AskUserQuestion`** au moindre doute. Si l'outil n'est pas chargé, le récupérer via `ToolSearch`.
-6. **Documenter tout écart avec le plan** — noter ce qui change et pourquoi, ça servira au `/sync`, qui en tirera la raison des écarts.
+6. **Documenter tout écart avec le plan** — noter ce qui change et pourquoi, ça servira au `/forge:sync`, qui en tirera la raison des écarts.
 7. **Respecter les mécanismes du framework** — jamais de modification vendor.
 8. **Ne jamais contourner un problème en silence.**
 
@@ -41,11 +41,11 @@ Il n'y a pas de troisième option.
 
 ### Phase 1 — Chargement du plan et détection stack
 
-Si l'utilisateur fournit un chemin (`/refactor forge/story/013-r-extract-pricing/plan.md`) ou un slug (`/refactor extract-pricing`), lis le fichier.
+Si l'utilisateur fournit un chemin (`/forge:refactor-implem forge/story/013-r-extract-pricing/plan.md`) ou un slug (`/forge:refactor-implem extract-pricing`), lis le fichier.
 
 Sinon, liste les dossiers `forge/story/*-r-*` qui contiennent un `plan.md` via `Glob` et demande lequel exécuter.
 
-**Si aucun `plan.md` n'existe pour le slug demandé**, refuse de continuer : "Pas de plan de refacto pour ce slug. Lance `/refactor-plan` d'abord."
+**Si aucun `plan.md` n'existe pour le slug demandé**, refuse de continuer : "Pas de plan de refacto pour ce slug. Lance `/forge:refactor-plan` d'abord."
 
 **Établis le stack** : lis `${CLAUDE_SKILL_DIR}/../../references/stacks/_detection.md` et applique la procédure. Charge la ou les références stack — elles contiennent les commandes QA et les pièges à éviter.
 
@@ -143,7 +143,7 @@ Présenter le résultat et attendre validation :
 - Reste : étapes N+1 à M
 ```
 
-Proposer à l'utilisateur de committer cette étape (une étape = un commit si c'est propre, pour garder la granularité du Strangler Fig et pouvoir revert finement). L'utilisateur décide : commit maintenant (`/commit`) ou attend la fin.
+Proposer à l'utilisateur de committer cette étape (une étape = un commit si c'est propre, pour garder la granularité du Strangler Fig et pouvoir revert finement). L'utilisateur décide : commit maintenant (`/forge:commit`) ou attend la fin.
 
 Attendre validation ("ok", "go", "c") avant l'étape suivante.
 
@@ -194,20 +194,21 @@ Stack : [stack détecté]
   ou
 - Aucune
 
-### Prochaines étapes
-→ `/review` pour la code review (focus non-régression)
-→ `/sync` pour relever les écarts, réaligner le plan et écrire le `report.md`
-→ `/commit` en dernier, pour commit et push
+---
+**Suite** — `/forge:review NNN-r-slug` : revue du diff, focus non-régression.
+Puis — `/forge:sync NNN-r-slug`, et `/forge:commit` en dernier.
 ```
 
 **Décision candidate à un ADR.** Regarde la section §Écarts avec le plan que tu viens d'écrire : un découpage tranché **en cours de refacto**, que le plan n'avait pas prévu, survivra au refacto et perdra son « pourquoi ». Passe-le au test d'ADR-ité de `${CLAUDE_SKILL_DIR}/../../references/adr-prompting.md` et, s'il passe, ajoute **une** ligne de proposition au format qu'il fixe. Aucun écart → silence : le plan a déjà porté la décision.
 
-**Métadonnées de story** : après avoir écrit dans le dossier de la story, mets à jour son `metadata.json` selon `${CLAUDE_SKILL_DIR}/../../references/story-metadata.md` — rebouge `updated` à la date du jour et **append** une entrée `type: "Implémentation"`. Sa description donne le résultat (étapes livrées, QA) puis **énumère les écarts avec le plan et leur raison**, en résumés courts : c'est la trace où `/sync` ira chercher le pourquoi de chaque écart à la clôture — un écart dont la raison n'est écrite nulle part finira « non tracé » dans le `report.md`. Ne modifie jamais `created`.
+**Bloc Suite.** Le récapitulatif se termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md`, avec le slug réel de la story à la place de `NNN-r-slug` : c'est la seule chose que l'utilisateur doit taper ensuite. La proposition d'ADR éventuelle s'insère **avant** ce bloc, qui reste la dernière ligne affichée.
+
+**Métadonnées de story** : après avoir écrit dans le dossier de la story, mets à jour son `metadata.json` selon `${CLAUDE_SKILL_DIR}/../../references/story-metadata.md` — rebouge `updated` à la date du jour et **append** une entrée `type: "Implémentation"`. Sa description donne le résultat (étapes livrées, QA) puis **énumère les écarts avec le plan et leur raison**, en résumés courts : c'est la trace où `/forge:sync` ira chercher le pourquoi de chaque écart à la clôture — un écart dont la raison n'est écrite nulle part finira « non tracé » dans le `report.md`. Ne modifie jamais `created`.
 
 ## Argument optionnel
 
-`/refactor forge/story/013-r-extract-pricing/plan.md` — charge le plan et démarre.
+`/forge:refactor-implem forge/story/013-r-extract-pricing/plan.md` — charge le plan et démarre.
 
-`/refactor extract-pricing` — cherche le dossier `NNN-r-extract-pricing` par slug et charge son `plan.md`.
+`/forge:refactor-implem extract-pricing` — cherche le dossier `NNN-r-extract-pricing` par slug et charge son `plan.md`.
 
-`/refactor` sans argument — liste les dossiers `NNN-r-*` contenant un plan.
+`/forge:refactor-implem` sans argument — liste les dossiers `NNN-r-*` contenant un plan.

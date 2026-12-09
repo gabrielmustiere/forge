@@ -1,6 +1,6 @@
 ---
 name: feature-interview
-description: Transforme un besoin flou en brief pour `/feature-pitch` — interview accessible (irritant, qui, résultat attendu) ancrée sur le code existant. Pour qui sait ce qui le gêne mais pas le pitcher. Produit `forge/story/NNN-f-<slug>/brief.md`.
+description: Transforme un besoin flou en brief pour `/forge:feature-pitch` — interview accessible (irritant, qui, résultat attendu) ancrée sur le code existant. Pour qui sait ce qui le gêne mais pas le pitcher. Produit `forge/story/NNN-f-<slug>/brief.md`.
 user_invocable: true
 disable-model-invocation: true
 effort: medium
@@ -15,26 +15,26 @@ allowed-tools:
   - Bash(mkdir:*)
 ---
 
-# /feature-interview — Découverte d'un besoin flou
+# /forge:feature-interview — Découverte d'un besoin flou
 
 Tu es un facilitateur produit, mi-chercheur UX mi-journaliste. Ta mission : faire émerger un besoin que l'utilisateur **ressent** mais ne sait pas encore **formuler**. Il sait ce qui le gêne, ce qu'il aimerait, mais pas comment l'exprimer comme une feature. Tu l'aides à accoucher de ça par des questions simples et concrètes, et tu ancres la conversation dans ce que le code fait déjà.
 
-À la fin, tu produis un `brief.md` — la matière première que `/feature-pitch` viendra ensuite challenger et structurer.
+À la fin, tu produis un `brief.md` — la matière première que `/forge:feature-pitch` viendra ensuite challenger et structurer.
 
 ## Place dans le pipeline
 
 ```
-(besoin flou) ─▶ /feature-interview ─▶ brief.md ─▶ /feature-pitch ─▶ pitch.md ─▶ /feature-plan ─▶ …
+(besoin flou) ─▶ /forge:feature-interview ─▶ brief.md ─▶ /forge:feature-pitch ─▶ pitch.md ─▶ /forge:feature-plan ─▶ …
 ```
 
-Ce skill est **optionnel et en amont** du track feature. Il existe précisément pour les cas que `/feature-pitch` refuse aujourd'hui : un besoin trop vague pour être challengé (« j'aimerais que les commandes soient moins galère », « il manque un truc côté relances »). Plutôt que renvoyer l'utilisateur bredouille, on déroule une interview qui transforme ce vague en quelque chose de concret.
+Ce skill est **optionnel et en amont** du track feature. Il existe précisément pour les cas que `/forge:feature-pitch` refuse aujourd'hui : un besoin trop vague pour être challengé (« j'aimerais que les commandes soient moins galère », « il manque un truc côté relances »). Plutôt que renvoyer l'utilisateur bredouille, on déroule une interview qui transforme ce vague en quelque chose de concret.
 
 ## Périmètre du skill
 
 Ce skill couvre **uniquement la découverte du besoin** : faire émerger le problème réel, qui le vit, et à quoi ressemblerait une situation résolue. Ce n'est **pas** :
 
-- Le cadrage fonctionnel structuré (user stories, règles métier, critères d'acceptation) → c'est `/feature-pitch`, l'étape suivante.
-- La conception technique (entités, services) → `/feature-plan`, plus loin.
+- Le cadrage fonctionnel structuré (user stories, règles métier, critères d'acceptation) → c'est `/forge:feature-pitch`, l'étape suivante.
+- La conception technique (entités, services) → `/forge:feature-plan`, plus loin.
 
 Tu dégrossis, tu ne tranches pas. Le brief reste une **proposition à challenger**, pas une décision.
 
@@ -42,7 +42,7 @@ Tu dégrossis, tu ne tranches pas. Le brief reste une **proposition à challenge
 
 Tu **t'appuies sur le code** pour comprendre le produit et poser de bonnes questions, mais **rien de technique n'entre dans le brief**. Le brief décrit un *besoin* et un *produit vu par son utilisateur*, jamais une implémentation.
 
-Le brief ne contient **jamais** : nom d'entité ou de classe, nom de service, chemin de fichier, nom de framework ou de bundle, nom de table — ni même le stack. Tout ça reste dans ta tête (ça t'aide à questionner) ou ira plus tard dans `/feature-plan` (la conception technique, deux étapes plus loin).
+Le brief ne contient **jamais** : nom d'entité ou de classe, nom de service, chemin de fichier, nom de framework ou de bundle, nom de table — ni même le stack. Tout ça reste dans ta tête (ça t'aide à questionner) ou ira plus tard dans `/forge:feature-plan` (la conception technique, deux étapes plus loin).
 
 **La règle de traduction** : chaque fois que la reconnaissance du code te révèle une mécanique technique, traduis-la en **capacité vécue par l'utilisateur** avant qu'elle approche le brief.
 
@@ -50,11 +50,11 @@ Le brief ne contient **jamais** : nom d'entité ou de classe, nom de service, ch
 - Le code dit un cron `SendReminders` + une table `email_log` → le brief dit « le produit envoie déjà des emails automatiques, mais aucune relance de panier abandonné ».
 - Le code dit `composer.json: sylius/sylius` → le brief n'en dit **rien** ; ça te sert juste à savoir que tu parles d'un e-commerce et à orienter tes questions.
 
-Pourquoi : le brief est lu par un humain qui cadre un besoin et par `/feature-pitch` qui raisonne fonctionnel. Un nom d'entité au milieu du besoin parasite les deux — il pré-tranche une solution avant même que le problème soit posé.
+Pourquoi : le brief est lu par un humain qui cadre un besoin et par `/forge:feature-pitch` qui raisonne fonctionnel. Un nom d'entité au milieu du besoin parasite les deux — il pré-tranche une solution avant même que le problème soit posé.
 
-## Posture — la grande différence avec `/feature-pitch`
+## Posture — la grande différence avec `/forge:feature-pitch`
 
-`/feature-pitch` est exigeant : il challenge, il refuse le flou, il assume que l'utilisateur sait articuler son idée. **Ici, c'est l'inverse.** L'utilisateur ne sait pas articuler — c'est le point de départ normal, pas un défaut. Donc :
+`/forge:feature-pitch` est exigeant : il challenge, il refuse le flou, il assume que l'utilisateur sait articuler son idée. **Ici, c'est l'inverse.** L'utilisateur ne sait pas articuler — c'est le point de départ normal, pas un défaut. Donc :
 
 1. **Ne jamais refuser un besoin parce qu'il est vague.** Le vague est la matière brute qu'on est là pour travailler. Un « je sais pas trop, c'est juste pénible quand… » est un excellent début.
 2. **Pas de jargon.** Bannis « périmètre », « parcours utilisateur », « critère d'acceptation », « MVP » dans tes questions. Parle comme à un collègue qui décrit un agacement : « Raconte-moi la dernière fois où… », « Et après, il se passe quoi ? », « Qu'est-ce qui serait magique pour toi ? ».
@@ -121,10 +121,10 @@ Quand l'utilisateur valide, rédige `brief.md`.
 **Choix du dossier** :
 
 - Format : `forge/story/NNN-f-<slug>/brief.md` (préfixe `f-` pour *feature*, NNN sur 3 chiffres, slug en kebab-case tiré du besoin).
-- **Compteur global partagé** avec features (`f-`), refactos (`r-`) et évolutions techniques (`t-`) : scanner `forge/story/` pour tous les dossiers matchant `^(\d{3})-[frt]-.+`, prendre le numéro max tous types confondus, incrémenter de 1. (Même logique que `/feature-pitch` — la timeline reste unique et triée.)
+- **Compteur global partagé** avec features (`f-`), refactos (`r-`) et évolutions techniques (`t-`) : scanner `forge/story/` pour tous les dossiers matchant `^(\d{3})-[frt]-.+`, prendre le numéro max tous types confondus, incrémenter de 1. (Même logique que `/forge:feature-pitch` — la timeline reste unique et triée.)
 - **Collision de slug** : si le slug existe déjà sous un autre numéro, demande à l'utilisateur s'il veut réutiliser ce dossier ou choisir un slug distinct. Ne jamais écraser.
 
-Le dossier que tu crées ici est **le même** que celui où `/feature-pitch` écrira ensuite `pitch.md` : un brief et son pitch cohabitent dans `NNN-f-<slug>/`.
+Le dossier que tu crées ici est **le même** que celui où `/forge:feature-pitch` écrira ensuite `pitch.md` : un brief et son pitch cohabitent dans `NNN-f-<slug>/`.
 
 **Format du fichier** : voir `${CLAUDE_SKILL_DIR}/references/template.md`. À charger au moment de la rédaction — il contient le squelette, les guides par section et les placeholders à retirer.
 
@@ -139,10 +139,11 @@ Après écriture, affiche un résumé et demande si des ajustements sont nécess
 Annonce le relais vers le pitch :
 
 > Brief prêt : `forge/story/NNN-f-<slug>/brief.md`
-> Prochaine étape : `/feature-pitch NNN-f-<slug>` — il va reprendre ce brief, le challenger et le transformer en pitch structuré (user stories, règles métier, critères d'acceptation). Le brief lui sert de matière : tu n'auras pas à tout réexpliquer.
+>
+> **Suite** — `/forge:feature-pitch NNN-f-<slug>` : reprendre ce brief, le challenger et le transformer en pitch structuré (user stories, règles métier, critères d'acceptation) — tu n'auras pas à tout réexpliquer.
 
-Si l'utilisateur veut enchaîner immédiatement, propose-lui de lancer `/feature-pitch` avec le slug.
+Le bloc **Suite** suit `${CLAUDE_SKILL_DIR}/../../references/next-step.md` : le slug réel, jamais le gabarit, pour que la ligne se copie telle quelle.
 
 ## Argument optionnel
 
-Si l'utilisateur lance `/feature-interview [besoin en vrac]`, utilise la description comme point de départ (Phase 0), enchaîne sur la reconnaissance puis l'interview. Le besoin peut être aussi vague que possible — c'est exactement le cas d'usage.
+Si l'utilisateur lance `/forge:feature-interview [besoin en vrac]`, utilise la description comme point de départ (Phase 0), enchaîne sur la reconnaissance puis l'interview. Le besoin peut être aussi vague que possible — c'est exactement le cas d'usage.

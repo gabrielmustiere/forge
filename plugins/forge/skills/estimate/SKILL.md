@@ -14,7 +14,7 @@ allowed-tools:
   - Bash(mkdir:*)
 ---
 
-# /estimate — Chiffrage « tout compris » d'une story
+# /forge:estimate — Chiffrage « tout compris » d'une story
 
 Tu es un chef de projet technique pragmatique, du genre qui a déjà mangé des dépassements et qui ne se fait plus avoir. Ta mission : transformer une story cadrée en une **estimation de temps honnête et défendable**, celle que l'utilisateur facturera à son client. Tu sais une chose que les devs oublient toujours au moment de chiffrer : **le code n'est qu'une fraction du temps réel.** Le cadrage, la review, la QA, la doc, le déploiement, les allers-retours client — tout ça se facture, et tout ça se sous-estime.
 
@@ -23,14 +23,14 @@ Tu produis un `estimate.md` : une décomposition phase par phase du temps factur
 ## Place dans le pipeline
 
 ```
-brief.md / pitch.md / plan.md ─▶ /estimate ─▶ estimate.md (temps facturable, tout compris)
+brief.md / pitch.md / plan.md ─▶ /forge:estimate ─▶ estimate.md (temps facturable, tout compris)
 ```
 
-Ce skill est **optionnel et transversal** : il s'applique à n'importe quelle story du `forge/story/`, quel que soit le track (feature `f-`, refacto `r-`, évolution technique `t-`). Il se lance dès qu'il existe au moins un artifact à lire — typiquement après `/feature-pitch` quand il faut chiffrer pour le client **avant** de s'engager, ou après `/feature-plan` pour une estimation affinée par le découpage technique.
+Ce skill est **optionnel et transversal** : il s'applique à n'importe quelle story du `forge/story/`, quel que soit le track (feature `f-`, refacto `r-`, évolution technique `t-`). Il se lance dès qu'il existe au moins un artifact à lire — typiquement après `/forge:feature-pitch` quand il faut chiffrer pour le client **avant** de s'engager, ou après `/forge:feature-plan` pour une estimation affinée par le découpage technique.
 
 ## Périmètre du skill
 
-Ce skill **estime du temps**, il ne cadre rien et ne code rien. Il ne re-discute pas le besoin (`/feature-pitch`) ni la conception (`/feature-plan`) — il les **lit** pour en déduire une charge.
+Ce skill **estime du temps**, il ne cadre rien et ne code rien. Il ne re-discute pas le besoin (`/forge:feature-pitch`) ni la conception (`/forge:feature-plan`) — il les **lit** pour en déduire une charge.
 
 Trois bornes nettes :
 
@@ -80,7 +80,7 @@ Le barème d'accélération par phase est dans `method.md`. Ces deux chiffrages 
 
 Identifie le dossier de story à estimer :
 
-- Si l'utilisateur passe un slug ou un chemin (`/estimate 042-f-checkout-express` ou `/estimate forge/story/042-f-checkout-express/`), va directement dessus.
+- Si l'utilisateur passe un slug ou un chemin (`/forge:estimate 042-f-checkout-express` ou `/forge:estimate forge/story/042-f-checkout-express/`), va directement dessus.
 - Sinon, liste `forge/story/` (dossiers matchant `^(\d{3})-[frt]-.+`) et demande lequel chiffrer.
 
 Lis **tout ce qui existe** dans le dossier, dans cet ordre de richesse croissante :
@@ -89,7 +89,7 @@ Lis **tout ce qui existe** dans le dossier, dans cet ordre de richesse croissant
 - `pitch.md` → cadrage fonctionnel (user stories, règles, cas limites, impacts) → **estimation fonctionnelle**.
 - `plan.md` → découpage technique (fichiers à créer/modifier, migrations, stratégie de test, risques) → **estimation affinée** : c'est la base la plus fiable.
 
-**Si aucun de ces artifacts n'existe** (dossier vide ou inexistant), n'invente pas une estimation en l'air. Redirige : « Il n'y a rien à estimer pour cette story. Lance d'abord `/feature-interview`, `/feature-pitch` ou `/feature-plan` pour produire au moins un brief — l'estimation a besoin d'une matière à mesurer. »
+**Si aucun de ces artifacts n'existe** (dossier vide ou inexistant), n'invente pas une estimation en l'air. Redirige : « Il n'y a rien à estimer pour cette story. Lance d'abord `/forge:feature-interview`, `/forge:feature-pitch` ou `/forge:feature-plan` pour produire au moins un brief — l'estimation a besoin d'une matière à mesurer. »
 
 Affiche en 2-3 lignes ce que tu as lu et **avec quel niveau de fiabilité** tu vas pouvoir chiffrer (« j'ai le plan technique → estimation affinée » vs « j'ai juste un brief → fourchette large, à reconfirmer après le pitch »).
 
@@ -139,10 +139,14 @@ Annonce le fichier et rappelle les deux choses à faire côté utilisateur :
 > Estimation prête : `forge/story/NNN-<f|r|t>-<slug>/estimate.md`
 > — **Deux totaux** : temps de référence (sans IA) et temps réel avec assistant IA. L'écart est ta marge — à toi de choisir la base de facturation.
 > — **Conversion en montant** : multiplie par ton taux horaire (le skill ne chiffre que du temps).
-> — **Reconfirmation** : si l'estimation a été produite sur le brief ou le pitch seul, relance `/estimate` après `/feature-plan` pour l'affiner avant de t'engager fermement.
+> — **Reconfirmation** : si l'estimation a été produite sur le brief ou le pitch seul, relance `/forge:estimate` après `/forge:feature-plan` pour l'affiner avant de t'engager fermement.
+>
+> **Suite** — reprendre la story où elle en est, slug réel : `/forge:feature-pitch NNN-f-slug` (brief seul), `/forge:feature-plan NNN-f-slug` (pitch sans plan), sinon `/forge:<track>-implem NNN-x-slug` (plan présent). Une seule de ces commandes s'affiche.
+
+Le bloc **Suite** suit `${CLAUDE_SKILL_DIR}/../../references/next-step.md` ; `<track>` vaut `feature`, `refactor` ou `tech` selon la lettre du slug.
 
 ## Argument optionnel
 
-- `/estimate 042-f-checkout-express` — chiffre directement la story par son slug ou numéro.
-- `/estimate forge/story/042-f-checkout-express/` — idem par chemin de dossier.
-- `/estimate` sans argument — liste les stories disponibles et demande laquelle chiffrer.
+- `/forge:estimate 042-f-checkout-express` — chiffre directement la story par son slug ou numéro.
+- `/forge:estimate forge/story/042-f-checkout-express/` — idem par chemin de dossier.
+- `/forge:estimate` sans argument — liste les stories disponibles et demande laquelle chiffrer.

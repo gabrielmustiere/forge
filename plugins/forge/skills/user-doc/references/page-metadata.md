@@ -1,6 +1,6 @@
 # Métadonnées de la documentation fonctionnelle
 
-Ce que `/user-doc` écrit **en plus** du standard dans `documentation/` : les champs de traçabilité
+Ce que `/forge:user-doc` écrit **en plus** du standard dans `documentation/` : les champs de traçabilité
 vers le pipeline forge, les identifiants de cas, le manifeste de captures par défaut, et la manière
 dont ils permettent de retracer l'histoire de la documentation dans GitHub.
 
@@ -20,7 +20,7 @@ référence ne le redit pas. Le pendant, côté story, est
 
 ## Champs de traçabilité
 
-Trois champs facultatifs du standard, que `/user-doc` remplit quand il écrit à partir d'une story :
+Trois champs facultatifs du standard, que `/forge:user-doc` remplit quand il écrit à partir d'une story :
 
 ```yaml
 features: [import-clients-csv]
@@ -54,7 +54,7 @@ et l'auteur, le `delivery` du `metadata.json` de la story pour la version.
 ## Manifeste de captures par défaut
 
 Le standard laisse au projet le moyen de produire ses captures (`documentation/_conventions.md`).
-**Quand le projet n'en déclare aucun**, `/user-doc` tient un manifeste `captures.yml` dans le
+**Quand le projet n'en déclare aucun**, `/forge:user-doc` tient un manifeste `captures.yml` dans le
 dossier `img/` où il range les images. Il décrit **comment reproduire** chaque capture, pour qu'un
 rafraîchissement donne la même image, avec le même cadrage et les mêmes données, sur l'interface à
 jour.
@@ -98,7 +98,7 @@ captures:
 | `status` | `ok` · `à-faire` (pas encore prise, ou à reprendre). |
 | `captured` | Date de la dernière prise de vue, `null` si à faire. |
 
-Quand le projet déclare son propre moyen (des specs Playwright, par exemple), `/user-doc` l'utilise
+Quand le projet déclare son propre moyen (des specs Playwright, par exemple), `/forge:user-doc` l'utilise
 et **n'écrit pas** de manifeste : il ajoute ou modifie la description de la capture dans ce moyen,
 selon les conventions du projet, puis lance la commande de régénération qu'elles indiquent.
 
@@ -122,7 +122,7 @@ chaque capture prise, reprise ou ajoutée.
 
 Trois mécanismes se complètent, sans qu'aucun SHA ne soit recopié dans un fichier.
 
-**1. La page et le code partent dans le même commit.** En mode story, `/user-doc` passe avant
+**1. La page et le code partent dans le même commit.** En mode story, `/forge:user-doc` passe avant
 `/forge:commit` : le commit de livraison embarque le code, les documents réalignés **et** les
 pages. Donc :
 

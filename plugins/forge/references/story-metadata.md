@@ -1,8 +1,8 @@
 # Métadonnées de story (`metadata.json`)
 
 Référence partagée par tous les skills qui écrivent dans un dossier de story
-(`/feature-pitch`, `/feature-plan`, `/refactor-plan`, `/tech-plan`, les trois `*-implem`,
-`/sync`, `/user-doc`, `/adr`, `/estimate`, `/review`, `/commit`, `/release`). Elle décrit le
+(`/forge:feature-pitch`, `/forge:feature-plan`, `/forge:refactor-plan`, `/forge:tech-plan`, les trois `*-implem`,
+`/forge:sync`, `/forge:user-doc`, `/forge:adr`, `/forge:estimate`, `/forge:review`, `/forge:commit`, `/forge:release`). Elle décrit le
 **contrat unique** du fichier de métadonnées d'une story : son schéma, ses formats, et la
 **procédure d'écriture/mise à jour** à appliquer.
 
@@ -11,7 +11,7 @@ riches (vrai titre, âge, dernière activité, tags, badge de livraison), sans j
 **La source de vérité est ce fichier, produit par les skills.** L'app ne fait que lire.
 
 Il sert aussi de **preuve d'avancement** : c'est de lui (champ `backlog` + `delivery`) que
-`/sync` et `/product-backlog` dérivent l'état coché des lignes de `forge/product-backlog.md`.
+`/forge:sync` et `/forge:product-backlog` dérivent l'état coché des lignes de `forge/product-backlog.md`.
 Un état d'avancement ne s'y saisit donc jamais à la main — il se dérive d'ici.
 
 ## Emplacement et nom
@@ -72,7 +72,7 @@ pas ce qu'une entrée précédente dit déjà : si l'implem a énuméré ses éc
 combien elle en a réalignés, pas lesquels. **Deux passes dérogent**, parce qu'elles transmettent un
 *pourquoi* à l'aval et qu'aucun document ne le porte à leur place :
 
-- **`Implémentation`** énumère les écarts avec le plan et leur raison, en résumés courts — `/sync`
+- **`Implémentation`** énumère les écarts avec le plan et leur raison, en résumés courts — `/forge:sync`
   y cherche la raison de chaque écart.
 - **`Review`** (entrée de fin de passe) énumère les findings corrigés, tag compris — c'est la seule
   trace de la revue quand `review.md` n'est pas conservé.
@@ -81,8 +81,8 @@ Même dans ces deux cas : une énumération de résumés, pas d'explication.
 
 ### Livraison dans le commit qui livre
 
-`delivery` est écrit **dans le commit de livraison lui-même**, pas après : `/commit` l'ajoute au
-`metadata.json` juste avant `git commit`, et `/release` complète `release` dans le commit qu'il
+`delivery` est écrit **dans le commit de livraison lui-même**, pas après : `/forge:commit` l'ajoute au
+`metadata.json` juste avant `git commit`, et `/forge:release` complète `release` dans le commit qu'il
 tague. Aucune livraison ne coûte donc un commit de plus.
 
 Ce choix a une conséquence : le fichier ne peut pas contenir le SHA du commit qui le livre. Un
@@ -98,7 +98,7 @@ git log --follow --format=%h -G'"delivery"' -- forge/story/<NNN>-<f|r|t>-<slug>/
 combiné à `--follow`, il ne renvoie rien. `tail -1` prend le plus ancien commit.
 
 **Exception** : quand `delivery.commit` est présent, il fait foi et la commande ne sert pas. C'est
-le cas des fichiers v1/v2, et de ceux que `/backfill-metadata` reconstruit : il connaît le SHA d'un
+le cas des fichiers v1/v2, et de ceux que `/forge:backfill-metadata` reconstruit : il connaît le SHA d'un
 commit **passé**, qu'il peut écrire sans contradiction — et sans lui, la commande désignerait le
 commit du backfill.
 
@@ -117,22 +117,22 @@ présent avec une `date`, un `commit` ou une `release` non nuls.
 rattachement backlog. Aucune migration de masse n'est requise ; un fichier passe en
 `version: 3` naturellement, à la première passe d'un skill qui le réécrit.
 
-Côté lecteurs (Forge Board, `/status`, réconciliation de `/product-backlog`) : traiter un
+Côté lecteurs (Forge Board, `/forge:status`, réconciliation de `/forge:product-backlog`) : traiter un
 `backlog` absent comme « non rattachée », jamais comme une erreur.
 
 ### Rattachement au backlog
 
 Ce champ est le **lien exact** entre une ligne de `forge/product-backlog.md` et la story qui
-la réalise. Il existe parce que le slug d'une ligne de backlog est *pressenti* : `/feature-pitch`
+la réalise. Il existe parce que le slug d'une ligne de backlog est *pressenti* : `/forge:feature-pitch`
 a le droit de l'affiner au cadrage, et un rapprochement par comparaison de chaînes serait donc
 faux un jour sur N. Le lien est porté **par la story**, pas par le backlog — de cette façon
 aucun skill de cadrage n'a besoin d'écrire dans `product-backlog.md`, qui reste la propriété
-de `/product-backlog` (+ `/sync`, voir `skill-boundaries.md` §3).
+de `/forge:product-backlog` (+ `/forge:sync`, voir `skill-boundaries.md` §3).
 
 Règles :
 
-- **Qui l'écrit** : `/feature-pitch`, à la création, **quand et seulement quand** il a retrouvé
-  la ligne de backlog correspondante. `/backfill-metadata` peut le reconstruire rétroactivement.
+- **Qui l'écrit** : `/forge:feature-pitch`, à la création, **quand et seulement quand** il a retrouvé
+  la ligne de backlog correspondante. `/forge:backfill-metadata` peut le reconstruire rétroactivement.
 - **Quelle valeur** : le slug **de la ligne de backlog** (`import-clients-csv`), pas le nom du
   dossier de story (`042-f-import-clients-csv`), pas le slug affiné de la story s'il a divergé.
 - **Absent par défaut** : pas de ligne retrouvée, pas de `forge/product-backlog.md` dans le
@@ -169,7 +169,7 @@ Règles :
 
 **Release en différé** : une story peut être livrée sans être publiée tout de suite. Un `delivery`
 avec `release: null` est un état **valide** (la carte affiche « livré » sans numéro de version) ;
-la prochaine `/release` le complète.
+la prochaine `/forge:release` le complète.
 
 ### Tags : proposés, validés
 
@@ -180,7 +180,7 @@ Pas de taxonomie imposée au MVP — la validation utilisateur est le seul garde
 ## Changelog : source unique
 
 La timeline vit **uniquement** dans `metadata.json`. Les anciennes tables de changelog en pied
-de `pitch.md` / `plan.md` sont **abandonnées** : ne les produis plus, n'y append plus. `/sync`
+de `pitch.md` / `plan.md` sont **abandonnées** : ne les produis plus, n'y append plus. `/forge:sync`
 qui documentait une divergence écrit désormais une entrée dans le changelog du `metadata.json`.
 
 ## Chemin d'accès (installation utilisateur)

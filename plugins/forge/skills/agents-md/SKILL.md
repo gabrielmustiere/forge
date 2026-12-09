@@ -19,7 +19,7 @@ allowed-tools:
   - Bash(git ls-files:*)
 ---
 
-# /agents-md — Génère les instructions projet pour les agents de code
+# /forge:agents-md — Génère les instructions projet pour les agents de code
 
 Tu produis les **instructions projet** à la racine du dépôt : ce que tout agent de code lit à
 chaque session pour comprendre **ce qu'est le projet, comment on y travaille, et comment se
@@ -60,19 +60,19 @@ qui nomme ses mécanismes : `.claude/rules/`, `.claude/settings.json`, skills et
 
 Ce skill écrit **deux fichiers** : `AGENTS.md` et `CLAUDE.md` à la racine. Ce n'est **pas** :
 
-- La cartographie technique exhaustive (`/stack` → `forge/stack.md`) — `AGENTS.md` en fait une
+- La cartographie technique exhaustive (`/forge:stack` → `forge/stack.md`) — `AGENTS.md` en fait une
   **synthèse courte** et renvoie vers `forge/stack.md` s'il existe.
-- La vision produit (`/vision` → `forge/vision.md`) ni le périmètre fonctionnel
-  (`/product-backlog`) — `AGENTS.md` peut en reprendre une phrase, pas les détailler.
-- Les conventions scopées à une zone du code (`/rules` → `.claude/rules/`).
-- Une décision d'architecture (`/adr`).
+- La vision produit (`/forge:vision` → `forge/vision.md`) ni le périmètre fonctionnel
+  (`/forge:product-backlog`) — `AGENTS.md` peut en reprendre une phrase, pas les détailler.
+- Les conventions scopées à une zone du code (`/forge:rules` → `.claude/rules/`).
+- Une décision d'architecture (`/forge:adr`).
 
 Si l'utilisateur dérive vers « documente toute ma stack » ou « cadre la vision », recadre vers
 le skill dédié. `AGENTS.md` est le **point d'entrée court** ; les docs vivantes portent le
 détail.
 
 **Différence avec le `/init` natif** : `/init` génère un `CLAUDE.md` centré sur le codebase.
-`/agents-md` écrit des instructions **portables** entre agents, y ajoute la couche
+`/forge:agents-md` écrit des instructions **portables** entre agents, y ajoute la couche
 comportementale Karpathy et **réutilise les artifacts forge** (`forge/stack.md`, `forge/vision.md`)
 au lieu de tout re-détecter.
 
@@ -238,9 +238,14 @@ sont nécessaires.
 > <sections>. *(si git mv)* L'historique git suit `AGENTS.md`.
 > *(Mise à jour)* Sections actualisées : <liste>. Le reste a été préservé.
 > Pour vérifier ce que Claude Code charge dans une session : `/memory`.
+>
+> **Suite** — `/forge:commit` : versionner les instructions projet avant tout le reste — chaque skill suivant les lit.
+> Selon le cas — `/forge:rules` si l'analyse a repéré des conventions propres à une zone du code ; `/forge:vision` si `forge/vision.md` manque.
+
+Le bloc **Suite** suit `${CLAUDE_SKILL_DIR}/../../references/next-step.md` : n'y garde que les alternatives dont la condition est vraie pour ce projet.
 
 ## Argument optionnel
 
-`/agents-md [section ou intention]` — si l'argument cible une section (« commandes »,
+`/forge:agents-md [section ou intention]` — si l'argument cible une section (« commandes »,
 « architecture », « conventions »), oriente la détection et la mise à jour vers elle. Applique
 toujours la Phase 0 (lecture de l'existant + choix du mode) avant d'enchaîner.

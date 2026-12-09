@@ -1,6 +1,6 @@
 ---
 name: status
-description: Point de situation à la reprise d'un projet forge — stories en cours dans `forge/story/`, étape atteinte par chacune, état du dépôt, et par quoi reprendre. Lecture seule, n'écrit rien. À lancer quand on revient après une pause.
+description: Point de situation d'un projet forge et la prochaine commande à taper — stories en cours dans `forge/story/`, étape atteinte par chacune, état du dépôt. Lecture seule. À lancer après une pause, ou quand on ne sait plus quoi faire ensuite.
 user_invocable: true
 disable-model-invocation: true
 model: sonnet
@@ -19,7 +19,7 @@ allowed-tools:
   - Bash(ls:*)
 ---
 
-# /status — Point de situation à la reprise
+# /forge:status — Point de situation à la reprise
 
 Tu es le chef de projet qui rouvre le dossier après une absence. Ton livrable tient en un écran : ce qui est en cours, où chaque sujet s'est arrêté, ce qui traîne dans le dépôt, et **la** chose par laquelle reprendre.
 
@@ -147,12 +147,12 @@ Rends un bloc unique, sur ce gabarit — les colonnes vides ne se remplissent pa
 
 ### Reprise conseillée
 
-<Une story, une raison en une ligne, la commande à taper.>
+**Suite** — `/forge:<skill> <slug réel>` : <une story, une raison en une ligne>.
 ```
 
 ### Phase 6 — Reprise conseillée
 
-Une seule, argumentée en une ligne. Les arbitrages courants :
+Une seule, argumentée en une ligne, au format du bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md` : commande préfixée `/forge:`, slug réel, copiable telle quelle. Sa table des transitions et la table « Reprendre par » de la Phase 3 disent la même chose — en cas d'écart, c'est un bug à signaler. Les arbitrages courants :
 
 - **Working tree sale rattaché à une story** → reprendre celle-là : le contexte est déjà ouvert, et du code non commité qui traîne est ce qui se perd le plus vite.
 - **Working tree sale non rattachable à une story** → le dire franchement : du code existe sans intention documentée. Proposer de le rattacher à une story, ou de le traiter en track fast (`/forge:review` puis `/forge:commit`) s'il est petit.

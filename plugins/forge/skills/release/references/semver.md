@@ -12,7 +12,7 @@ Format strict : `MAJOR.MINOR.PATCH[-prerelease][+build]`. Pas de `v1.2`, pas de 
 
 ## Pré-release
 
-Suffixe `-alpha.N`, `-beta.N`, `-rc.N` (ex: `v1.5.0-rc.1`). Utiliser `--pre <suffix>` pour les générer (ex: `/release minor --pre rc.1`).
+Suffixe `-alpha.N`, `-beta.N`, `-rc.N` (ex: `v1.5.0-rc.1`). Utiliser `--pre <suffix>` pour les générer (ex: `/forge:release minor --pre rc.1`).
 
 ## Avant 1.0.0
 

@@ -119,7 +119,7 @@ _(dérivé — recalculé à chaque passe, ne pas maintenir à la main)_
 - **P1** : entièrement supporté en MVP — **livré**.
 - **P2** : partiellement supporté en MVP (étapes C2.5 et C3.2 reportées en V2) — en cours.
 
-## Notes pour `/feature-pitch`
+## Notes pour `/forge:feature-pitch`
 
 Pointeurs bruts pour aider le cadrage détaillé : sensibilités identifiées, idées d'écrans esquissées, dépendances externes pressenties. **Ne pas concevoir ici** — juste lister.
 ```
@@ -144,7 +144,7 @@ Le format liste est imposé par une contrainte technique : une case à cocher Ma
 
 ## États : catalogue fermé
 
-La ligne d'état reprend **le vocabulaire de `/status`** (tableau signal → étape de son SKILL.md) — il n'y a pas deux vocabulaires d'avancement dans forge. Sept valeurs, pas une de plus :
+La ligne d'état reprend **le vocabulaire de `/forge:status`** (tableau signal → étape de son SKILL.md) — il n'y a pas deux vocabulaires d'avancement dans forge. Sept valeurs, pas une de plus :
 
 | Ligne d'état écrite | Preuve qui la déclenche | Case |
 |---|---|---|

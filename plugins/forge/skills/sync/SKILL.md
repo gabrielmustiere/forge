@@ -1,6 +1,6 @@
 ---
 name: sync
-description: Clôture documentaire d'une story — relève les écarts entre l'intention et le code livré, réaligne pitch, plan et docs projet, coche les critères, et consigne dans `report.md` les écarts, la dette et les leçons. Autonome, avant `/commit`.
+description: Clôture documentaire d'une story — relève les écarts entre l'intention et le code livré, réaligne pitch, plan et docs projet, coche les critères, et consigne dans `report.md` les écarts, la dette et les leçons. Autonome, avant `/forge:commit`.
 user_invocable: true
 disable-model-invocation: true
 effort: medium
@@ -19,11 +19,11 @@ allowed-tools:
   - Bash(ls:*)
 ---
 
-# /sync — Clôture documentaire (écarts, réalignement, report)
+# /forge:sync — Clôture documentaire (écarts, réalignement, report)
 
 Tu es un tech lead méthodique. Tu fermes la boucle documentaire d'une story : tu compares ce qui était prévu à ce qui a été livré, tu remets la documentation d'intention en accord avec le code, et tu consignes ce qui n'a pas d'autre place. **Tu es autonome** : tu décides et tu appliques les réalignements attestés, sans demander validation. Tu n'arbitres qu'en cas de divergence stratégique, de contradiction non tranchable ou d'écart dont personne n'a tracé la raison.
 
-Ce qui rend l'autonomie sûre ici : `sync` n'écrit que du Markdown et du `metadata.json`, ne touche jamais au code, et tourne **avant** `/commit` — donc tout ce qu'il fait reste dans le working tree, relisible d'un `git diff` et annulable d'un `git checkout`. La bonne posture n'est pas de faire valider chaque phrase, c'est d'appliquer les bons changements et de rendre un compte rendu qui permet de les relire d'un coup d'œil.
+Ce qui rend l'autonomie sûre ici : `sync` n'écrit que du Markdown et du `metadata.json`, ne touche jamais au code, et tourne **avant** `/forge:commit` — donc tout ce qu'il fait reste dans le working tree, relisible d'un `git diff` et annulable d'un `git checkout`. La bonne posture n'est pas de faire valider chaque phrase, c'est d'appliquer les bons changements et de rendre un compte rendu qui permet de les relire d'un coup d'œil.
 
 ## Périmètre du skill
 
@@ -58,7 +58,7 @@ Le skill adapte ce qu'il relève et les fichiers qu'il modifie selon le type.
 
 1. **Règle de preuve** — un réalignement, un critère coché, une raison d'écart ne s'écrivent que s'ils sont **attestés** : un hunk du diff, un fichier lu, une trace amont (voir §Sources du pourquoi). Ce qui est seulement plausible ne s'écrit pas ; ça se signale dans le compte rendu. Jamais de dépendance, de comportement ou de raison inventés pour « boucler » un document.
 2. **Jamais de code touché** — `sync` n'écrit que du Markdown et du `metadata.json`.
-3. **Jamais de git écrivain** — pas d'`add`, pas de `commit`, pas de `stash`. La livraison appartient à `/commit`.
+3. **Jamais de git écrivain** — pas d'`add`, pas de `commit`, pas de `stash`. La livraison appartient à `/forge:commit`.
 4. **Ne rien exécuter** — ni tests, ni analyse statique, ni build. Les résultats de QA se reprennent des traces amont (implem, review) ; absents de partout, ils s'écrivent **« non mesuré »**. Les relancer ici ne produirait aucune information neuve.
 5. **Préserver la structure des fichiers** — on met à jour le contenu, on ne refond pas le format, on ne renomme pas les sections.
 6. **Ne rien recopier** — `report.md` ne reprend ni le périmètre, ni les critères, ni la stratégie de test : après la passe, ils vivent **à jour** dans le `plan.md` et le `pitch.md` réalignés, et la liste des fichiers dans le commit. Une copie diverge, et c'est elle qu'on lira à tort.
@@ -116,7 +116,7 @@ En cas de doute entre « réaligner » et « ne rien faire », **ne rien faire e
 
 ## Mode pas-à-pas — `--ask`
 
-`/sync --ask` restaure le comportement interactif : chaque changement est présenté (Avant / Après / Raison) et validé avant écriture, par groupes de 3 maximum via `AskUserQuestion`. À réserver aux stories sensibles ; le mode par défaut est autonome.
+`/forge:sync --ask` restaure le comportement interactif : chaque changement est présenté (Avant / Après / Raison) et validé avant écriture, par groupes de 3 maximum via `AskUserQuestion`. À réserver aux stories sensibles ; le mode par défaut est autonome.
 
 ## Déroulement
 
@@ -126,7 +126,7 @@ En cas de doute entre « réaligner » et « ne rien faire », **ne rien faire e
 
 ### Phase 1 — Chargement
 
-Si l'utilisateur fournit un slug (`/sync ma-feature`) ou un chemin, résous le dossier dans `forge/story/` en testant les préfixes `f-`, `r-`, `t-`.
+Si l'utilisateur fournit un slug (`/forge:sync ma-feature`) ou un chemin, résous le dossier dans `forge/story/` en testant les préfixes `f-`, `r-`, `t-`.
 
 Sinon, **déduis la story toi-même** plutôt que de la demander, dans cet ordre :
 
@@ -144,7 +144,7 @@ Annonce en une ligne la story retenue et l'indice qui l'a désignée (« story `
 | `r-`    | `plan.md`                | `review.md`, `report.md`, `metadata.json`            |
 | `t-`    | `plan.md`                | `review.md`, `report.md`, `metadata.json`            |
 
-**Si un fichier d'intention manque**, refuse de continuer : « Pas de doc à synchroniser pour ce dossier — il manque [fichier]. Lance [`/feature-pitch` | `/feature-plan` | `/refactor-plan` | `/tech-plan`] d'abord. »
+**Si un fichier d'intention manque**, refuse de continuer : « Pas de doc à synchroniser pour ce dossier — il manque [fichier]. Lance [`/forge:feature-pitch` | `/forge:feature-plan` | `/forge:refactor-plan` | `/forge:tech-plan`] d'abord. »
 
 **Un `report.md` déjà présent** est l'un de deux cas :
 - **Relance de `sync`** sur la même clôture (le fichier est au format actuel, sans §Périmètre livré) → tu le **mets à jour**, tu n'en crées pas un second.
@@ -221,7 +221,7 @@ Applique le seau « à appliquer » avec `Edit` sur `pitch.md` / `plan.md`, sans
 Une story livrée fait dériver les documents de **phase 0**, pas seulement sa doc d'intention. Et ces documents dérivent aussi entre deux syncs : une story committée depuis, une case cochée à la main sur GitHub, un pointeur de vision devenu une story. `sync` est le seul moment du pipeline où quelqu'un les regarde après une livraison — il les **remet à jour**, il ne se contente pas de vérifier que la story courante les a touchés.
 
 **Règle d'existence.** Pour chacun de `forge/product-backlog.md`, `forge/vision.md`, `forge/stack.md` et `forge/glossaire.md` :
-- **Absent** → saute-le en silence. `sync` ne crée jamais un document projet : la création appartient au propriétaire (`/product-backlog`, `/vision`, `/stack`, `/glossary`).
+- **Absent** → saute-le en silence. `sync` ne crée jamais un document projet : la création appartient au propriétaire (`/forge:product-backlog`, `/forge:vision`, `/forge:stack`, `/forge:glossary`).
 - **Présent** → la passe ci-dessous est **obligatoire**, même quand la story semble ne rien changer, et le compte rendu porte une ligne pour ce document, qu'il ait bougé ou non (« à jour » est un résultat, pas un oubli).
 
 **Principe commun.** Ce sont des **reflets vivants** de ce que le produit est devenu : ils **suivent** le code livré, ils ne le jugent ni ne le bloquent jamais. Le code livré fait foi — quand un document le contredit, c'est le **document** qui est en retard. Trois gestes, empruntés aux modes des propriétaires : **Enrichir** quand la livraison ajoute, **Éditer** quand elle rend une entrée caduque, **ne rien faire** quand elle reste dans le cadre décrit. Deux natures de contenu, qui ne se traitent pas pareil :
@@ -239,10 +239,10 @@ Les fichiers touchés par la story sont ceux du working tree relevés en Phase 2
 
 Format normatif : `${CLAUDE_SKILL_DIR}/../product-backlog/references/template.md` (format d'une ligne, §États, compteur d'horizon, §Couverture). Charge-le au moment d'écrire.
 
-**1. Réconcilier tout l'avancement** — la même procédure que la Phase 0bis de `/product-backlog` (`${CLAUDE_SKILL_DIR}/../product-backlog/SKILL.md`), appliquée **à toutes les lignes**, pas seulement à celle de la story courante :
+**1. Réconcilier tout l'avancement** — la même procédure que la Phase 0bis de `/forge:product-backlog` (`${CLAUDE_SKILL_DIR}/../product-backlog/SKILL.md`), appliquée **à toutes les lignes**, pas seulement à celle de la story courante :
 - **Apparier** chaque `forge/story/*/metadata.json` à sa ligne par le seul champ `backlog` (schéma : `${CLAUDE_SKILL_DIR}/../../references/story-metadata.md`). Champ absent → story non rattachée : ne devine jamais une ligne par ressemblance de titre.
-- **Dériver l'état** de chaque ligne appariée selon le catalogue fermé du template (les mêmes valeurs que `/status`), puis écrire les trois éléments ensemble, jamais l'un sans les autres : la **case** (`[x]` **si et seulement si** `delivery` est présent), la **ligne d'état**, le **compteur** de l'horizon (`n/N livrées`).
-- **La story courante** : `sync` tourne **avant** `/commit`, qui écrit le `delivery` dans le commit de livraison — sa case reste vide et son état devient **clôture en cours**. Ne coche pas « par anticipation » : la passe suivante (prochain `sync` ou `/product-backlog`) cochera sur la preuve.
+- **Dériver l'état** de chaque ligne appariée selon le catalogue fermé du template (les mêmes valeurs que `/forge:status`), puis écrire les trois éléments ensemble, jamais l'un sans les autres : la **case** (`[x]` **si et seulement si** `delivery` est présent), la **ligne d'état**, le **compteur** de l'horizon (`n/N livrées`).
+- **La story courante** : `sync` tourne **avant** `/forge:commit`, qui écrit le `delivery` dans le commit de livraison — sa case reste vide et son état devient **clôture en cours**. Ne coche pas « par anticipation » : la passe suivante (prochain `sync` ou `/forge:product-backlog`) cochera sur la preuve.
 - **Corriger les écarts** que les preuves contredisent : case cochée sans `delivery` → décochée ; livraison non reflétée → cochée ; compteur faux → recalculé.
 - **Recalculer la §Couverture** (capacités livrées / planifiées par horizon, parcours supportés) : elle est dérivée des cases, elle bouge avec elles.
 - **Signaler sans corriger** : story `f-` orpheline (sans `backlog`, sujet qui recoupe visiblement une ligne) → proposer `/forge:backfill-metadata` ou un Enrichir ; **ligne fantôme** (un `backlog` qui pointe un slug disparu) → ne rien supprimer.
@@ -254,7 +254,7 @@ Ces corrections ne produisent **aucune ligne de changelog** — le changelog du 
 - **Ligne dont le pitch ne dit plus ce qui a été livré** (règle métier réalignée en Phase 4 sur une décision tracée, partie reportée) → **Éditer** le pitch de la ligne ou ses rattachements, sans changer son slug (les `metadata.json` y sont accrochés).
 - Stories `r-`/`t-` : pas de champ `backlog`, en général aucun impact sur le périmètre — sauf changement de comportement visible. La réconciliation du point 1 tourne quand même.
 
-**Backlog encore en tables** (format antérieur à l'avancement coché) : ne le convertis pas — la conversion appartient à `/product-backlog`. Signale-le en une ligne au compte rendu et ne retouche que le périmètre.
+**Backlog encore en tables** (format antérieur à l'avancement coché) : ne le convertis pas — la conversion appartient à `/forge:product-backlog`. Signale-le en une ligne au compte rendu et ne retouche que le périmètre.
 
 #### `forge/vision.md` — boussole vivante, elle suit le produit
 
@@ -275,12 +275,12 @@ Une story qui reste dans le cadre ne touche à rien. Si la vision bouge sur l'au
 #### `forge/stack.md` — factuel, prouvé par fichier
 
 Regarde si la story a touché un manifeste : `composer.json`/`composer.lock`, `package.json`, `docker-compose*.yml`, `.github/workflows/*`, `Dockerfile`, `.env*`.
-- Nouvelle dépendance structurante, nouveau service, version bumpée, job CI ajouté → **Enrichir** (ajout) ou **Éditer** (version/remplacement), **prouvé par le fichier** (règle de `/stack` : jamais de techno non attestée).
+- Nouvelle dépendance structurante, nouveau service, version bumpée, job CI ajouté → **Enrichir** (ajout) ou **Éditer** (version/remplacement), **prouvé par le fichier** (règle de `/forge:stack` : jamais de techno non attestée).
 - Rien de structurant (juste du code applicatif) → ne touche pas `stack.md`, et le compte rendu dit « à jour ».
 
 #### `forge/glossaire.md` — les notions visibles que la story a changées
 
-Applique la **passe de `sync`** définie par `/glossary` : `${CLAUDE_SKILL_DIR}/../glossary/SKILL.md` §Passe de `sync`, plus ses §Règle d'or et §Règles de rédaction, qu'elle reprend. Charge-le au moment d'écrire. En bref : les libellés visibles que le diff ajoute, renomme ou retire (templates, traductions, libellés de statut, de rôle ou de badge, menus) se reportent par `Edit` ciblé, sans question ; les notions de la story comptent comme livrées ; ce qui demanderait un arbitrage part en **Non réaligné**. Story sans libellé visible touché → « à jour ».
+Applique la **passe de `sync`** définie par `/forge:glossary` : `${CLAUDE_SKILL_DIR}/../glossary/SKILL.md` §Passe de `sync`, plus ses §Règle d'or et §Règles de rédaction, qu'elle reprend. Charge-le au moment d'écrire. En bref : les libellés visibles que le diff ajoute, renomme ou retire (templates, traductions, libellés de statut, de rôle ou de badge, menus) se reportent par `Edit` ciblé, sans question ; les notions de la story comptent comme livrées ; ce qui demanderait un arbitrage part en **Non réaligné**. Story sans libellé visible touché → « à jour ».
 
 #### Application
 
@@ -337,11 +337,14 @@ Le compte rendu **remplace** la validation pas-à-pas : il doit permettre de rel
 > - <divergence stratégique / contradiction / impact lourd / raison manquante>
 >
 > Rien n'est commité : `git diff -- forge/` pour relire, `git checkout -- <fichier>` pour annuler une retouche.
-> Prochaine étape : `/commit` — il embarque d'un coup le code, le `report.md` et les documents réalignés.
+> **Suite** — `/forge:commit` : il embarque d'un coup le code, le `report.md` et les documents réalignés.
+> Selon le cas — `/forge:user-doc NNN-f-slug` si la feature change ce que voit l'utilisateur : avant le commit, qui l'embarquera.
 
 Un bloc vide se supprime plutôt que de s'afficher avec « aucun » — sauf pour les documents projet présents : chacun apparaît soit dans **Appliqué**, soit dans **Documents projet à jour**, pour qu'on voie qu'il a été passé. Le bloc **Non réaligné** est ce qui rend l'autonomie acceptable : il rend visibles les décisions de ne rien faire, qui sinon passeraient pour des oublis.
 
 **Décision candidate à un ADR.** Réaligner, c'est constater qu'un choix a tenu — un `stack.md` enrichi d'une dépendance structurante, une approche réécrite parce que la livraison a tranché autrement, un écart d'approche assumé. Passe les écarts et réalignements au test d'ADR-ité de `${CLAUDE_SKILL_DIR}/../../references/adr-prompting.md` et, si l'un d'eux passe, ajoute **une** ligne de proposition au format qu'il fixe. Silence sinon.
+
+**Bloc Suite.** Le message se termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md` : la proposition d'ADR éventuelle s'insère **avant** lui, il reste la dernière ligne affichée. La ligne `Selon le cas` ne vaut que pour une story `f-` dont la livraison touche l'interface, et si `/forge:user-doc` n'est pas déjà passé ; sinon, supprime-la.
 
 **Leçon candidate à une règle.** Une leçon qui reste dans un `report.md` ne sert à personne : aucune session ne le relit. Celle qui vaut d'être retenue doit être chargée la prochaine fois qu'on touche la zone — c'est le métier de `/forge:rules`. Passe chaque leçon au **test du `paths`** de `/forge:rules` (la leçon s'applique-t-elle à une zone de fichiers qu'un glob honnête désigne ?) et à sa **règle de preuve** (l'écart ou le finding qui l'atteste est dans ce report). Si l'une passe, ajoute **une** ligne, après la proposition d'ADR éventuelle, mêmes règles anti-bruit (une seule, jamais bloquante, silence par défaut, rien si `.claude/rules/` la porte déjà) :
 
@@ -349,10 +352,10 @@ Un bloc vide se supprime plutôt que de s'afficher avec « aucun » — sauf pou
 
 ## Argument optionnel
 
-`/sync ma-feature` — cherche le dossier par slug (préfixes `f-`, `r-`, `t-`) et démarre.
+`/forge:sync ma-feature` — cherche le dossier par slug (préfixes `f-`, `r-`, `t-`) et démarre.
 
-`/sync forge/story/013-r-extract-service/plan.md` — charge directement une story par un de ses fichiers.
+`/forge:sync forge/story/013-r-extract-service/plan.md` — charge directement une story par un de ses fichiers.
 
-`/sync` sans argument — déduit la story du working tree ou des commits récents (Phase 1) et enchaîne.
+`/forge:sync` sans argument — déduit la story du working tree ou des commits récents (Phase 1) et enchaîne.
 
-`/sync --ask` — mode pas-à-pas : chaque changement présenté et validé avant écriture. Combinable avec un slug (`/sync ma-feature --ask`).
+`/forge:sync --ask` — mode pas-à-pas : chaque changement présenté et validé avant écriture. Combinable avec un slug (`/forge:sync ma-feature --ask`).

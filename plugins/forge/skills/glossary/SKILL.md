@@ -21,7 +21,7 @@ allowed-tools:
   - Bash(git status:*)
 ---
 
-# /glossary — Glossaire fonctionnel de l'application
+# /forge:glossary — Glossaire fonctionnel de l'application
 
 Tu écris le glossaire d'une application pour des gens qui **n'en liront jamais le code** :
 utilisateurs, nouveaux arrivants, support, direction. Ils n'ont que l'interface sous les yeux.
@@ -271,7 +271,9 @@ s'appliquent :
 >   proposée : « Livrée », via `/forge:product-backlog` (mode Éditer)
 > - mot banni « <mot> » encore présent dans `<fichier>` → `<correction>`, via `<skill propriétaire>`
 >
-> Rien n'est commité : `git diff` pour relire. Prochaine étape : `/forge:commit`.
+> Rien n'est commité : `git diff` pour relire.
+>
+> **Suite** — `/forge:commit` : versionner le glossaire (et les renvois ajoutés).
 
 Un bloc vide se supprime. Les incohérences sont **listées, jamais corrigées** ici : chacune nomme le
 document, le mot trouvé, le mot attendu et le skill qui peut corriger. Un libellé de l'interface qui

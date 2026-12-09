@@ -20,7 +20,7 @@ allowed-tools:
   - Bash(grep:*)
 ---
 
-# /backfill-metadata — Reconstruction rétro du `metadata.json`
+# /forge:backfill-metadata — Reconstruction rétro du `metadata.json`
 
 La notion de `metadata.json` est arrivée **après** que plusieurs stories aient été écrites (cf.
 `${CLAUDE_SKILL_DIR}/../../references/story-metadata.md`). Les skills de cadrage produisent ce
@@ -201,7 +201,7 @@ git log --oneline --all --grep="<mots-clés du slug>" | head
 
   Le premier tag renvoyé = la release qui a livré ce commit → `delivery.release`.
 - Si **aucun** commit ne ressort avec confiance → **laisse `delivery` absent** et signale-le. Ne
-  colle pas un SHA au hasard. L'utilisateur pourra le renseigner à la main ou via `/commit` plus
+  colle pas un SHA au hasard. L'utilisateur pourra le renseigner à la main ou via `/forge:commit` plus
   tard.
 
 Ajoute alors une entrée de changelog `Livraison` (date du commit) si `delivery.commit` a été trouvé,
@@ -294,15 +294,16 @@ Backfill terminé :
 - R titres en fallback slug à revoir (signalés ci-dessus)
 - S stories rattachées à une ligne de backlog, T laissées sans rattachement
 
-Prochaine étape : relis le board, puis commit type
-`chore(story): reconstruire les metadata.json des stories antérieures`.
+Relis le board (ou `/forge:status --all`) pour vérifier les titres et livraisons reconstruits.
+
+**Suite** — `/forge:commit` : message attendu `chore(story): reconstruire les metadata.json des stories antérieures`.
 ```
 
 Si des stories `f-` ont été rattachées à une ligne de backlog, ajoute une ligne : le backlog
 affichera l'avancement correspondant au prochain `/forge:product-backlog` (sa réconciliation de
 Phase 0 recalcule les cases à partir de ces rattachements).
 
-**Ne fais pas le commit toi-même** sans demande explicite (`/commit` s'en charge).
+**Ne fais pas le commit toi-même** sans demande explicite (`/forge:commit` s'en charge).
 
 ## Dégradation
 

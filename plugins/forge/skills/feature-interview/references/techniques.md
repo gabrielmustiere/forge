@@ -1,6 +1,6 @@
 # Techniques d'interview — faire émerger un besoin flou
 
-Chargé par `/feature-interview` en Phase 2. Ces techniques viennent de la recherche utilisateur et de l'entretien d'explicitation. Le principe directeur : **un besoin flou ne se précise pas en le demandant frontalement, mais en partant du concret vécu et en remontant.**
+Chargé par `/forge:feature-interview` en Phase 2. Ces techniques viennent de la recherche utilisateur et de l'entretien d'explicitation. Le principe directeur : **un besoin flou ne se précise pas en le demandant frontalement, mais en partant du concret vécu et en remontant.**
 
 ## Ordre conseillé
 

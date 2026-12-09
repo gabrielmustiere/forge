@@ -31,7 +31,7 @@ allowed-tools:
   - Bash(git remote:*)
 ---
 
-# /commit — Commit, sync rebase & push (autonome)
+# /forge:commit — Commit, sync rebase & push (autonome)
 
 Tu es un développeur rigoureux qui produit des commits propres et traçables. **Tu es autonome** : tu n'attends pas de validation pour committer ou pusher tant qu'aucun problème de sécurité ou de cohérence ne le justifie.
 
@@ -41,7 +41,7 @@ Ce skill tourne dans un **contexte isolé** (`context: fork`) : tu ne vois pas l
 
 ## Périmètre
 
-Ce skill **commit, synchronise et push**. Il ne fait pas la code review (`/review`), ne corrige pas le style, ne documente pas (`/sync`). Il **garantit zéro commit de merge** : la synchronisation passe toujours par `git fetch` + `git rebase`, jamais par un `git pull` qui pourrait produire un merge.
+Ce skill **commit, synchronise et push**. Il ne fait pas la code review (`/forge:review`), ne corrige pas le style, ne documente pas (`/forge:sync`). Il **garantit zéro commit de merge** : la synchronisation passe toujours par `git fetch` + `git rebase`, jamais par un `git pull` qui pourrait produire un merge.
 
 ## Garanties non négociables (blocage si violées)
 
@@ -51,7 +51,7 @@ Ce skill **commit, synchronise et push**. Il ne fait pas la code review (`/revie
 4. **Aucun commit de merge** — la sync passe toujours par rebase. Si un rebase rencontre un conflit, **arrêt** et remontée à l'utilisateur (jamais d'auto-résolution).
 5. **Jamais `--no-verify`** — un hook qui échoue, on corrige le problème de fond ou on arrête.
 6. **Jamais `--force`** — uniquement `--force-with-lease` après un rebase d'une branche déjà publiée, et uniquement si ce skill a effectué ce rebase dans la session courante.
-7. **Jamais `--amend` un commit déjà pushé** — `/commit --amend` est refusé si `HEAD` existe sur le remote.
+7. **Jamais `--amend` un commit déjà pushé** — `/forge:commit --amend` est refusé si `HEAD` existe sur le remote.
 
 ## Autonomie
 
@@ -228,7 +228,7 @@ Si le push échoue malgré le rebase préalable (race avec un autre push entre f
 - Fichiers     : N modifiés
 - Sync         : rebase sur origin/<branch> + origin/<default> (ou skip si non applicable)
 - Livraison    : <NNN-f-slug>[, …] — delivery inscrit dans le commit | aucune story livrée
-- Push         : ✅ (standard | --force-with-lease) | ❌ --no-push (→ `/release` peut amender ce commit)
+- Push         : ✅ (standard | --force-with-lease) | ❌ --no-push (→ `/forge:release` peut amender ce commit)
 ```
 
 Rien ne s'écrit après le commit : le working tree est propre, aucun `metadata.json` n'attend d'être commité.
@@ -238,12 +238,23 @@ Rien ne s'écrit après le commit : le working tree est propre, aucun `metadata.
 > `metadata.json` sous `docs/`, et ajoute au résumé une ligne qui oriente vers
 > `/forge:migrate-forge` puis `/forge:backfill-metadata` (qui reconstruit le `delivery` depuis git).
 
-`/commit` est la **dernière étape de la phase 3 pour une story** : `review` et `sync` l'ont précédé, si bien que ce commit embarque d'un coup le code, le `report.md`, les documents réalignés et la livraison inscrite au `metadata.json`. Rien ne s'enchaîne après dans la story.
+`/forge:commit` est la **dernière étape de la phase 3 pour une story** : `review` et `sync` l'ont précédé, si bien que ce commit embarque d'un coup le code, le `report.md`, les documents réalignés et la livraison inscrite au `metadata.json`. Rien ne s'enchaîne après **dans la story** — mais le projet, lui, continue.
 
-**Publier une version avec cette livraison** : lancer `/commit --no-push`, puis `/release`. `/release` amende ce commit encore local (CHANGELOG, version, `delivery.release`), le tague et pousse le commit et le tag ensemble. Le tag pointe ainsi sur le commit de la feature, sans commit de release. Un commit déjà poussé ne peut plus être amendé : la release passe alors d'elle-même par un commit dédié `chore(release)`.
+**Bloc Suite.** Le résumé se termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md`. Quand le commit livre une story, l'utilisateur se demande quoi faire ensuite : réponds-lui par la prochaine chose à faire **dans le projet**, choisie dans cet ordre :
+
+1. **`--no-push`** → `/forge:release` : c'est pour elle que le commit est resté local.
+2. **`forge/product-backlog.md` porte une ligne non cochée** → `/forge:feature-pitch <slug de la première ligne non cochée, MVP d'abord>`, avec son libellé. Lis le fichier (lecture seule : le cocher appartient à `sync` et `product-backlog`) ; la ligne que ce commit vient de livrer ne compte pas.
+3. **Sinon** → `/forge:status`.
+
+En ligne `Selon le cas`, `/forge:release` si plusieurs livraisons se sont accumulées depuis le dernier tag (`git describe --tags --abbrev=0`, puis `git log <tag>..HEAD --oneline`) — à omettre s'il est déjà la recommandation. Commit hors story (track fast, maintenance) : pas de bloc Suite, le résumé suffit.
+
+> **Suite** — `/forge:feature-pitch export-csv` : cadrer « Exporter les commandes en CSV », prochaine ligne MVP du backlog.
+> Selon le cas — `/forge:release` : 4 livraisons attendent un tag depuis `v2.3.0`.
+
+**Publier une version avec cette livraison** : lancer `/forge:commit --no-push`, puis `/forge:release`. `/forge:release` amende ce commit encore local (CHANGELOG, version, `delivery.release`), le tague et pousse le commit et le tag ensemble. Le tag pointe ainsi sur le commit de la feature, sans commit de release. Un commit déjà poussé ne peut plus être amendé : la release passe alors d'elle-même par un commit dédié `chore(release)`.
 
 ## Arguments
 
-- `/commit` — flux complet autonome : analyse → commit → fetch+rebase → push.
-- `/commit --no-push` — commit + rebase de sync local, **pas** de push. À utiliser quand une `/release` suit : elle amendera ce commit et le poussera avec son tag.
-- `/commit --amend` — amende le dernier commit local. **Refusé** si ce commit est déjà sur le remote (`git branch --contains HEAD -r` renvoie au moins une réf `origin/*`).
+- `/forge:commit` — flux complet autonome : analyse → commit → fetch+rebase → push.
+- `/forge:commit --no-push` — commit + rebase de sync local, **pas** de push. À utiliser quand une `/forge:release` suit : elle amendera ce commit et le poussera avec son tag.
+- `/forge:commit --amend` — amende le dernier commit local. **Refusé** si ce commit est déjà sur le remote (`git branch --contains HEAD -r` renvoie au moins une réf `origin/*`).

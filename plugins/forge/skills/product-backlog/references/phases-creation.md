@@ -62,7 +62,7 @@ Les parcours servent à **prioriser** : si un parcours est central et très fré
 
 ## Phase 4 — Règles métier transverses
 
-Lister les **règles applicables à plusieurs capacités ou parcours** (les règles spécifiques à une feature unique restent pour `/feature-pitch`). Catégories :
+Lister les **règles applicables à plusieurs capacités ou parcours** (les règles spécifiques à une feature unique restent pour `/forge:feature-pitch`). Catégories :
 
 - **Permissions et rôles** : qui peut faire quoi globalement (rôles, scopes, isolation multi-tenant…).
 - **Workflows et états** : transitions d'état applicables à plusieurs entités métier (ex: brouillon → validé → envoyé → archivé pour tous les documents).
@@ -78,7 +78,7 @@ Une règle transverse doit pouvoir être citée dans plusieurs specs de feature 
 
 Pour chaque ligne de backlog :
 
-- **Slug pressenti** : kebab-case court (`import-clients-csv`, `relance-facture-j15`). Sera repris par `/feature-pitch` (qui pourra l'affiner) lors du cadrage détaillé. Numérotation laissée à `feature-pitch` (compteur global).
+- **Slug pressenti** : kebab-case court (`import-clients-csv`, `relance-facture-j15`). Sera repris par `/forge:feature-pitch` (qui pourra l'affiner) lors du cadrage détaillé. Numérotation laissée à `feature-pitch` (compteur global).
 - **Pitch 1 ligne** : « Permettre à [acteur] de [action] pour [bénéfice] ».
 - **Capacités couvertes** : référencer les capacités de la phase 2 (par identifiant ou nom).
 - **Parcours servis** : référencer les parcours de la phase 3 où la feature s'inscrit.

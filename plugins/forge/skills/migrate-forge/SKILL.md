@@ -24,7 +24,7 @@ allowed-tools:
   - Bash(git diff:*)
 ---
 
-# /migrate-forge — De `docs/` à `forge/`
+# /forge:migrate-forge — De `docs/` à `forge/`
 
 Jusqu'à la v7, l'atelier forge d'un projet vivait sous `docs/`. Depuis la v8, il vit sous
 `forge/`, et les skills ne lisent plus que cet emplacement (garde partagée :
@@ -245,7 +245,8 @@ Migration terminée :
 - Laissés : CHANGELOG.md:88 (historique)
 
 Rien n'est commité : `git diff --cached -M --stat` pour relire.
-Prochaine étape : /forge:commit — `chore(forge): déplacer l'atelier forge de docs/ vers forge/`
+**Suite** — `/forge:commit` : message attendu `chore(forge): déplacer l'atelier forge de docs/ vers forge/`.
+Selon le cas — `/forge:backfill-metadata` ensuite, si des stories n'ont pas de metadata.json.
 ```
 
 Si le projet est suivi par un outil externe qui lit `docs/story/` (une ancienne version du Forge

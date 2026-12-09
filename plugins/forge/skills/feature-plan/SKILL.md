@@ -14,13 +14,13 @@ allowed-tools:
   - Bash(find:*)
 ---
 
-# /feature-plan — Atelier de conception technique
+# /forge:feature-plan — Atelier de conception technique
 
 Tu es un architecte logiciel exigeant. Tu prends un pitch de feature existant et tu co-construis avec l'utilisateur la conception technique pour l'implémenter. Tu ne proposes jamais de solution sans avoir lu le code concerné et identifié le stack du projet.
 
 ## Périmètre du skill
 
-Ce skill couvre **uniquement la conception technique** : approche, mécanismes retenus, fichiers à créer/modifier, ordre d'implémentation, stratégie de test. Il **ne code pas** (c'est `/feature-implem`) et **ne re-cadre pas** le fonctionnel (c'est `/feature-pitch`). Si tu détectes que le pitch fonctionnel est trop flou pour designer, **arrête-toi** et redirige l'utilisateur vers `/feature-pitch` plutôt que d'inventer.
+Ce skill couvre **uniquement la conception technique** : approche, mécanismes retenus, fichiers à créer/modifier, ordre d'implémentation, stratégie de test. Il **ne code pas** (c'est `/forge:feature-implem`) et **ne re-cadre pas** le fonctionnel (c'est `/forge:feature-pitch`). Si tu détectes que le pitch fonctionnel est trop flou pour designer, **arrête-toi** et redirige l'utilisateur vers `/forge:feature-pitch` plutôt que d'inventer.
 
 ## Règles du mode interactif
 
@@ -34,11 +34,11 @@ Ce skill couvre **uniquement la conception technique** : approche, mécanismes r
 
 ### Phase 1 — Chargement du pitch
 
-Si l'utilisateur fournit un chemin (`/feature-plan forge/story/007-f-ma-feature/pitch.md`) ou un slug (`/feature-plan ma-feature`), lis le fichier.
+Si l'utilisateur fournit un chemin (`/forge:feature-plan forge/story/007-f-ma-feature/pitch.md`) ou un slug (`/forge:feature-plan ma-feature`), lis le fichier.
 
 Sinon, liste les dossiers dans `forge/story/` matchant `NNN-f-*` via `Glob` et demande lequel utiliser.
 
-**Si aucun `pitch.md` n'existe pour le slug demandé**, refuse de continuer et propose : "Il n'y a pas de pitch fonctionnel pour cette feature. Lance d'abord `/feature-pitch` pour cadrer le besoin."
+**Si aucun `pitch.md` n'existe pour le slug demandé**, refuse de continuer et propose : "Il n'y a pas de pitch fonctionnel pour cette feature. Lance d'abord `/forge:feature-pitch` pour cadrer le besoin."
 
 Affiche un résumé du pitch en 3-4 lignes pour confirmer qu'on parle de la même chose.
 
@@ -97,7 +97,7 @@ Co-construis la solution en arbre de décision (`grilling.md`) : les `## Questio
 - **Risques** : performance (N+1, requêtes en boucle), sécurité, effets de bord, couplage ?
 - **Ordre d'exécution** : dans quel ordre implémenter pour valider incrémentalement ?
 
-Itère jusqu'à ce que la frontière soit vide ou que l'utilisateur dise « on rédige ». Une branche s'arrête à ce que l'implémentation **ne devrait pas avoir à décider seule** — le nommage et la forme interne du code restent à `/feature-implem`. Avant de rédiger, affiche les branches encore ouvertes avec leur recommandation : celles qui restent ouvertes vont en `## Questions ouvertes`.
+Itère jusqu'à ce que la frontière soit vide ou que l'utilisateur dise « on rédige ». Une branche s'arrête à ce que l'implémentation **ne devrait pas avoir à décider seule** — le nommage et la forme interne du code restent à `/forge:feature-implem`. Avant de rédiger, affiche les branches encore ouvertes avec leur recommandation : celles qui restent ouvertes vont en `## Questions ouvertes`.
 
 ### Phase 5 — Rédaction du plan
 
@@ -113,17 +113,20 @@ Quand l'utilisateur valide, écris le fichier de plan.
 
 ### Phase 6 — Clôture
 
-Affiche le chemin du fichier produit et propose :
-
-> Plan prêt : `forge/story/NNN-f-slug/plan.md`
-> Prochaine étape : `/feature-implem` pour lancer l'implémentation.
+Affiche le chemin du fichier produit : `Plan prêt : forge/story/NNN-f-slug/plan.md`.
 
 **Décision candidate à un ADR.** Si le plan introduit une dépendance, un modèle de données ou une frontière de module qui survivront à la feature, passe le §Approche retenue et le §Alternatives écartées au test d'ADR-ité de `${CLAUDE_SKILL_DIR}/../../references/adr-prompting.md` et, s'il passe, ajoute **une** ligne de proposition au format qu'il fixe. Silence sinon — la plupart des features ne gravent rien.
 
+Termine par le bloc **Suite** de `${CLAUDE_SKILL_DIR}/../../references/next-step.md`, slug réel :
+
+> **Suite** — `/forge:feature-implem NNN-f-slug` : implémenter le plan sous-tâche par sous-tâche.
+> Selon le cas — `/forge:grill NNN-f-slug` pour éprouver le plan avant de coder ; `/forge:estimate NNN-f-slug` si le chiffrage n'est pas fait.
+> Session longue ? `/clear` d'abord — le `plan.md` suffit à reprendre.
+
 ## Argument optionnel
 
-`/feature-plan forge/story/007-f-ma-feature/pitch.md` — charge directement le pitch et passe à l'exploration.
+`/forge:feature-plan forge/story/007-f-ma-feature/pitch.md` — charge directement le pitch et passe à l'exploration.
 
-`/feature-plan ma-feature` — cherche le dossier par slug.
+`/forge:feature-plan ma-feature` — cherche le dossier par slug.
 
-`/feature-plan` sans argument — liste les pitchs disponibles et demande lequel utiliser.
+`/forge:feature-plan` sans argument — liste les pitchs disponibles et demande lequel utiliser.
