@@ -10,6 +10,23 @@ Chaque version porte un **titre** et distingue les **évolutions fonctionnelles*
 
 ## [Unreleased]
 
+## [9.1.1] - 2026-12-09 — Types de story, pas de tracks
+
+### ✨ Fonctionnel
+
+- **Le vocabulaire « track » disparaît de la doc, du site et de `/forge:help`** : Forge n'a qu'un
+  pipeline, et chaque story porte un type (feature, refacto, tech) qui change les sections du
+  plan, pas les commandes. Le correctif rapide, qui n'est pas une story, n'est plus présenté
+  comme un « track fast ».
+- **Accroche du site et des images de partage** : « 1 pipeline, 3 types de story » remplace
+  « 3 tracks symétriques ».
+
+### 🔧 Technique
+
+- **`/forge:estimate`** parle de « phases par type de story ».
+- **Ancres de la doc renommées** : `#type-story` et `#correctif-rapide` remplacent `#choisir-track`
+  et `#track-fast`.
+
 ## [9.1.0] - 2026-12-09 — Pitch & pipeline cohérent
 
 ### ✨ Fonctionnel
@@ -907,7 +924,8 @@ _Version entièrement consacrée à **Forge Board** — voir le changelog de [`g
 ### 🔧 Technique
 - **Extraction du plugin `workflow` dans son repo dédié `gabrielmustiere/forge`**, distribué via la marketplace `forge`. L'historique antérieur du plugin reste consultable dans `gabrielmustiere/skills`. Le plugin repart en `2.0.0` pour marquer le nouveau repo dédié.
 
-[Unreleased]: https://github.com/gabrielmustiere/forge/compare/v9.1.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/forge/compare/v9.1.1...HEAD
+[9.1.1]: https://github.com/gabrielmustiere/forge/compare/v9.1.0...v9.1.1
 [9.1.0]: https://github.com/gabrielmustiere/forge/compare/v9.0.0...v9.1.0
 [9.0.0]: https://github.com/gabrielmustiere/forge/compare/v8.4.0...v9.0.0
 [8.4.0]: https://github.com/gabrielmustiere/forge/compare/v8.3.1...v8.4.0
