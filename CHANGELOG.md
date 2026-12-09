@@ -10,6 +10,23 @@ Chaque version porte un **titre** et distingue les **évolutions fonctionnelles*
 
 ## [Unreleased]
 
+## [8.4.0] - 2026-12-09 — Commande suivante annoncée
+
+### ✨ Fonctionnel
+
+- **La commande suivante annoncée en fin de passe** — chaque skill qui produit un livrable se
+  termine par un bloc « Suite » : une commande recommandée, préfixée `/forge:` et prête à copier
+  avec le slug réel de la story, plus au plus deux alternatives conditionnelles.
+- **`/forge:help` réécrit** — une table « situation → commande » dit quoi taper selon où l'on en
+  est. Le README et le site (« Quelle commande maintenant ? ») reprennent la même table.
+
+### 🔧 Technique
+
+- Référence partagée `next-step.md` : convention du bloc « Suite » et table des transitions,
+  alignée sur la table « Reprendre par » de `status`.
+- `tools/check-skill-refs.py` refuse toute commande citée sans préfixe `/forge:` ou visant un
+  skill inexistant. Il se lance en local, sans CI.
+
 ## [8.3.1] - 2026-11-17 — Git, source des versions publiées
 
 ### ✨ Fonctionnel
@@ -823,7 +840,8 @@ _Version entièrement consacrée à **Forge Board** — voir le changelog de [`g
 ### 🔧 Technique
 - **Extraction du plugin `workflow` dans son repo dédié `gabrielmustiere/forge`**, distribué via la marketplace `forge`. L'historique antérieur du plugin reste consultable dans `gabrielmustiere/skills`. Le plugin repart en `2.0.0` pour marquer le nouveau repo dédié.
 
-[Unreleased]: https://github.com/gabrielmustiere/forge/compare/v8.3.1...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/forge/compare/v8.4.0...HEAD
+[8.4.0]: https://github.com/gabrielmustiere/forge/compare/v8.3.1...v8.4.0
 [8.3.1]: https://github.com/gabrielmustiere/forge/compare/v8.3.0...v8.3.1
 [8.3.0]: https://github.com/gabrielmustiere/forge/compare/v8.2.0...v8.3.0
 [8.2.0]: https://github.com/gabrielmustiere/forge/compare/v8.1.0...v8.2.0
