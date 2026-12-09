@@ -2,7 +2,7 @@
 
 > Forge est un plugin Claude Code stack-agnostique qui pilote tout le cycle de développement, de l'idée à la release. Il découpe le travail en étapes courtes : chaque étape produit un artefact markdown (`pitch.md`, `plan.md`…) qui alimente la suivante. L'utilisateur lance chaque commande et relit chaque document dans le working tree ; seuls `/forge:commit` et `/forge:release` écrivent dans git.
 
-Version : 9.0.0 · Licence : Apache-2.0 · Auteur : Gabriel Mustiere · Dépôt : https://github.com/gabrielmustiere/forge
+Version : 9.1.0 · Licence : Apache-2.0 · Auteur : Gabriel Mustiere · Dépôt : https://github.com/gabrielmustiere/forge
 
 Installation dans une session Claude Code :
 

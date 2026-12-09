@@ -10,6 +10,27 @@ Chaque version porte un **titre** et distingue les **évolutions fonctionnelles*
 
 ## [Unreleased]
 
+## [9.1.0] - 2026-12-09 — Pitch & pipeline cohérent
+
+### ✨ Fonctionnel
+
+- **`/forge:pitch`** remplace `/forge:feature-pitch` : l'ancien nom redirige jusqu'en v10.
+- **La petite story passe par `/forge:sync`** : sans lui, elle n'était jamais marquée livrée et
+  ne cochait pas sa ligne du backlog.
+- **`/forge:implem` reprend les findings d'une review « corrections requises »**, et
+  `/forge:sync` refuse de clore une story dans cet état.
+- **`/forge:status` ne boucle plus sur la review** et reconnaît les stories livrées avant la v9.
+- **Rattachement au backlog** : `/forge:sync` signale une story orpheline, `/forge:product-backlog`
+  propose la ligne et écrit le rattachement dans le pitch après validation.
+
+### 🔧 Technique
+
+- **`/forge:release` commite lui-même le travail en cours** au lieu d'appeler `/forge:commit`, que
+  le modèle ne peut pas invoquer.
+- **Documentation alignée sur les skills** : tables « Suite », track fast, ce que fait la release,
+  `metadata.json` à conserver pour les stories d'avant la v9.
+- **Frontières entre skills** : la table « qui écrit quoi » déclare toutes les co-écritures réelles.
+
 ## [9.0.0] - 2026-12-09 — Forge allégé
 
 **⚠️ Version majeure.** Forge v8 avait été écrit pour des modèles qu'il fallait guider pas à pas. La v9 garde ce que le
@@ -886,7 +907,8 @@ _Version entièrement consacrée à **Forge Board** — voir le changelog de [`g
 ### 🔧 Technique
 - **Extraction du plugin `workflow` dans son repo dédié `gabrielmustiere/forge`**, distribué via la marketplace `forge`. L'historique antérieur du plugin reste consultable dans `gabrielmustiere/skills`. Le plugin repart en `2.0.0` pour marquer le nouveau repo dédié.
 
-[Unreleased]: https://github.com/gabrielmustiere/forge/compare/v9.0.0...HEAD
+[Unreleased]: https://github.com/gabrielmustiere/forge/compare/v9.1.0...HEAD
+[9.1.0]: https://github.com/gabrielmustiere/forge/compare/v9.0.0...v9.1.0
 [9.0.0]: https://github.com/gabrielmustiere/forge/compare/v8.4.0...v9.0.0
 [8.4.0]: https://github.com/gabrielmustiere/forge/compare/v8.3.1...v8.4.0
 [8.3.1]: https://github.com/gabrielmustiere/forge/compare/v8.3.0...v8.3.1

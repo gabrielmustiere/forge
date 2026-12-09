@@ -1,7 +1,7 @@
 {
   "name": "forge",
   "description": "Pipeline de développement stack-agnostique pour Claude Code. Phase 0 : vision, backlog produit, stack d'exploitation, AGENTS.md, règles. Puis par story : pitch (feature), plan (feature, refacto ou évolution technique), implémentation d'une traite, review contre l'intention, sync documentaire, commit et release. Documents courts sous forge/, ADR, estimation en heures, documentation utilisateur.",
-  "version": "9.0.0",
+  "version": "9.1.0",
   "license": "Apache-2.0",
   "author": {
     "name": "Gabriel Mustiere"
